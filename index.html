@@ -1,0 +1,2171 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="答えのない社会の問いに向き合うと、思いがけない人とつながる。社会を考える人と出会う「ともしび」のデモ。">
+<meta property="og:title" content="ともしび">
+<meta property="og:description" content="答えのない社会の問いに向き合うと、思いがけない人とつながる。社会を考える人と出会う「ともしび」のデモ。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="photos/forest.jpg">
+<meta name="theme-color" content="#FC6203">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%2232%22%20r%3D%2220%22%20fill%3D%22%23FC6203%22%2F%3E%3Ccircle%20cx%3D%2244%22%20cy%3D%2232%22%20r%3D%2212%22%20fill%3D%22%23FFD23F%22%2F%3E%3C%2Fsvg%3E">
+<title>ともしび</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Shippori+Mincho+B1:wght@600;800&display=swap">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}</style>
+</head>
+<body>
+<style>
+/* ともしび — 「人の考えを読む雑誌」。
+   Layout: phone = masthead / page / thumb-zone tab bar; desktop = left masthead+nav, wide editorial page.
+   Color: apricot paper, warm ink, one loud orange for "わたし・重なり", one deep teal for "相手・ちがい". */
+:root{
+    --bg:#FFF7EC; --paper:#FFFFFF; --ink:#1E2A4A; --ink-2:#56607A; --line:#EEDFCB; --rule:#1E2A4A;
+  --o:#FC6203; --on-o:#1E2A4A; --o-deep:#BF4A02; --amber:#F49703; --o-soft:#FFE6CC;
+  --lemon:#FFD23F; --lemon-soft:#FFF3B8;
+  --t:#2BBF9E; --on-t:#1E2A4A; --t-deep:#0E7C66; --t-soft:#D4F4EA;
+  --danger:#B3261E; --focus:#0E7C66;
+  --f-head:"Zen Kaku Gothic New","BIZ UDPGothic","Hiragino Sans",sans-serif;
+  --f-body:"BIZ UDPGothic","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;
+  --f-story:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --fs:17px; --ease:cubic-bezier(.2,.8,.2,1);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#131A2C;--paper:#1B2440;--ink:#FFF4E6;--ink-2:#B7BFD3;--line:#2C3756;--rule:#FFF4E6;
+  --o:#FC6203;--on-o:#131A2C;--o-deep:#FFA552;--o-soft:#3A2A1E;--lemon:#FFD23F;--lemon-soft:#3A3520;--t:#3CCFAE;--on-t:#131A2C;--t-deep:#6FE0C6;--t-soft:#173A3A;--danger:#FFB4AB;--focus:#7CC4CE;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131A2C;--paper:#1B2440;--ink:#FFF4E6;--ink-2:#B7BFD3;--line:#2C3756;--rule:#FFF4E6;
+  --o:#FC6203;--on-o:#131A2C;--o-deep:#FFA552;--o-soft:#3A2A1E;--lemon:#FFD23F;--lemon-soft:#3A3520;--t:#3CCFAE;--on-t:#131A2C;--t-deep:#6FE0C6;--t-soft:#173A3A;--danger:#FFB4AB;--focus:#7CC4CE;color-scheme:dark}
+:root.big{--fs:20px}
+
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:var(--fs);line-height:1.8;letter-spacing:.02em;font-feature-settings:"palt" 0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{-webkit-tap-highlight-color:transparent}
+a{color:var(--o-deep);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+::selection{background:var(--o);color:var(--on-o)}
+
+/* ---------- 骨組み ---------- */
+.app{max-width:520px;height:100%;margin:0 auto;display:flex;flex-direction:column}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px 8px}
+.logo{display:flex;align-items:baseline;gap:10px;font-family:var(--f-head);font-weight:900;font-size:1.55em;letter-spacing:.04em;line-height:1;background:none;border:0;padding:0;cursor:pointer}
+.logo i{display:inline-block;width:.62em;height:.62em;border-radius:50%;background:var(--o);transform:translateY(-.06em);box-shadow:.38em 0 0 -.06em var(--lemon),.72em 0 0 -.12em var(--t);margin-right:.6em}
+.logo small{font-family:var(--f-body);font-weight:700;font-size:.42em;color:var(--ink-2);letter-spacing:.06em}
+.hbtn{min-height:44px;min-width:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;background:transparent;font-weight:700;font-size:.78em;cursor:pointer}
+.hbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding-block:6px 32px;scroll-behavior:smooth}
+.screen{display:flex;flex-direction:column;gap:22px;min-height:100%;animation:enter .35s var(--ease) both}
+@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+nav.tabs{display:grid;grid-template-columns:repeat(5,1fr);padding-block:4px calc(6px + env(safe-area-inset-bottom,0px));background:var(--o);border-radius:18px 18px 0 0;margin-inline:-6px}
+nav.tabs button{position:relative;min-height:58px;border:0;background:transparent;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:700;font-size:.7em;color:var(--on-o);opacity:.7;transition:opacity .2s}
+nav.tabs svg{width:24px;height:24px;transition:transform .25s var(--ease)}
+nav.tabs button[aria-current="page"]{opacity:1}
+nav.tabs button[aria-current="page"] svg{transform:translateY(-2px)}
+nav.tabs button[aria-current="page"]::after{content:"";position:absolute;bottom:6px;width:5px;height:5px;border-radius:50%;background:var(--on-o)}
+.hbtns{display:flex;gap:8px}
+.hbtn.msg{position:relative;padding:0;width:44px}
+.hbtn.msg svg{width:22px;height:22px}
+.hbtn.msg[aria-current="page"]{background:var(--o);color:var(--on-o);border-color:var(--o)}
+.badge{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:10px;background:var(--lemon);color:#1E2A4A;font-size:.82em;display:flex;align-items:center;justify-content:center;padding:0 5px;font-family:var(--f-head);font-weight:900}
+
+@media (min-width:960px){
+  .app{max-width:1120px;display:grid;grid-template-columns:220px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:64px}
+  header.top{grid-column:1;grid-row:1;flex-direction:column;align-items:flex-start;gap:18px;padding-block:34px 10px}
+  .logo{font-size:1.9em;flex-direction:column;align-items:flex-start;gap:8px}
+  nav.tabs{grid-column:1;grid-row:2;align-self:start;display:flex;flex-direction:column;border:0;padding:10px 0;background:transparent;margin:0;border-radius:0}
+  nav.tabs button{color:var(--ink)}
+  nav.tabs button[aria-current="page"]::after{background:var(--o)!important}
+  nav.tabs button{flex-direction:row;justify-content:flex-start;gap:14px;font-size:1em;min-height:50px;padding:0 4px}
+  nav.tabs button[aria-current="page"]::after{position:static;order:-1;width:8px;height:8px;margin-right:-6px}
+  nav.tabs button[aria-current="page"] svg{transform:none}
+  main{grid-column:2;grid-row:1 / span 2;padding-block:36px 72px}
+  .screen{max-width:760px}
+}
+
+/* ---------- 文字の型 ---------- */
+h1,h2,h3{margin:0;font-family:var(--f-head);font-weight:900;line-height:1.3;text-wrap:balance;letter-spacing:.02em}
+h1{font-size:clamp(1.9em,7.6vw,2.6em);line-height:1.2}
+h2{font-size:1.3em}
+h3{font-size:1.05em;font-weight:700}
+.eyebrow{font-size:.76em;font-weight:700;letter-spacing:.12em;color:var(--t-deep)}
+.lead{color:var(--ink-2);margin:0}
+.big-num{font-family:var(--f-head);font-weight:900;font-variant-numeric:tabular-nums;line-height:1}
+.quote{font-family:var(--f-story);font-weight:600;font-size:1.15em;line-height:1.9;margin:0}
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-top:14px;border-top:2px solid var(--rule)}
+.sec h2::before{content:"";display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--lemon);margin-right:.45em;vertical-align:.08em}
+.sec h2{font-size:1.15em}
+.sec a,.sec button.link{font-weight:700;font-size:.85em}
+.link{background:none;border:0;padding:0;color:var(--o-deep);font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+.note{font-size:.84em;color:var(--ink-2);margin:0}
+.sample{display:inline-block;font-size:.72em;font-weight:700;letter-spacing:.08em;color:var(--t);border:1.5px solid currentColor;border-radius:4px;padding:0 6px;vertical-align:2px}
+.err{color:var(--danger);font-weight:700;font-size:.9em;margin:0}
+
+/* ---------- ボタン ---------- */
+.btn{min-height:54px;border-radius:999px;border:0;padding:0 24px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;text-align:center;transition:transform .15s var(--ease),background .2s;background:var(--ink);color:var(--bg)}
+.btn:active{transform:scale(.97)}
+.btn.o{background:var(--o);color:var(--on-o)}
+.btn.t{background:var(--t);color:var(--on-t)}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.block{width:100%}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.btn .ar{font-family:var(--f-head);font-weight:900}
+.chip{min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);padding:0 16px;font-weight:700;cursor:pointer;font-size:.9em;transition:background .2s,border-color .2s,transform .15s}
+.chip:active{transform:scale(.96)}
+.chip[aria-pressed="true"]{background:var(--o);border-color:var(--o);color:var(--on-o)}
+.chip:nth-child(3n+2)[aria-pressed="true"]{background:var(--t);border-color:var(--t);color:var(--on-t)}
+.chip:nth-child(3n)[aria-pressed="true"]{background:var(--lemon);border-color:var(--lemon);color:#1E2A4A}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.tg{display:inline-block;font-size:.82em;font-weight:700;color:var(--ink-2)}
+.tg + .tg::before{content:"／";margin:0 .3em;color:var(--line)}
+.tg.hit{color:var(--o-deep)}
+
+.av{width:56px;height:56px;flex:0 0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--f-head);font-weight:900;font-size:1.4em}
+.av.o{background:var(--o);color:var(--on-o)} .av.t{background:var(--t);color:var(--on-t)} .av.l{background:var(--lemon);color:#1E2A4A} .av.me{background:var(--ink);color:var(--o)}
+
+/* ---------- ホーム ---------- */
+.today{border-radius:6px;background:linear-gradient(115deg,#FC4A03 0%,#FC6203 45%,#F49703 100%);color:var(--on-o);padding:26px 22px 24px;position:relative;overflow:hidden}
+.today .date span:last-child{background:var(--lemon);color:#1E2A4A;padding:0 10px;border-radius:999px;transform:rotate(3deg)}
+.today::before{content:"";position:absolute;right:28px;top:-40px;width:150px;height:150px;border-radius:50%;background:var(--lemon);opacity:.55;pointer-events:none}
+.today > *{position:relative}
+.today::after{content:"Q";position:absolute;right:-18px;bottom:-70px;font-family:var(--f-head);font-weight:900;font-size:300px;line-height:1;opacity:.12;pointer-events:none}
+.today .date{display:flex;justify-content:space-between;font-weight:700;font-size:.82em;letter-spacing:.08em}
+.today h1{color:#fff;text-shadow:0 2px 0 rgba(160,50,0,.25);font-family:var(--f-story);font-weight:800;font-size:clamp(1.9em,8vw,2.7em);margin:14px 0 6px;white-space:pre-line}
+.today p{margin:0 0 18px;font-weight:700;max-width:24em}
+.today .btn{background:var(--on-o);color:var(--o)}
+@media (min-width:960px){.today{margin-inline:0;border-radius:4px;padding:34px 36px}}
+.feature{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.feature .who{display:flex;align-items:flex-end;gap:14px}
+.feature .nm{font-family:var(--f-head);font-weight:900;font-size:2.4em;line-height:1}
+.feature .why{border-left:4px solid var(--t);padding-left:14px}
+.hscroll{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+.hscroll > *{scroll-snap-align:start;flex:0 0 auto}
+.ptile{width:150px;height:200px;border-radius:4px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;border:0;cursor:pointer;text-align:left;position:relative;overflow:hidden;transition:transform .2s var(--ease)}
+.ptile:active{transform:scale(.97)}
+.ptile.o{background:var(--o);color:var(--on-o)} .ptile.t{background:var(--t);color:var(--on-t)} .ptile.l{background:var(--lemon);color:#1E2A4A}
+.ptile .ini{font-family:var(--f-head);font-weight:900;font-size:96px;line-height:.9;opacity:.9}
+.ptile b{font-size:1.05em}
+.ptile small{display:block;font-size:.78em;font-weight:700;opacity:.85;line-height:1.4}
+.stat{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.stat .big-num{font-size:3.6em;color:var(--t-deep)}
+.mapline{display:flex;gap:28px;align-items:flex-end}
+.mapline div{display:flex;flex-direction:column}
+.mapline .big-num{font-size:2.6em}
+.mapline small{font-weight:700;font-size:.8em;color:var(--ink-2)}
+
+/* ---------- 登録（1問ずつ） ---------- */
+.reg{gap:26px}
+.regtop{display:flex;align-items:center;gap:14px}
+.regbar{flex:1;height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+.regbar i{display:block;height:100%;background:var(--o);transition:width .4s var(--ease)}
+.regtop span{font-family:var(--f-head);font-weight:900;font-size:.9em;font-variant-numeric:tabular-nums}
+.regq{font-size:clamp(1.7em,7vw,2.3em);outline:none}
+.regbody{display:flex;flex-direction:column;gap:18px}
+.regnav{display:flex;gap:10px;margin-top:auto;padding-top:10px}
+.regnav .btn{flex:1}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label,.field legend{font-weight:700}
+.hint{font-size:.82em;color:var(--ink-2)}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;min-width:0}
+input[type=text],textarea,select{width:100%;min-height:56px;border:0;border-bottom:2px solid var(--ink);border-radius:0;background:transparent;padding:10px 2px;font-size:1.05em}
+textarea{min-height:110px;resize:vertical;border:2px solid var(--line);border-radius:6px;padding:12px;background:var(--paper)}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--o)}
+.bigpick{display:flex;flex-direction:column}
+.bigpick button{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;text-align:left;padding:16px 4px;border:0;border-bottom:1.5px solid var(--line);background:transparent;cursor:pointer;transition:padding .2s var(--ease)}
+.bigpick button b{font-family:var(--f-head);font-weight:900;font-size:1.35em;display:block;line-height:1.3}
+.bigpick button small{color:var(--ink-2);font-size:.85em}
+.bigpick button::after{content:"";width:26px;height:26px;border-radius:50%;border:2px solid var(--line);transition:all .2s}
+.bigpick button[aria-pressed="true"]{padding-left:14px}
+.bigpick button[aria-pressed="true"]::after{background:var(--o);border-color:var(--o);box-shadow:inset 0 0 0 5px var(--bg)}
+.wordpick{display:flex;flex-wrap:wrap;gap:4px 14px}
+.wordpick button{border:0;background:none;padding:4px 0;font-family:var(--f-head);font-weight:900;font-size:1.35em;color:var(--line);cursor:pointer;transition:color .2s,transform .2s var(--ease);min-height:44px;-webkit-text-stroke:0}
+.wordpick button[aria-pressed="true"]{color:var(--o-deep)}
+.wordpick button:nth-child(3n+2)[aria-pressed="true"]{color:var(--t-deep)}
+.wordpick button:nth-child(3n)[aria-pressed="true"]{color:var(--ink);background:linear-gradient(transparent 55%,var(--lemon) 55%)}
+.wordpick button:hover{color:var(--ink-2)}
+
+.dayscale{display:flex;flex-direction:column;gap:6px}
+.dayscale input{width:100%;accent-color:var(--o);height:44px}
+.dayscale .ends{display:flex;justify-content:space-between;font-weight:700;font-size:.88em}
+.dayscale output{font-family:var(--f-head);font-weight:900;font-size:1.3em}
+.sky{height:84px;border-radius:4px;position:relative;overflow:hidden;transition:background .5s}
+.sky i{position:absolute;width:46px;height:46px;border-radius:50%;top:20px;transition:left .5s var(--ease),background .5s,box-shadow .5s}
+
+/* ---------- 探す ---------- */
+.seg{display:flex;gap:2px;border-bottom:2px solid var(--rule)}
+.seg button{flex:1;min-height:48px;border:0;background:transparent;font-weight:700;font-size:.9em;cursor:pointer;color:var(--ink-2);position:relative}
+.seg button[aria-pressed="true"]{color:var(--ink)}
+.seg button[aria-pressed="true"]::after{content:"";position:absolute;left:20%;right:20%;bottom:-2px;height:4px;background:var(--o)}
+.bar{display:flex;align-items:flex-end;gap:16px}
+.bar .seg{flex:1}
+.vt{display:flex;gap:4px}
+.stage{position:relative;flex:1;min-height:460px}
+.card{position:absolute;inset:0;background:var(--paper);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;touch-action:none;user-select:none;will-change:transform;box-shadow:0 1px 0 var(--line),0 24px 40px -30px rgba(60,20,0,.55)}
+.card.back{transform:scale(.95) translateY(16px);opacity:.6}
+.card.anim{transition:transform .38s var(--ease),opacity .38s}
+.portrait{position:relative;flex:0 0 50%;padding:18px 20px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.portrait.o{background:var(--o);color:var(--on-o)} .portrait.t{background:var(--t);color:var(--on-t)} .portrait.l{background:var(--lemon);color:#1E2A4A}
+.portrait .big{position:absolute;right:-12px;bottom:-56px;font-family:var(--f-head);font-weight:900;font-size:240px;line-height:1;opacity:.22}
+.portrait .st{font-weight:700;font-size:.8em;letter-spacing:.06em;position:relative}
+.portrait .name{font-family:var(--f-head);font-weight:900;font-size:2.4em;line-height:1;position:relative}
+.portrait .area{font-weight:700;font-size:.9em;position:relative}
+.cardbody{flex:1;min-height:0;overflow-y:auto;padding:16px 20px 18px;display:flex;flex-direction:column;gap:10px}
+.cardbody .quote{font-size:1.08em}
+.cardbody .more{align-self:flex-start}
+.mk{font-size:.82em;font-weight:700}
+.mk.o{color:var(--o-deep)} .mk.t{color:var(--t)}
+.stamp{position:absolute;top:26px;padding:4px 14px;border:4px solid;border-radius:6px;font-family:var(--f-head);font-weight:900;font-size:1.3em;opacity:0;background:var(--paper);pointer-events:none;z-index:2}
+.stamp.s-same{left:20px;color:var(--o-deep);transform:rotate(-10deg)}
+.stamp.s-interest{left:50%;transform:translateX(-50%);top:36%;color:var(--t)}
+.stamp.s-skip{right:20px;color:var(--ink-2);transform:rotate(10deg)}
+.actions{display:grid;grid-template-columns:64px 1fr 1fr;gap:10px;align-items:center}
+.act{min-height:64px;border-radius:999px;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:.86em;line-height:1.25;padding:0 12px;transition:transform .15s var(--ease)}
+.act svg{width:22px;height:22px;flex:0 0 auto}
+.act.skip{width:64px;padding:0;background:transparent;box-shadow:inset 0 0 0 1.5px var(--ink-2);color:var(--ink-2)}
+.act.same{background:var(--o);color:var(--on-o)}
+.act.interest{background:var(--t);color:var(--on-t)}
+.act:active{transform:scale(.94)}
+.keys{font-size:.78em;color:var(--ink-2);margin:0}
+.list{display:flex;flex-direction:column}
+.lrow{display:grid;grid-template-columns:56px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.lrow>div{min-width:0;display:flex;flex-direction:column;gap:6px}
+.lrow p{margin:0}
+.lacts{display:flex;gap:8px;flex-wrap:wrap}
+.lacts button{min-height:44px;border-radius:999px;padding:0 14px;font-weight:700;font-size:.82em;cursor:pointer;border:0}
+.lacts .same{background:var(--o);color:var(--on-o)}
+.lacts .interest{background:var(--t);color:var(--on-t)}
+.done-label{font-weight:700;font-size:.85em;color:var(--ink-2)}
+
+/* ---------- 相手のページ（個人誌） ---------- */
+.zine-cover{border-radius:6px;padding:22px 22px 26px;position:relative;overflow:hidden}
+.zine-cover.o{background:var(--o);color:var(--on-o)} .zine-cover.t{background:var(--t);color:var(--on-t)} .zine-cover.l{background:var(--lemon);color:#1E2A4A} .zine-cover.me{background:var(--ink);color:var(--bg)}
+.zine-cover .vol{display:flex;justify-content:space-between;font-weight:700;font-size:.78em;letter-spacing:.1em}
+.zine-cover .nm{font-family:var(--f-head);font-weight:900;font-size:clamp(3.4em,17vw,5em);line-height:1;margin:26px 0 8px;letter-spacing:0}
+.zine-cover .ini{position:absolute;right:-30px;top:-40px;font-family:var(--f-head);font-weight:900;font-size:280px;line-height:1;opacity:.14}
+.zine-cover .quote{max-width:22em;position:relative}
+@media (min-width:960px){.zine-cover{margin-inline:0;border-radius:4px;padding:30px 36px}}
+.backlink{align-self:flex-start;min-height:44px;background:none;border:0;padding:0;font-weight:700;cursor:pointer;color:var(--ink-2)}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0}
+.facts dt{font-weight:700;font-size:.82em;color:var(--ink-2);padding-top:2px}
+.facts dd{margin:0}
+.overlap{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.overlap svg{display:block;width:100%;max-width:380px;height:auto;margin:0 auto}
+.olegend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.84em;font-weight:700}
+.olegend span{display:inline-flex;align-items:center;gap:8px}
+.olegend i{width:14px;height:14px;border-radius:50%}
+.cmpline{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cmpline .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:.9em}
+.cmpline .two div{padding-left:10px;border-left:4px solid var(--o)}
+.cmpline .two div + div{border-left-color:var(--t)}
+.cmpline .two small{display:block;font-weight:700;font-size:.78em;color:var(--ink-2)}
+.cmpline .res{font-size:.82em;font-weight:700}
+.opener{font-family:var(--f-story);font-weight:600;font-size:1.08em;background:var(--lemon-soft);padding:14px 16px;border-radius:4px;margin:0}
+
+/* ---------- 考える ---------- */
+.issue{border-radius:6px;position:relative;min-height:360px;color:#FFF7EC;background:#18223C;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.issue .bg{position:absolute;inset:0}
+.issue .bg svg{width:100%;height:100%;display:block}
+.issue .in{position:relative;padding:22px;display:flex;flex-direction:column;gap:12px;background:linear-gradient(180deg,rgba(18,26,46,0) 0%,rgba(18,26,46,.86) 38%)}
+.issue .wk{display:flex;justify-content:space-between;font-size:.78em;font-weight:700;letter-spacing:.1em;color:#FFD23F}
+.issue h1{font-family:var(--f-story);font-weight:800;font-size:clamp(2em,8.4vw,2.8em)}
+.issue p{margin:0}
+.issue .btn{background:linear-gradient(115deg,#FC4A03,#F49703);color:var(--on-o);align-self:flex-start}
+@media (min-width:960px){.issue{margin-inline:0;border-radius:4px}.issue .in{padding:30px 36px}}
+.eps{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.ep{flex:0 0 200px;scroll-snap-align:start;border:0;padding:0;background:transparent;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:8px}
+.ep .sw{height:250px;border-radius:4px;overflow:hidden;position:relative}
+.ep .sw svg{width:100%;height:100%;display:block}
+.ep .no{position:absolute;left:12px;top:8px;font-family:var(--f-head);font-weight:900;font-size:2.4em;color:#FFF7EC;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+.ep .done{position:absolute;right:10px;bottom:10px;background:var(--o);color:var(--on-o);font-size:.74em;font-weight:700;padding:2px 10px;border-radius:999px}
+.ep b{font-family:var(--f-head);font-weight:900;line-height:1.35}
+.ep small{color:var(--ink-2);font-size:.8em}
+.rowlink{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border:0;border-bottom:1px solid var(--line);background:transparent;cursor:pointer;text-align:left;width:100%;min-height:60px}
+.rowlink div{min-width:0}
+.rowlink small{display:block;color:var(--ink-2);font-size:.84em}
+.rowlink .ar{font-family:var(--f-head);font-weight:900;color:var(--o-deep);font-size:1.2em}
+.soon{display:flex;flex-wrap:wrap;gap:4px 14px}
+.soon span{font-family:var(--f-head);font-weight:700;color:var(--ink-2);opacity:.6}
+
+/* ---------- 対話ルーム・比較・メッセージ ---------- */
+.rules{background:var(--o-soft);border-radius:4px;padding:14px 16px}
+.rules ul{margin:6px 0 0;padding-left:1.2em}
+.post{padding:14px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.post header{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.8em;color:var(--ink-2);font-weight:700}
+.post p{margin:0;font-family:var(--f-story);font-weight:600}
+.post .rep{min-height:36px;border:0;background:transparent;font-size:.8em;font-weight:700;cursor:pointer;color:var(--ink-2);text-decoration:underline}
+.thread{display:flex;flex-direction:column;gap:10px;padding-bottom:10px}
+.bubble{max-width:82%;padding:10px 14px;border-radius:18px;line-height:1.6}
+.bubble.me{align-self:flex-end;background:var(--o);color:var(--on-o);border-bottom-right-radius:4px}
+.bubble small{display:block;font-size:.72em;opacity:.75;margin-top:2px}
+.composer{position:sticky;bottom:0;display:flex;gap:8px;align-items:flex-end;background:var(--bg);padding-top:10px}
+.composer textarea{min-height:52px;flex:1;border-radius:26px;padding:12px 16px}
+.composer .btn{min-height:52px;padding:0 18px}
+.mrow{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center;padding:14px 0;border:0;border-bottom:1px solid var(--line);background:transparent;cursor:pointer;text-align:left;width:100%}
+.mrow div{min-width:0}
+.mrow small{display:block;color:var(--ink-2);font-size:.84em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mrow time{font-size:.76em;color:var(--ink-2);font-weight:700}
+.contact{background:var(--t-soft);padding:12px 14px;border-radius:4px;display:flex;flex-direction:column;gap:6px}
+.crow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.crow span{user-select:all;font-weight:700;overflow-wrap:anywhere}
+.mini{min-height:42px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;padding:0 14px;font-weight:700;font-size:.8em;cursor:pointer;flex:0 0 auto}
+.safety{display:flex;flex-direction:column;gap:8px;padding:12px 0;border-top:2px solid var(--rule)}
+.safety select{border:2px solid var(--line);border-radius:6px;padding:8px;min-height:48px}
+
+/* ---------- つながり ---------- */
+.graphbox svg{display:block;width:100%;height:auto;max-width:460px;margin:0 auto}
+.graphbox .node{cursor:pointer}
+.graphbox .node:focus{outline:none}
+.graphbox .node:focus-visible .ring,.graphbox .node.sel .ring{stroke:var(--focus);stroke-width:4}
+.graphbox text{font-family:var(--f-body);font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.8em;color:var(--ink-2);font-weight:700}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:26px;border-top:4px solid var(--o)}
+.legend i.d{border-top:2px dashed var(--ink-2)}
+.legend i.c{border-top:2px solid var(--t)}
+.sheet{border-top:4px solid var(--o);padding-top:14px;display:flex;flex-direction:column;gap:10px}
+
+/* ---------- つながりの地図 ---------- */
+.mapwrap{overflow:auto;max-height:72vh;border-radius:8px;background:#FFF6EE;border:2px solid var(--ink);-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.mapwrap svg{display:block;font-family:var(--f-body)}
+.mapwrap .mnode{cursor:pointer}
+.mapwrap .mnode:focus{outline:none}
+.mapwrap .mnode:focus-visible > rect:first-child{stroke:#0E7C66;stroke-width:4}
+.maptools{display:flex;align-items:center;gap:8px}
+.maplegend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.8em;font-weight:700;color:var(--ink-2)}
+.maplegend span{display:inline-flex;align-items:center;gap:6px}
+.maplegend i{display:inline-block;width:26px}
+.maplegend b{display:inline-flex;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--bg);align-items:center;justify-content:center;font-size:.9em}
+.ztag{font-size:.72em;font-weight:700;border:1.5px solid;border-radius:4px;padding:1px 6px;color:#1E2A4A;white-space:nowrap}
+.path{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0;font-size:.92em}
+.path span{color:var(--o)}
+
+/* ---------- じぶん ---------- */
+.pp{background:var(--paper);border-radius:6px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 22px 40px -32px rgba(60,20,0,.6)}
+.pp-cover{background:var(--o);color:var(--on-o);padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pp-cover b{font-family:var(--f-head);font-weight:900;letter-spacing:.18em;font-size:.9em}
+.pp-cover span{font-size:.75em;font-weight:700}
+.pp-data{display:grid;grid-template-columns:88px 1fr;gap:16px;padding:18px}
+.pp-photo{width:88px;height:112px;border-radius:4px;display:flex;align-items:center;justify-content:center;background:var(--ink);color:var(--o);font-family:var(--f-head);font-weight:900;font-size:2.6em}
+.pp-fields{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;min-width:0}
+.pp-fields div{min-width:0}
+.pp-fields small{display:block;font-size:.66em;letter-spacing:.1em;color:var(--ink-2);font-weight:700}
+.pp-fields b{font-size:.95em;overflow-wrap:anywhere}
+.mrz{font-family:ui-monospace,"Cascadia Mono","Consolas",monospace;font-size:.7em;letter-spacing:.12em;padding:10px 18px 14px;color:var(--ink-2);overflow-wrap:anywhere;border-top:1px dashed var(--line)}
+.counts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.counts div{display:flex;flex-direction:column;gap:4px}
+.counts .big-num{font-size:2.8em}
+.counts div:nth-child(1) .big-num{color:var(--o-deep)} .counts div:nth-child(2) .big-num{color:var(--t-deep)} .counts div:nth-child(3) .big-num{background:linear-gradient(transparent 60%,var(--lemon) 60%);align-self:flex-start}
+.counts small{font-size:.8em;color:var(--ink-2);font-weight:700}
+.stamps{display:flex;gap:14px;overflow-x:auto;padding:8px 4px 12px;margin-inline:-4px}
+.stp{flex:0 0 96px;height:96px;border-radius:50%;border:3px solid var(--o-deep);color:var(--o-deep);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:.7em;line-height:1.3;padding:10px;transform:rotate(-8deg);box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 5px currentColor;background:var(--paper)}
+.stp:nth-child(2n){transform:rotate(6deg)}
+.stp small{font-family:var(--f-head);font-weight:900;font-size:1.1em}
+.stp.act{color:var(--t);border-color:var(--t)}
+.stp.off{border-style:dashed;box-shadow:none;color:var(--ink-2);border-color:var(--line);transform:none;background:transparent;opacity:.7}
+.flowerbox svg{display:block;width:100%;max-width:380px;height:auto;margin:0 auto}
+.seedlist{margin:0;padding:0;list-style:none;counter-reset:s}
+.seedlist li{counter-increment:s;display:grid;grid-template-columns:2.2em 1fr;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.seedlist li::before{content:counter(s,decimal-leading-zero);font-family:var(--f-head);font-weight:900;color:var(--o)}
+.timeline{list-style:none;margin:0;padding:0}
+.timeline li{display:grid;grid-template-columns:6.6em 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.92em}
+.timeline small{color:var(--ink-2);font-variant-numeric:tabular-nums;font-weight:700}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:14px;cursor:pointer;padding:14px 0;border-bottom:1px solid var(--line)}
+.toggle span{min-width:0}
+.toggle small{display:block;color:var(--ink-2);font-size:.84em}
+.sw-i{appearance:none;-webkit-appearance:none;width:54px;height:32px;border-radius:16px;background:var(--line);position:relative;flex:0 0 auto;cursor:pointer;transition:background .25s}
+.sw-i::after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:var(--paper);transition:transform .25s var(--ease);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.sw-i:checked{background:var(--o)}
+.sw-i:checked::after{transform:translateX(22px)}
+.sw-i:disabled{opacity:.5}
+
+/* ---------- 成立・通知 ---------- */
+.overlay{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;justify-content:center;background:var(--o);color:var(--on-o);
+  padding:calc(24px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.ov-inner{max-width:440px;width:100%;display:flex;flex-direction:column;gap:18px}
+.ov-inner .pair{display:flex;align-items:center}
+.ov-inner .pair .av{width:110px;height:110px;font-size:2.6em;border:5px solid var(--o)}
+.ov-inner .pair .av + .av{margin-left:-26px}
+.ov-inner .pair .av.me{animation:slideL .6s var(--ease) both}
+.ov-inner .pair .av.o,.ov-inner .pair .av.t,.ov-inner .pair .av.l{animation:slideR .6s var(--ease) both}
+@keyframes slideL{from{transform:translateX(-60px);opacity:0}to{transform:none;opacity:1}}
+@keyframes slideR{from{transform:translateX(60px);opacity:0}to{transform:none;opacity:1}}
+.ov-inner h2{font-size:clamp(2.8em,13vw,4em);line-height:1.05}
+.ov-inner p{margin:0;font-weight:700}
+.ov-inner .btn{width:100%}
+.ov-inner .btn.dark{background:var(--on-o);color:var(--o)}
+.ov-inner .btn.ghost{background:transparent;color:var(--on-o);box-shadow:inset 0 0 0 1.5px var(--on-o)}
+.toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:90;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:700;font-size:.88em;max-width:min(440px,calc(100vw - 32px));animation:toastIn .3s var(--ease)}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+
+/* =========================================================
+   社会シミュレーション（没入する物語）
+   ========================================================= */
+.sim{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;overflow:hidden;color:var(--s-fg);background:var(--s-bg);
+  --s-bg:#121A2E;--s-fg:#FFF6EE;--s-muted:rgba(255,246,238,.74);--s-panel:rgba(14,20,38,.6);--s-line:rgba(255,246,238,.22);--s-btn:#FC6203;--s-on-btn:#1E2A4A;--s-pick:#FC6203;--s-on-pick:#1E2A4A;--s-accent:#FFD23F}
+.sim[data-theme="justice"]{--s-bg:#EEEAE2;--s-fg:#1F1B17;--s-muted:#4A443E;--s-panel:rgba(246,242,234,.76);--s-line:rgba(31,27,23,.22);--s-btn:#1F1B17;--s-on-btn:#EEEAE2;--s-pick:#1F1B17;--s-on-pick:#EEEAE2;--s-accent:#A33A0C}
+.sim .scene{position:absolute;inset:0;transition:opacity .4s}
+.sim .scene svg{width:100%;height:100%;display:block}
+.sim .scene .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter 1.2s ease,transform 8s ease;transform:scale(1.04)}
+.sim .scene::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,20,38,.45) 0%,rgba(14,20,38,.08) 30%,rgba(14,20,38,.25) 60%,rgba(14,20,38,.75) 100%);transition:background 1s}
+.sim[data-phase="story"] .scene .photo{transform:scale(1.1)}
+.sim[data-theme="forest"][data-v="0"] .photo{filter:grayscale(.85) contrast(1.05) brightness(.8)}
+.sim[data-theme="forest"][data-v="1"] .photo{filter:saturate(1.35) brightness(1.05)}
+.sim[data-theme="forest"][data-v="2"] .photo{filter:saturate(.75)}
+.sim[data-theme="forest"][data-v="3"] .photo{filter:sepia(.25) saturate(1.1)}
+.sim[data-theme="drought"][data-v="0"] .photo,.sim[data-theme="drought"][data-v="1"] .photo,.sim[data-theme="drought"][data-v="2"] .photo{filter:sepia(.35) saturate(1.2) brightness(1.05)}
+.sim[data-theme="drought"][data-v="3"] .photo,.sim[data-theme="drought"][data-v="4"] .photo{filter:saturate(1.2) hue-rotate(-8deg)}
+.sim[data-theme="school"][data-v] .photo{filter:sepia(.3) saturate(1.3) brightness(1.08)}
+.sim[data-theme="school"][data-v=""] .photo{filter:grayscale(.5) brightness(.85)}
+.sim[data-theme="shelter"][data-cond="1"] .photo{filter:brightness(.45) saturate(.6)}
+.sim[data-theme="shelter"][data-v="1"] .photo,.sim[data-theme="shelter"][data-v="3"] .photo{filter:saturate(1.15) brightness(1.05)}
+.sim[data-theme="okinawa"][data-cond="1"] .photo{filter:saturate(.7) brightness(.85)}
+.sim[data-theme="justice"] .photo{filter:sepia(.15) brightness(.9)}
+.sim[data-theme="justice"][data-v="3"] .photo{filter:grayscale(.6) brightness(.95)}
+.credit{font-size:.74em;color:var(--s-muted, var(--ink-2));margin:0;line-height:1.6}
+.credit a{color:inherit;text-decoration:underline}
+.ep .sw .photo,.issue .bg .photo{width:100%;height:100%;object-fit:cover;display:block}
+.issue .bg .photo{filter:saturate(1.05)}
+.sim .scene *{transition:opacity 1s ease,fill 1s ease,transform 1s ease}
+.sim-top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:calc(10px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px))}
+.sim-close{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:rgba(18,26,46,.74);color:#FFF6EE;font-weight:700;font-size:.82em;cursor:pointer}
+.sim[data-theme="justice"] .sim-close{background:transparent;color:var(--s-fg);box-shadow:inset 0 0 0 1.5px var(--s-fg)}
+.prog{display:flex;flex-direction:column;align-items:flex-end;gap:6px;background:rgba(18,26,46,.74);color:#FFF6EE;border-radius:14px;padding:6px 12px;font-size:.74em;font-weight:700;letter-spacing:.06em}
+.sim[data-theme="justice"] .prog{background:transparent;color:var(--s-fg)}
+.prog .bars{display:flex;gap:5px}
+.prog .bars i{width:22px;height:3px;border-radius:2px;background:rgba(255,246,238,.3)}
+.sim[data-theme="justice"] .prog .bars i{background:var(--s-line)}
+.prog .bars i.on{background:var(--o)}
+.sim-ui{position:relative;z-index:2;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:0 max(12px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+.panel{width:100%;max-width:640px;margin:0 auto;background:var(--s-panel);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);text-shadow:0 1px 2px rgba(10,14,28,.45);box-shadow:0 0 0 1px rgba(255,246,238,.12);border-radius:22px;padding:22px 20px;max-height:100%;overflow-y:auto;display:flex;flex-direction:column;gap:16px;animation:rise .45s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.panel:focus{outline:none}
+.sim[data-theme="justice"] .sim-ui{justify-content:center}
+.sim[data-theme="justice"] .panel{border-radius:2px;border-top:4px solid #A33A0C;padding:26px 22px;max-width:580px;background:var(--s-panel)}
+.sim[data-theme="justice"] .sim-close{background:rgba(18,26,46,.74);color:#FFF6EE;box-shadow:none}
+.sim[data-theme="justice"] .prog{background:rgba(18,26,46,.74);color:#FFF6EE}
+.sim[data-theme="justice"] .prog .bars i{background:rgba(255,246,238,.3)}
+.sim[data-theme="forest"] .sim-ui{justify-content:flex-start}
+.sim[data-phase="others"] .sim-ui,.sim[data-phase="result"] .sim-ui{justify-content:flex-start}
+.sim[data-phase="others"] .panel,.sim[data-phase="result"] .panel{max-width:700px}
+@media (min-width:900px){
+  .sim[data-theme="drought"] .sim-ui{align-items:flex-end;justify-content:center}
+  .sim[data-theme="drought"] .panel{max-width:460px;margin:0}
+  .sim[data-theme="shelter"] .panel{max-width:780px}
+}
+.steplab{font-size:.74em;font-weight:700;letter-spacing:.14em;color:var(--s-accent)}
+.kicker{font-family:var(--f-story);font-weight:800;font-size:clamp(2.2em,9.6vw,3.5em);line-height:1.22;white-space:pre-line;margin:0;text-wrap:balance}
+.storyline{font-family:var(--f-story);font-weight:600;font-size:1.16em;line-height:1.95;margin:0}
+.storyline.old{opacity:.55}
+.fadein{animation:fadeUp .6s var(--ease) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.q{font-family:var(--f-story);font-weight:800;font-size:1.42em;line-height:1.5;margin:0;text-wrap:balance}
+.srow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.sbtn{min-height:54px;border-radius:999px;border:0;padding:0 24px;font-weight:700;cursor:pointer;background:var(--s-btn);color:var(--s-on-btn);display:inline-flex;align-items:center;gap:8px;transition:transform .15s var(--ease),opacity .2s}
+.sbtn:active{transform:scale(.96)}
+.sbtn.ghost{background:transparent;color:var(--s-fg);box-shadow:inset 0 0 0 1.5px var(--s-line)}
+.sbtn:disabled{opacity:.35;cursor:not-allowed}
+.muted{color:var(--s-muted)}
+.prev{font-size:.85em;color:var(--s-muted);margin:0}
+.otherbtn{align-self:flex-start;background:none;border:0;color:var(--s-fg);font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px;padding:0}
+.otherbtn[aria-pressed="true"]{color:var(--s-accent)}
+.sim textarea{background:rgba(255,246,238,.06);border-color:var(--s-line);color:var(--s-fg);min-height:84px}
+.sim[data-theme="justice"] textarea{background:#fff}
+.sim textarea::placeholder{color:var(--s-muted)}
+.sim input:focus,.sim textarea:focus{border-color:var(--s-accent)}
+
+.sim[data-theme="justice"] .panel{text-shadow:0 1px 1px rgba(255,255,255,.6);box-shadow:none}
+.sim[data-phase="others"] .panel,.sim[data-phase="result"] .panel{--s-panel:rgba(14,20,38,.8)}
+.sim[data-theme="justice"][data-phase="others"] .panel,.sim[data-theme="justice"][data-phase="result"] .panel{--s-panel:rgba(246,242,234,.9)}
+.sim .scene::after{background:linear-gradient(180deg,rgba(14,20,38,.4) 0%,rgba(14,20,38,.05) 30%,rgba(14,20,38,.12) 60%,rgba(14,20,38,.45) 100%)}
+.slip,.room,.sbtn,.yn button[aria-pressed="true"],.copts button[aria-pressed="true"],.dir[aria-pressed="true"]{text-shadow:none}
+/* 選び方 1：提案メモ（司法） */
+.slips{display:flex;flex-direction:column;gap:10px;padding:4px 2px}
+.slip{position:relative;text-align:left;border:0;cursor:pointer;background:#fff;color:#1F1B17;padding:16px 18px 16px 52px;font-family:var(--f-story);font-weight:600;font-size:1.05em;line-height:1.6;box-shadow:0 1px 0 rgba(0,0,0,.08),0 8px 18px -14px rgba(0,0,0,.5);transition:transform .25s var(--ease),box-shadow .25s}
+.slip:nth-child(odd){transform:rotate(-.6deg)} .slip:nth-child(even){transform:rotate(.5deg)}
+.slip .lt{position:absolute;left:16px;top:16px;font-family:var(--f-head);font-weight:900;color:#A33A0C}
+.slip[aria-pressed="true"]{transform:rotate(0) translateX(10px);box-shadow:-6px 0 0 #A33A0C,0 14px 24px -14px rgba(0,0,0,.6)}
+.slip[aria-pressed="true"]::after{content:"提出";position:absolute;right:12px;top:50%;transform:translateY(-50%) rotate(-12deg);font-family:var(--f-head);font-weight:900;font-size:.8em;color:#A33A0C;border:3px solid #A33A0C;border-radius:50%;width:50px;height:50px;display:flex;align-items:center;justify-content:center;animation:popin .35s var(--ease)}
+@keyframes popin{from{transform:translateY(-50%) rotate(-12deg) scale(1.8);opacity:0}to{transform:translateY(-50%) rotate(-12deg) scale(1);opacity:1}}
+/* 選び方 2：自分を中心に、どこへ動くか（災害） */
+.around{display:grid;grid-template-columns:1fr 92px 1fr;grid-template-rows:auto auto auto;gap:8px;align-items:stretch}
+.around .me{grid-column:2;grid-row:2;align-self:center;justify-self:center;width:84px;height:84px;border-radius:50%;background:var(--o);color:var(--on-o);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85em;position:relative}
+.around .me::before{content:"";position:absolute;inset:-10px;border-radius:50%;border:2px dashed rgba(252,98,3,.7);animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dir{border:1.5px solid var(--s-line);background:rgba(255,246,238,.04);color:var(--s-fg);border-radius:16px;padding:12px;font-weight:700;font-size:.9em;line-height:1.45;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:4px;transition:all .2s}
+.dir .ar{font-family:var(--f-head);font-weight:900;color:var(--s-accent);font-size:1.2em}
+.dir[aria-pressed="true"]{background:var(--o);color:var(--on-o);border-color:var(--o)}
+.dir[aria-pressed="true"] .ar{color:var(--on-o)}
+.dir.d0{grid-column:1 / span 3;grid-row:1;text-align:center;align-items:center}
+.dir.d1{grid-column:3;grid-row:2}
+.dir.d2{grid-column:1;grid-row:2}
+.dir.d3{grid-column:1 / span 3;grid-row:3;text-align:center;align-items:center}
+/* 選び方 3：スライダー（森） */
+.scale{display:flex;flex-direction:column;gap:10px}
+.scale input[type=range]{width:100%;height:44px;accent-color:var(--o)}
+.scale .ticks{display:grid;grid-template-columns:repeat(3,1fr);font-weight:700;font-size:.86em;line-height:1.4}
+.scale .ticks span:nth-child(2){text-align:center} .scale .ticks span:nth-child(3){text-align:right}
+.scale .ticks span.on{color:var(--s-accent)}
+.scale .now{font-family:var(--f-story);font-weight:800;font-size:1.25em;min-height:1.6em;margin:0}
+.alt{display:flex;align-items:center;gap:12px;border-top:1px solid var(--s-line);padding-top:12px}
+/* 選び方 4：水を配る（水不足） */
+.drops{display:flex;align-items:center;gap:10px;font-weight:700}
+.drops .left{display:flex;gap:4px;flex-wrap:wrap}
+.drops .left i{width:12px;height:16px;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;background:#6FB6D6;transform:rotate(180deg)}
+.buckets{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.bucket{display:flex;flex-direction:column;align-items:center;gap:6px}
+.bucket .glass{width:100%;max-width:70px;height:130px;border:2px solid var(--s-fg);border-top:0;border-radius:0 0 12px 12px;position:relative;overflow:hidden}
+.bucket .fill{position:absolute;left:0;right:0;bottom:0;background:#6FB6D6;transition:height .35s var(--ease)}
+.bucket b{font-family:var(--f-head);font-weight:900;font-size:1.3em;font-variant-numeric:tabular-nums}
+.bucket .pm{display:flex;gap:4px}
+.bucket .pm button{width:36px;height:40px;border-radius:10px;border:1.5px solid var(--s-line);background:transparent;color:var(--s-fg);font-weight:900;font-size:1.1em;cursor:pointer}
+.bucket .pm button:disabled{opacity:.3}
+.bucket span{font-size:.82em;font-weight:700}
+.talkbtn{border:1.5px solid var(--s-line);background:transparent;color:var(--s-fg);border-radius:14px;padding:12px 14px;text-align:left;font-weight:700;cursor:pointer;min-height:52px}
+.talkbtn[aria-pressed="true"]{background:var(--o);color:var(--on-o);border-color:var(--o)}
+/* 選び方 5：鍵を渡す部屋（学校） */
+.bldg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(255,246,238,.08);padding:6px;border-radius:6px;position:relative}
+.bldg::before{content:"";position:absolute;left:50%;top:-22px;transform:translateX(-50%);border:22px solid transparent;border-bottom-color:rgba(255,246,238,.12);border-top:0}
+.room{min-height:76px;border:0;border-radius:4px;background:#2E2238;color:#FFF6EE;font-weight:700;font-size:.88em;line-height:1.4;padding:10px;cursor:pointer;text-align:left;display:flex;flex-direction:column;justify-content:space-between;transition:background .3s,color .3s}
+.room small{opacity:.7;font-size:.82em}
+.room.all{grid-column:1 / span 2}
+.room[aria-pressed="true"]{background:#FFCF7A;color:#2A1A10}
+.room[aria-pressed="true"] small::before{content:"鍵を渡した　"}
+.chosen{font-size:.88em;color:var(--s-muted);margin:0;min-height:1.5em}
+
+/* 選び方 6：住民の声（沖縄） */
+.voices{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory}
+.vbub{flex:0 0 72%;max-width:280px;scroll-snap-align:start;text-align:left;border:1.5px solid var(--s-line);background:rgba(255,246,238,.05);color:var(--s-fg);border-radius:18px 18px 18px 4px;padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:6px;transition:background .25s,border-color .25s}
+.vbub b{font-size:.82em;color:var(--s-accent)}
+.vbub span{font-family:var(--f-story);font-weight:600;line-height:1.7;font-size:.98em}
+.vbub:not(.open) span{opacity:.6;font-family:var(--f-body);font-size:.86em}
+.vbub.open{background:rgba(255,246,238,.12);border-color:var(--s-accent)}
+
+/* 理由：大事な順に3つ */
+.rank{display:flex;flex-direction:column;gap:8px}
+.rank button{display:grid;grid-template-columns:34px 1fr;align-items:center;gap:10px;text-align:left;min-height:52px;border:1.5px solid var(--s-line);background:transparent;color:var(--s-fg);border-radius:14px;padding:6px 12px;font-weight:700;cursor:pointer;transition:all .2s}
+.rank button i{width:30px;height:30px;border-radius:50%;border:1.5px dashed var(--s-line);display:flex;align-items:center;justify-content:center;font-style:normal;font-family:var(--f-head);font-weight:900}
+.rank button[data-rank]{border-color:var(--o)}
+.rank button[data-rank] i{background:var(--o);border:0;color:var(--on-o);animation:popin2 .3s var(--ease)}
+@keyframes popin2{from{transform:scale(1.6)}to{transform:scale(1)}}
+.sim[data-theme="justice"] .rank button[data-rank] i{background:#1F1B17;color:#EEEAE2}
+.sim[data-theme="justice"] .rank button[data-rank]{border-color:#1F1B17}
+.hes{display:flex;flex-direction:column;gap:6px}
+.hes input{width:100%;accent-color:var(--o);height:40px}
+.hes .ends{display:flex;justify-content:space-between;font-size:.8em;font-weight:700;color:var(--s-muted)}
+.hes output{font-family:var(--f-story);font-weight:800;font-size:1.1em}
+/* 条件 */
+.twist{font-family:var(--f-story);font-weight:600;font-size:1.18em;line-height:1.9;margin:0;border-left:4px solid var(--s-accent);padding-left:14px}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.yn button{min-height:84px;border-radius:18px;border:1.5px solid var(--s-line);background:transparent;color:var(--s-fg);font-family:var(--f-head);font-weight:900;font-size:1.25em;cursor:pointer;transition:all .2s}
+.yn button[aria-pressed="true"]{background:var(--s-pick);color:var(--s-on-pick);border-color:var(--s-pick)}
+.copts{display:flex;flex-direction:column;gap:8px}
+.copts button{min-height:52px;border-radius:14px;border:1.5px solid var(--s-line);background:transparent;color:var(--s-fg);text-align:left;padding:0 14px;font-weight:700;cursor:pointer}
+.copts button[aria-pressed="true"]{background:var(--s-pick);color:var(--s-on-pick);border-color:var(--s-pick)}
+/* その後・ほかの人 */
+.conseq{font-family:var(--f-story);font-weight:600;font-size:1.2em;line-height:1.9;margin:0}
+.youchose{font-size:.84em;color:var(--s-muted);margin:0}
+.safetynote{border:1.5px solid var(--s-accent);border-radius:14px;padding:12px 14px;font-size:.9em;margin:0}
+.srcs{display:flex;flex-direction:column;gap:6px;font-size:.9em}
+.srcs a{color:var(--s-accent);font-weight:700}
+.voice{margin:0;font-family:var(--f-story);font-weight:600;padding:2px 0 2px 14px;border-left:3px solid var(--s-line)}
+.legend2{display:flex;flex-direction:column;gap:4px;font-size:.88em}
+.legend2 div{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;padding:4px 0}
+.legend2 i{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:.66em;font-weight:900;color:#1E2A4A}
+.legend2 .you{color:var(--s-accent)}
+.legend2 b{font-family:var(--f-head);font-weight:900;font-variant-numeric:tabular-nums}
+.matrix svg{display:block;width:100%;max-width:300px;height:auto;margin:0 auto}
+.water{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:end}
+.water div{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.8em;font-weight:700}
+.water .glass{width:100%;max-width:64px;height:110px;border:2px solid var(--s-fg);border-top:0;border-radius:0 0 12px 12px;position:relative;overflow:hidden}
+.water .fill{position:absolute;left:0;right:0;bottom:0;background:#6FB6D6;transition:height 1s ease}
+.water b{font-family:var(--f-head);font-weight:900;font-size:1.25em}
+.chiprow{display:flex;flex-wrap:wrap;gap:8px}
+.schip{min-height:44px;border-radius:999px;border:1.5px solid var(--s-line);background:transparent;color:var(--s-fg);padding:0 16px;font-weight:700;cursor:pointer;font-size:.9em}
+.schip[aria-pressed="true"]{background:var(--s-pick);color:var(--s-on-pick);border-color:var(--s-pick)}
+
+/* シーンの変化 */
+.beam{transform-origin:200px 640px}
+.sim[data-v="0"] .beam{transform:rotate(-7deg)}
+.sim[data-v="1"] .beam{transform:rotate(-2deg)}
+.sim[data-v="2"] .beam{transform:rotate(7deg)}
+.sim[data-v="3"] .beam line{stroke-dasharray:6 8}
+.hw,.gw{fill:#262634}
+.sim[data-v="0"] .hw.a,.sim[data-v="1"] .hw,.sim[data-v="3"] .gw,.sim[data-v="2"] .hw.b{fill:#FFC46B}
+.link1,.radio,.crane,.birds,.bld,.flags,.smog,.steam,.shield,.night{opacity:0}
+.sim[data-v="1"] .link1,.sim[data-v="2"] .radio{opacity:.9}
+.sim[data-cond="1"] .night{opacity:.45}
+.sim[data-v="0"] .crane,.sim[data-v="0"] .smog{opacity:1}
+.sim[data-v="0"] .rt,.sim[data-v="2"] .rt{opacity:0}
+.sim[data-v="1"] .birds{opacity:.85}
+.sim[data-v="2"] .bld,.sim[data-v="0"] .bld{opacity:1}
+.sim[data-v="3"] .flags{opacity:1}
+.w,.gymw{fill:#3A2D40}
+.sim[data-v="0"] .w.a,.sim[data-v="1"] .w.b,.sim[data-v="2"] .w.c,.sim[data-v="4"] .w.m,.sim[data-v="3"] .gymw{fill:#FFCF7A}
+.sim[data-v="2"] .steam,.sim[data-v="3"] .shield{opacity:.9}
+.water-level{transition:transform 1s var(--ease)}
+
+/* 結果 */
+.flower{color:var(--s-fg)}
+.flower svg{display:block;width:100%;max-width:360px;height:auto;margin:0 auto}
+.petal{transform-origin:0 0;animation:grow 1s var(--ease) both}
+@keyframes grow{from{transform:scale(0)}to{transform:scale(1)}}
+.net svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}
+.net .ln{stroke-dasharray:240;stroke-dashoffset:240;animation:draw 1.2s ease forwards}
+.net .nd{animation:pop .6s var(--ease) both}
+@keyframes pop{from{transform:scale(.5);opacity:0}to{transform:none;opacity:1}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.mt{display:flex;gap:4px;border-bottom:1px solid var(--s-line)}
+.mt button{flex:1;min-height:52px;border:0;background:transparent;color:var(--s-muted);font-family:var(--f-head);font-weight:900;cursor:pointer;border-bottom:4px solid transparent;font-size:1em}
+.mt button[aria-selected="true"]{color:var(--s-fg);border-bottom-color:var(--o)}
+.person{display:flex;flex-direction:column;gap:12px;padding:16px 0;border-bottom:1px solid var(--s-line)}
+.person .ph{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center}
+.person .ph div{min-width:0}
+.person .two-fl{color:var(--s-fg)}
+.person .two-fl svg{display:block;width:100%;max-width:260px;height:auto;margin:0 auto}
+.person dl{margin:0;display:grid;gap:10px}
+.person dt{font-size:.74em;font-weight:700;letter-spacing:.1em;color:var(--s-accent)}
+.person dd{margin:0}
+.person .op{font-family:var(--f-story);font-weight:600;border-left:3px solid var(--o);padding-left:12px}
+.pacts{display:flex;flex-wrap:wrap;gap:8px}
+.pacts button{min-height:46px;border-radius:999px;padding:0 16px;font-weight:700;cursor:pointer;border:0;font-size:.88em}
+.pacts .same{background:var(--o);color:var(--on-o)}
+.pacts .interest{background:#2BBF9E;color:#1E2A4A}
+.pacts .blk{background:transparent;box-shadow:inset 0 0 0 1.5px var(--s-line);color:var(--s-fg)}
+.tagedit{display:flex;flex-wrap:wrap;gap:8px}
+.tagedit span{display:inline-flex;align-items:center;gap:2px;min-height:40px;padding:0 4px 0 14px;border-radius:999px;background:rgba(255,246,238,.12);font-weight:700;font-size:.9em}
+.tagedit button{width:32px;height:32px;border-radius:50%;border:0;background:transparent;color:var(--s-fg);cursor:pointer;font-weight:900}
+.addtag{display:flex;gap:8px}
+.addtag input{flex:1;min-width:0;min-height:48px;border-bottom-color:var(--s-fg);color:var(--s-fg)}
+.perm{display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--s-line);padding-top:14px}
+.perm label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.perm input{width:22px;height:22px;accent-color:var(--o);flex:0 0 auto;margin-top:4px}
+.perm fieldset{gap:6px}
+.perm legend{font-weight:700;margin-bottom:4px}
+
+/* PDF */
+.report-host{position:fixed;left:-12000px;top:0;z-index:-1}
+.rp{width:794px;height:1123px;background:#FFF7EC;color:#1E2A4A;padding:56px 60px;font-family:var(--f-body);font-size:15px;line-height:1.8;overflow:hidden;display:flex;flex-direction:column;gap:18px;position:relative}
+.rp h2{font-family:var(--f-head);font-weight:900;font-size:19px;color:#1E2A4A;border-top:2px solid #1E2A4A;padding-top:8px}
+.rp .rp-head{color:#1E2A4A;display:flex;justify-content:space-between;align-items:flex-end;background:#FC6203;margin:-56px -60px 0;padding:34px 60px 18px}
+.rp .rp-head b{font-family:var(--f-head);font-weight:900;font-size:34px;letter-spacing:.04em}
+.rp .rp-foot{position:absolute;left:60px;right:60px;bottom:28px;display:flex;justify-content:space-between;font-size:11px;color:#56607A}
+.rp .two{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.rp ul{margin:0;padding-left:1.2em}
+.rp .stamps{flex-wrap:wrap;overflow:visible}
+.rp .stp{background:#fff;color:#B23A0A;border-color:#B23A0A;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px #B23A0A}
+.rp .stp.act{color:#0E7C66;border-color:#0E7C66;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px #0E7C66}
+.rp .stp.off{color:#9A8070;border-color:#E5D3C3;box-shadow:none;background:transparent}
+.rp .pp{box-shadow:none;background:#fff;color:#1E2A4A;border:1px solid #EAD5C3}
+.rp .pp-photo{background:#1E2A4A;color:#FC6203}
+.rp .pp-fields small,.rp .mrz{color:#56607A}
+.rp .intro{white-space:pre-wrap;font-family:var(--f-story);font-weight:600;background:#fff;border-radius:6px;padding:16px 18px}
+.rp .flowerbox{color:#1E2A4A}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.net .ln{stroke-dashoffset:0}}
+</style>
+
+<div class="app">
+  <header class="top">
+    <button class="logo" id="logo" aria-label="ともしび ホームへ"><span><i></i> ともしび</span><small>社会を考える人と出会う</small></button>
+    <div class="hbtns"><button class="hbtn msg" id="msgBtn" aria-label="メッセージ" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="badge" id="badge" hidden></span></button><button class="hbtn" id="fontBtn" aria-pressed="false" aria-label="文字を大きくする">Aa</button></div>
+  </header>
+  <main id="main" tabindex="-1"></main>
+  <nav class="tabs" id="tabs" aria-label="メニュー" hidden>
+    <button data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg>ホーム</button>
+    <button data-go="explore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2" transform="rotate(-6 12 12)"/><path d="M4 7v12" opacity=".5"/><path d="M20 5v12" opacity=".5"/></svg>探す</button>
+    <button data-go="think"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M9 10h6"/></svg>考える</button>
+    <button data-go="graph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="1"/><rect x="13" y="4" width="8" height="7" rx="1"/><rect x="8" y="14" width="8" height="7" rx="1"/><path d="M7 11v2h5v1M17 11v2h-5"/></svg>地図</button>
+    <button data-go="passport"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.4-6 8-6s6.8 2 8 6"/></svg>じぶん</button>
+  </nav>
+</div>
+<div id="live" class="sr" aria-live="polite"></div>
+
+<script>
+(() => {
+/* =========================================================
+   見本データ（実在の人物・実際の回答ではありません）
+   ========================================================= */
+const THEMES = ["環境・気候","教育","子ども・若者","貧困・格差","地域づくり","食と農","ジェンダー","難民・移民","福祉・障害","平和・人権","防災","動物","国際協力"];
+const STATUS = ["活動している","これから活動したい","関心がある"];
+const STATUS_SUB = ["もう何かに取り組んでいる","やりたいことが見えてきた","まだ気になっている段階"];
+const AGES = ["18歳未満","18〜29歳","30代","40代","50代","60代以上"];
+const SEEK = ["仲間","相談相手","協業・コラボ","情報交換","手伝ってくれる人"];
+const LIFE = ["アウトドア","料理","読書","音楽","旅行","スポーツ","映画・ドラマ","ゲーム","子育て中","動物と暮らす","カフェめぐり","手しごと"];
+const SKILLS = ["SNSで発信","デザイン","企画・運営","文章を書く","調べもの","人前で話す","体を動かす作業","料理","写真・動画","語学"];
+const WANT = ["イベントを開きたい","学び合いたい","現場で手を動かしたい","発信したい","仕組みをつくりたい","誰かを手伝いたい"];
+const AX = ["fair","indiv","safety","long","feasible","dialogue","speed","future"];
+const AXL = {fair:"公平性",indiv:"一人ひとりの事情",safety:"安全性",long:"長期的な影響",feasible:"実現可能性",dialogue:"対話と合意形成",speed:"迅速な判断",future:"将来の世代"};
+
+const PEOPLE = [
+ {id:1,name:"みなみ",area:"東京都",status:0,themes:["環境・気候","地域づくり"],doing:"商店街で量り売りの日を月1回開いています。プラごみを減らしたい。",seeking:["仲間","協業・コラボ"],likesYou:true,ig:"@minami_zerowaste",line:"minami-eco",
+  life:["料理","カフェめぐり","朝型"],skills:["企画・運営","SNSで発信"],want:["イベントを開きたい","発信したい"],sim:{ax:{long:2,future:2,feasible:1,dialogue:1},acts:{2:1,3:2,4:3,5:4},talk:true,open:"開発の話では、雇用より森を残したい気持ちが強いです。でも反対するだけでは前に進まないとも思っています。"}},
+ {id:2,name:"ケンタ",area:"大阪府",status:1,themes:["教育","子ども・若者"],doing:"学習支援のNPOに入りたくて情報を集めています。大学3年。",seeking:["相談相手","情報交換"],likesYou:false,later:true,ig:"@kenta_edu",line:"kenta0412",
+  life:["ゲーム","スポーツ","夜型"],skills:["調べもの","文章を書く"],want:["学び合いたい"],sim:{ax:{fair:2,speed:1,feasible:2},acts:{2:0,3:0,4:2,5:2},talk:false,open:"地元に仕事がないと若い人は残れない。だから開発を進める方を選びました。"}},
+ {id:3,name:"あやね",area:"福岡県",status:0,themes:["ジェンダー","平和・人権"],doing:"高校生向けに生理の貧困についての出張授業をしています。",seeking:["協業・コラボ","手伝ってくれる人"],likesYou:true,ig:"@ayane_voice",line:"ayane-v",
+  life:["読書","映画・ドラマ","夜型"],skills:["人前で話す","文章を書く"],want:["発信したい","仕組みをつくりたい"],sim:{ax:{indiv:3,fair:2,dialogue:1},acts:{2:3,3:3,4:0,5:0},talk:true,open:null}},
+ {id:4,name:"たけし",area:"長野県",status:0,themes:["食と農","地域づくり","環境・気候"],doing:"耕作放棄地を借りて、週末だけの田んぼ体験をやっています。",seeking:["仲間","手伝ってくれる人"],likesYou:true,ig:"@takeshi_tanbo",line:"takeshi-farm",
+  life:["アウトドア","料理","朝型"],skills:["体を動かす作業","料理"],want:["現場で手を動かしたい"],sim:{ax:{feasible:3,long:2,future:1},acts:{2:1,3:2,4:1,5:2},talk:false,open:"水は農業に回すべきだと考えました。食べるものがなくなれば、暮らしも守れないからです。"}},
+ {id:5,name:"リン",area:"神奈川県",status:2,themes:["難民・移民","国際協力"],doing:"ベトナム出身。日本で暮らす外国ルーツの子の居場所に関心があります。",seeking:["情報交換","仲間"],likesYou:false,later:true,ig:"@lin_bridge",line:"lin-bridge",
+  life:["料理","旅行","音楽"],skills:["語学","写真・動画"],want:["学び合いたい","誰かを手伝いたい"],sim:{ax:{indiv:2,dialogue:3,fair:1},acts:{2:2,3:3,4:4,5:4},talk:true,open:"育った国では、まず家族の安否を確かめるのが当たり前でした。日本の感覚とのちがいが面白いです。"}},
+ {id:6,name:"さくら",area:"宮城県",status:0,themes:["防災","子ども・若者"],doing:"子ども向けの防災キャンプを企画しています。震災の経験を伝えたい。",seeking:["協業・コラボ","相談相手"],likesYou:true,ig:"@sakura_bousai",line:"sakura-camp",
+  life:["アウトドア","子育て中"],skills:["企画・運営","人前で話す"],want:["イベントを開きたい","仕組みをつくりたい"],sim:{ax:{safety:3,speed:2,future:1},acts:{2:3,3:3,4:0,5:3},talk:true,open:null}},
+ {id:7,name:"ゆうと",area:"京都府",status:1,themes:["福祉・障害","教育"],doing:"手話を勉強中。聞こえない人と一緒にできるイベントを作りたい。",seeking:["仲間","相談相手"],likesYou:false,ig:"@yuto_shuwa",line:"yuto-hands",
+  life:["音楽","手しごと"],skills:["語学","人前で話す"],want:["学び合いたい","誰かを手伝いたい"],sim:{ax:{indiv:3,dialogue:1,fair:1},acts:{2:1,3:2,4:0,5:4},talk:true,open:"障害のある人が避難所で困らないかが、一番気になりました。"}},
+ {id:8,name:"まい",area:"北海道",status:0,themes:["動物","環境・気候"],doing:"保護犬の譲渡会を手伝っています。SNSの発信が得意です。",seeking:["協業・コラボ","情報交換"],likesYou:true,ig:"@mai_wanko",line:"mai-dogs",
+  life:["動物と暮らす","カフェめぐり"],skills:["SNSで発信","写真・動画","デザイン"],want:["発信したい"],sim:{ax:{future:2,long:2,speed:1},acts:{2:1,3:1,4:3,5:0},talk:false,open:"森は一度失うと戻らないので、中止を選びました。"}},
+ {id:9,name:"そうた",area:"愛知県",status:2,themes:["貧困・格差","子ども・若者"],doing:"会社員。子ども食堂のニュースを見て、何かできないか考えています。",seeking:["情報交換","仲間"],likesYou:false,later:true,ig:"@sota_kodomo",line:"sota-k",
+  life:["スポーツ","映画・ドラマ","子育て中"],skills:["調べもの","企画・運営"],want:["学び合いたい","仕組みをつくりたい"],sim:{ax:{feasible:2,fair:2,dialogue:1},acts:{2:2,3:2,4:2,5:2},talk:true,open:"会社員として、仕事を生むことも社会への貢献だと思っています。"}},
+ {id:10,name:"はるか",area:"広島県",status:0,themes:["平和・人権","国際協力","教育"],doing:"被爆者の方の証言を英語に訳して届けるプロジェクトをしています。",seeking:["手伝ってくれる人","協業・コラボ"],likesYou:true,ig:"@haruka_peace",line:"haruka-p",
+  life:["読書","旅行","音楽"],skills:["語学","文章を書く"],want:["発信したい","学び合いたい"],sim:{ax:{dialogue:3,long:2,future:1},acts:{2:2,3:3,4:4,5:4},talk:true,open:null}},
+ {id:11,name:"だいち",area:"沖縄県",status:0,themes:["環境・気候","地域づくり"],doing:"海岸のごみ拾いを毎週日曜に。観光客も参加できる形にしています。",seeking:["仲間","協業・コラボ"],likesYou:false,ig:"@daichi_beach",line:"daichi-umi",
+  life:["アウトドア","スポーツ","朝型"],skills:["体を動かす作業","写真・動画"],want:["現場で手を動かしたい","イベントを開きたい"],sim:{ax:{future:3,long:1,speed:1},acts:{2:1,3:1,4:3,5:0},talk:false,open:"経済の話も大事ですが、海も森も次の世代から借りているものだと思います。"}},
+ {id:12,name:"えみ",area:"埼玉県",status:1,themes:["食と農","貧困・格差"],doing:"フードバンクの仕組みを地元でもつくりたいと思っています。",seeking:["相談相手","手伝ってくれる人"],likesYou:true,ig:"@emi_foodbank",line:"emi-fb",
+  life:["料理","子育て中","手しごと"],skills:["料理","企画・運営"],want:["仕組みをつくりたい","誰かを手伝いたい"],sim:{ax:{fair:2,indiv:2,feasible:1},acts:{2:3,3:2,4:0,5:1},talk:true,open:null}},
+ {id:13,name:"こうへい",area:"兵庫県",status:2,themes:["福祉・障害","地域づくり"],doing:"介護の仕事をしています。地域の人が集まれる場に興味あり。",seeking:["情報交換"],likesYou:false,later:true,ig:"@kohei_care",line:"kohei-c",
+  life:["料理","映画・ドラマ"],skills:["体を動かす作業","人前で話す"],want:["誰かを手伝いたい"],sim:{ax:{indiv:2,safety:2,feasible:1},acts:{2:0,3:2,4:0,5:1},talk:false,open:"高齢の方の居場所を最優先にしました。毎日の仕事で必要だと感じるからです。"}},
+ {id:14,name:"ナディア",area:"千葉県",status:0,themes:["ジェンダー","難民・移民"],doing:"外国から来た女性のための日本語おしゃべり会を開いています。",seeking:["手伝ってくれる人","仲間"],likesYou:true,ig:"@nadia_talk",line:"nadia-t",
+  life:["料理","旅行","カフェめぐり"],skills:["語学","人前で話す"],want:["学び合いたい","イベントを開きたい"],sim:{ax:{indiv:2,dialogue:2,fair:2},acts:{2:3,3:3,4:4,5:4},talk:true,open:"どんな計画でも、外国から来た人の声が入っているかを確かめたいです。"}}
+];
+const FRIENDS = [[1,4],[1,11],[1,12],[4,12],[4,13],[6,2],[6,9],[6,4],[10,5],[10,14],[10,3],[3,14],[8,11],[2,7],[5,14],[9,12],[7,13],[11,8],[13,9],[5,7],[3,8]];
+const DEMO_MATCHES = [1,4,6,10];
+const SAMPLE_ME = {name:"ゆめの",area:"山梨県",age:2,status:0,themes:["地域づくり","環境・気候","教育"],doing:"里山で子どもと大人が一緒に過ごせる場をつくっています。",seeking:["仲間","協業・コラボ"],
+  life:["アウトドア","料理","朝型"],skills:["企画・運営","文章を書く"],want:["イベントを開きたい","学び合いたい"],ig:"@your_instagram",line:"your-line-id",day:1};
+
+/* ---------- 今週の場面（話ごとに選び方がちがう） ---------- */
+const R = (label, ax) => ({label, ax});
+const CASES = [
+ {id:1, theme:"justice", ui:"slips", issue:"死刑制度と司法", room:"刑罰と司法", sensitive:true, heading:"市民会議の席で",
+  kicker:"もし、あなたが\nその席にいたら。",
+  lines:["あなたは、ある国の刑罰制度について話し合う市民会議のメンバーに選ばれました。","被害者の遺族からは、厳しい刑罰を求める声が届いています。","一方で、冤罪の可能性や、国が人の命を奪うことへの懸念も示されています。","会議の最後に、あなたが提案を述べる番が来ました。"],
+  q:"手元のメモから、提出する提案を1枚選んでください。",
+  opts:["現在の死刑制度を維持する","適用条件をさらに厳格化する","死刑制度を廃止し、別の刑罰を検討する","現時点では判断せず、さらに調査や対話を行う"], talkOpt:[3],
+  conseq:["あなたは制度の維持を提案しました。遺族の席から小さく息をつく音が聞こえ、別の委員は冤罪を防ぐ仕組みについて質問をしました。","あなたは適用条件の厳格化を提案しました。維持を求める委員からも、廃止を求める委員からも、同じ質問が出ました。「どこに線を引くのか」。","あなたは廃止と、別の刑罰の検討を提案しました。会議室が静かになり、遺族の思いにどう応えるのかという問いが残りました。","あなたは結論を急がず、調査と対話を続けることを提案しました。「いつまでに決めるのか」という声と、「それが誠実だ」という声の両方がありました。"],
+  conseqOther:"あなたの提案は、会議にまだ誰も話していなかった論点を持ち込みました。",
+  reasons:[R("被害者や遺族の思いを考えた","indiv"),R("冤罪の可能性を重く見た","safety"),R("公平性を重視した","fair"),R("社会の安全を重視した","safety"),R("長期的な影響を考えた","long"),R("対話や合意形成を重視した","dialogue")],
+  note:"この問いへの回答は、マッチングにも「判断の軸」にも使いません。あなたの学びと、希望したときのテーマ別の対話にだけ使います。",
+  facts:"日本の刑法には死刑が定められています。制度や執行の状況は法務省が公開しています。世界には、死刑を廃止した国と維持している国の両方があります。",
+  src:[["法務省","https://www.moj.go.jp/"]], dist:[21,17,24,32,6], n:212,
+  voices:["遺族の立場に立つと、簡単に廃止とは言えないと思いました。","一人でも冤罪があれば取り返しがつかない、と考えました。","この場で決めるには、自分は知らないことが多すぎると感じました。"],
+  views:["遺族の方の気持ちを置き去りにしたくない、という考えから維持を選んだ人もいました。","廃止か維持かの二択ではなく、まず対象を絞るべきだという考えもありました。","命を奪う刑罰そのものに疑問がある、という考えから廃止を選んだ人もいました。","今の自分たちには判断材料が足りない、と考えた人もいました。"],
+  acts2:["司法や人権について学ぶ勉強会","犯罪被害者を支える活動"]},
+ {id:2, theme:"shelter", ui:"around", issue:"災害時の行動と防災", room:"防災と避難所", heading:"揺れが収まったあと",
+  kicker:"揺れが収まったあと、\nあなたは。",
+  lines:["大きな地震がありました。あなた自身の安全は確保できています。","まわりには、助けを必要としている人がいるようです。","行政や支援団体も、すでに対応を始めています。"],
+  q:"まず、どこへ向かいますか。",
+  opts:["家族や身近な人の安否確認を行う","安全に配慮しながら近隣住民を支援する","行政や支援団体から情報を収集する","避難所などで必要とされている役割を確認する"], dirs:["家族・身近な人へ","となりの家へ","情報のほうへ","避難所へ"], talkOpt:[2],
+  conseq:["家族と連絡がつき、ひとまず安心しました。その間にも、近所では片付けが始まっています。","隣の家の高齢の方が、倒れた棚の前で困っていました。あなたは周りの人と声をかけ合って手伝いました。","自治体の発信から、避難所の場所と給水の時間が分かりました。その情報を近所の人にも伝えました。","避難所の受付で、名簿づくりと物資の仕分けの人手が足りないと聞きました。"],
+  conseqOther:"あなたの行動は、まわりの人が次に動くきっかけになりました。",
+  reasons:[R("安全性を重視した","safety"),R("迅速な判断が必要だと考えた","speed"),R("一人ひとりの事情を尊重した","indiv"),R("公平性を重視した","fair"),R("実現可能性を重視した","feasible"),R("声をかけ合うことを大切にした","dialogue")],
+  cond:{text:"夜になり、余震が続いています。避難所では、介助が必要な人のための場所が足りないという声が上がりました。",q:"あなたは行動を変えますか。",opts:["今の行動を続ける","避難所の運営を手伝う側に回る","まず自分と家族の安全を優先する","判断に必要な情報を集め直す"]},
+  safety:"この問いは考え方をたずねるもので、正しい防災行動を示すものではありません。実際の災害では、まず自分の身の安全を確保し、お住まいの自治体の避難情報に従ってください。",
+  facts:"避難所の場所や、災害の危険がある場所は、自治体のハザードマップで確かめられます。",
+  src:[["内閣府 防災情報のページ","https://www.bousai.go.jp/"],["気象庁","https://www.jma.go.jp/"],["国土交通省 ハザードマップポータルサイト","https://disaportal.gsi.go.jp/"]],
+  dist:[34,26,18,19,3], n:240,
+  voices:["家族の無事が分からないと、ほかのことが手につかないと思いました。","行政の手が届くまでの時間を、近くの人で埋めたいと考えました。","正しい情報がないまま動くと、かえって混乱すると思いました。"],
+  views:["自分の身近な人を守ることが、結果的に地域を守ることになるという考えもありました。","目の前で困っている人を放っておけない、という人もいました。","まず正しい情報を集めて広めることが一番役に立つ、という考えもありました。","自分にできる役割を見つけることを大切にした人もいました。"],
+  acts2:["地域の防災訓練","避難所運営のボランティア"]},
+ {id:3, theme:"forest", ui:"slider", issue:"環境保全と地域経済", room:"森と地域経済", heading:"森か、仕事か",
+  kicker:"森か、\n仕事か。",
+  lines:["あなたが暮らす地域に、大規模な開発計画が持ち上がりました。","実現すれば、数百人分の雇用が生まれ、商店街にも人が戻ると期待されています。","しかしその場所には、希少な生き物がすむ森があります。","開発が進めば、この森の生態系は失われるかもしれません。"],
+  q:"つまみを動かして、あなたの判断を決めてください。",
+  opts:["地域経済を優先して開発を進める","自然環境を優先して開発を中止する","開発規模を縮小し、両立する方法を探る","専門家の調査や住民との対話を先に行う"], talkOpt:[3],
+  conseq:["工事の準備が始まりました。求人の張り紙が増え、森の入り口には測量の杭が打たれています。","計画は止まりました。森は残りましたが、仕事を期待していた若い人の一部は、町を出る準備を始めています。","森の半分を残す案がまとまりました。事業者も住民も、少しずつ譲ることになりました。","調査団が森に入り、住民説明会の日程が決まりました。結論は数か月先です。"],
+  conseqOther:"あなたの案は、事業者と住民の両方から「考えてみる価値がある」と言われました。",
+  reasons:[R("長期的な影響を考えた","long"),R("将来の世代への影響を考えた","future"),R("地域で暮らす人の生活を考えた","indiv"),R("実現可能性を重視した","feasible"),R("対話や合意形成を重視した","dialogue"),R("公平性を重視した","fair")],
+  cond:{text:"調査の結果、この森にしかいない昆虫が見つかりました。一方で、開発が止まれば工場は隣の町に建てられると発表されました。",q:"あなたは判断を変えますか。",opts:["判断を変えない","自然環境の保全をより重視する","地域の雇用をより重視する","改めて関係者と話し合う"]},
+  facts:"日本では、一定規模以上の開発について、環境への影響を事前に調べる「環境影響評価（環境アセスメント）」が法律で定められています。",
+  src:[["環境省","https://www.env.go.jp/"]], dist:[9,14,38,36,3], n:268,
+  voices:["森は一度なくなると、何十年も戻らないと思いました。","働く場がなければ、森を守る人もいなくなると考えました。","どちらか一方だけを選ぶのは、まだ早いと感じました。"],
+  views:["町に若い人が残れることを何より大事にした人もいました。","失われたら戻らないものを守るべきだ、という考えもありました。","全部か無しかではなく、折り合いをつけることを大切にした人もいました。","決める前に、森と町の両方をよく知るべきだと考えた人もいました。"],
+  acts2:["里山保全のボランティア","自然観察会"]},
+ {id:4, theme:"drought", ui:"water", issue:"気候変動と水資源", room:"水と気候", heading:"残りの水を、どう分けるか",
+  kicker:"残りは\n30%。",
+  lines:["長いあいだ雨が降らず、ダムの水は例年の3割まで減りました。","限られた水を、住民の暮らし、農業、地域の工場、川の生き物のために分けなければなりません。","あなたは地域の対策会議に呼ばれました。"],
+  q:"10滴の水を、4つのコップに配ってください。",
+  opts:["住民の生活に必要な水を最優先する","食料生産を維持するため農業を重視する","地域の雇用や経済活動にも配慮する","将来の水資源や生態系の維持も重視する","関係者が協議して配分を決める仕組みをつくる"], talkOpt:[4],
+  conseq:["家庭への給水は保たれました。田んぼでは、水を待つ苗が色を失い始めています。","田畑には水が回りました。夜間の断水が始まり、家庭では風呂の水を取っておくようになりました。","工場は操業を続けています。その分、農家と家庭にお願いする節水が増えました。","川には最低限の水が残され、魚が戻れる流れが保たれました。人の側の我慢は少し増えました。","農家、工場、住民の代表が同じテーブルにつきました。合意まで時間はかかりますが、決まったことには皆が従うと約束しました。"],
+  conseqOther:"あなたの提案をもとに、会議は新しい配分の案を作りはじめました。",
+  reasons:[R("公平性を重視した","fair"),R("一人ひとりの事情を尊重した","indiv"),R("将来の世代への影響を考えた","future"),R("実現可能性を重視した","feasible"),R("対話や合意形成を重視した","dialogue"),R("迅速な判断が必要だと考えた","speed")],
+  facts:"水が足りないときは、水を使う人たちと国や自治体が話し合い、取水を減らすなどの調整をすることがあります（渇水調整）。",
+  src:[["国土交通省","https://www.mlit.go.jp/"]], dist:[28,14,10,16,30,2], n:221,
+  voices:["飲み水と衛生は、命に直接かかわると思いました。","いま我慢しても、川が枯れたら元に戻らないと考えました。","誰か一人が決めるより、納得して従えることが大事だと思いました。"],
+  views:["まず命と健康を守ることを最優先にした人もいました。","食べものを作る力を失わないことを大切にした人もいました。","働く場がなくなれば生活も続かない、という考えもありました。","自然を守ることが、長い目で見て人を守ることだという考えもありました。","配分そのものより、決め方を大切にした人もいました。"],
+  acts2:["水と森を守る活動","節水を広める取り組み"]},
+ {id:5, theme:"school", ui:"rooms", issue:"少子高齢化と地域の過疎化", room:"地域の未来", heading:"閉校した学校の、次の役目",
+  kicker:"空っぽの\n校舎。",
+  lines:["人口が減り続ける町で、去年、小学校が閉校しました。","校舎をどう使うか、住民の話し合いが開かれています。","使える予算は限られていて、すべての案を実現することはできません。"],
+  q:"校舎の鍵を、ひとつだけ渡せます。どの部屋に渡しますか。",
+  opts:["子どもや若者の居場所をつくる","高齢者が交流できる場所をつくる","地域に雇用を生み出す事業を始める","防災拠点として整備する","複数世代が利用できる施設を目指す"],
+  rooms:[["元の教室","子どもや若者の居場所に"],["元の職員室","高齢の人が集まれる場所に"],["家庭科室","仕事を生む加工所に"],["体育館","防災の拠点に"],["校舎ぜんぶ","いろいろな世代が使える場所に"]], talkOpt:[],
+  conseq:["放課後、元の教室に中学生の声が戻りました。宿題を見てくれる大学生のボランティアも集まりはじめています。","元の職員室は、お茶を飲みながら話せる場所になりました。一人暮らしの人が、毎朝顔を出すようになりました。","家庭科室は小さな加工所になりました。地元の野菜を使ったお弁当づくりで、5人の仕事が生まれました。","体育館に備蓄倉庫と発電機が入りました。普段は静かですが、町の人は少し安心しています。","曜日ごとに使い方を変えることになりました。調整は大変ですが、廊下ですれちがう世代が増えました。"],
+  conseqOther:"あなたの案は、話し合いの最後に「ほかの案と組み合わせられないか」という声につながりました。",
+  reasons:[R("将来の世代への影響を考えた","future"),R("実現可能性を重視した","feasible"),R("一人ひとりの事情を尊重した","indiv"),R("安全性を重視した","safety"),R("長期的な影響を考えた","long"),R("対話や合意形成を重視した","dialogue")],
+  cond:{text:"話し合いの途中で、町の人口がこの10年でさらに2割減るという見通しが示されました。",q:"あなたは優先順位を変えますか。",opts:["優先順位を変えない","維持費の少ない案に切り替える","若い世代を呼び込む案を重視する","隣の町と共同で使う道を探る"]},
+  facts:"使われなくなった学校の活用について、文部科学省は「みんなの廃校プロジェクト」として事例や情報を紹介しています。",
+  src:[["文部科学省","https://www.mext.go.jp/"]], dist:[24,12,18,10,33,3], n:203,
+  voices:["子どもがいる町でなければ、未来がないと思いました。","毎日行ける場所があることが、高齢の人の支えになると考えました。","仕事がなければ、どの施設も続かないと思いました。"],
+  views:["若い世代が戻ってくる理由をつくることを大切にした人もいました。","いま町に暮らしている人の毎日を大切にした人もいました。","続けられる仕組み、つまり収入を生むことを重視した人もいました。","もしものときに町を守れる場所を重視した人もいました。","一つに絞らず、みんなの場所にすることを大切にした人もいました。"],
+  acts2:["地域の居場所づくり","多世代交流のイベント"]},
+ {id:6, theme:"okinawa", ui:"voices", issue:"沖縄の基地建設", room:"沖縄と基地", sensitive:true, heading:"海と基地のあいだで",
+  kicker:"その海辺で、\nだれの声を聞く？",
+  lines:["あなたは、沖縄のある海辺の町で開かれる住民の対話集会で、進行役を頼まれました。","この町の沖合では、国による基地の建設工事が進められています。","工事に反対する人、国の安全のために必要だと考える人、仕事や暮らしへの影響を気にする人。さまざまな立場の住民が集まっています。","集会の最後に、町として次に何をするか、提案をひとつまとめることになりました。"],
+  q:"集まった人の声を聞いてから、まとめる提案を選んでください。",
+  stake:[["海で漁をしてきた人","海の様子が変わるのが心配だ。でも、補償や仕事の話もあって、気持ちはひとつじゃない。"],["基地の近くに暮らす人","騒音や事故の不安は、ずっと続いてきた。これ以上は増やしてほしくない。"],["国の安全を重視する人","この地域とまわりの国々の安全を守るために、基地は必要だと考えている。"],["基地に関わる仕事をする人","仕事がなくなれば、家族の暮らしが成り立たない。そのことも考えてほしい。"],["島の外で働く若い人","どちらの意見も分かる。でも地元で話すと、家族や友人と対立しそうで、言えずにいる。"]],
+  opts:["国の計画を受け入れ、地域の暮らしを支える策を求める","建設の中止や見直しを国に求める","住民の意見をあらためて確かめる場（住民投票など）をつくる","環境への影響について、第三者による調査と情報の公開を求める","沖縄に負担が集中しない方法を、全国で話し合うよう呼びかける"], talkOpt:[2,4],
+  conseq:["提案は町の要望書にまとめられました。賛成の拍手があった一方で、会場を出ていく人の姿もありました。","提案は町の声として国に届けられることになりました。一方で、工事に関わる仕事をしている人の表情は硬いままでした。","住民の意見を確かめる場をつくることが決まりました。「また分断が深まる」という声と、「はっきりさせたい」という声の両方がありました。","調査と情報公開を求める提案に、立場のちがう人たちも手を挙げました。結論は先送りになりましたが、話し合いは続くことになりました。","全国に話し合いを呼びかける提案は、遠くの人にも届くようにSNSで発信されました。「沖縄の外の人に、自分のこととして考えてほしい」という声が集まりました。"],
+  conseqOther:"あなたの提案は、会場のだれもまだ口にしていなかった視点として受け止められました。",
+  reasons:[R("地元で暮らす人の声を重視した","indiv"),R("国全体の安全を考えた","safety"),R("自然環境への影響を考えた","long"),R("負担のかたよりを公平にしたいと考えた","fair"),R("対話や合意形成を重視した","dialogue"),R("将来の世代への影響を考えた","future")],
+  cond:{text:"工事の途中で、海底の地盤が想定より軟らかいことが分かり、工事の期間と費用が大きく増える見通しが示されました。",q:"あなたは提案を変えますか。",opts:["提案を変えない","計画の見直しをより強く求める","工事を続ける前提で、影響を減らす策を求める","判断に必要な情報の公開を、まず求める"]},
+  note:"この場面は、実際の議論をもとにした架空の設定です。回答は、マッチングにも「判断の軸」にも使いません。あなたの学びと、希望したときのテーマ別の対話にだけ使います。",
+  facts:"日本にある在日米軍専用施設の面積のうち、約7割が沖縄県に集中しています。名護市辺野古の沖では、普天間飛行場の移設先として埋め立て工事が進められています。2019年の沖縄県民投票では、埋め立てに「反対」が7割を超えました。国は、普天間飛行場の危険性を取り除くための「唯一の解決策」としています。",
+  src:[["沖縄県（基地問題）","https://www.pref.okinawa.jp/"],["防衛省","https://www.mod.go.jp/"]],
+  dist:[14,24,26,16,17,3], n:196,
+  voices:["基地の近くで育ったので、賛成とも反対とも簡単には言えません。","国全体の安全の話と、そこで暮らす人の話は、分けて考えられないと思いました。","自分は沖縄に住んでいないので、まず知ることから始めたいと思いました。"],
+  views:["地域の暮らしを守るために、現実的な道を選んだ人もいました。","今のまま進めることには納得できない、と考えた人もいました。","決める前に、住民の意思をはっきりさせるべきだと考えた人もいました。","まず正確な情報がそろわないと判断できない、と考えた人もいました。","沖縄だけの問題にしてはいけない、と考えた人もいました。"],
+  acts2:["沖縄の歴史と基地について学ぶ勉強会","沖縄の海の自然を守る活動"]}
+];
+const LIBRARY = ["避難所運営","生物多様性","貧困と経済格差","教育格差","障害福祉","食品ロス","動物福祉","戦争と平和","人権","多文化共生","テクノロジーと人間社会","世代間の対立"];
+const OPT_COLORS = ["#FC6203","#2BBF9E","#FFD23F","#8C9CF5","#FF8FB3","#A9B1C6"];
+const LT = "ABCDEF";
+const PHOTOS = {
+ justice:{f:"photos/justice.jpg", by:"RoyHalzenski", title:"Courtroom in Suekawa Memorial Hall (Ritsumeikan University, Kyoto, Japan)", lic:"パブリックドメイン", url:"https://commons.wikimedia.org/wiki/File:Courtroon_in_Suekawa_Memorial_Hall_(RItsumeikan_University,_Kyoto,_Japan).JPG", about:"立命館大学 末川記念会館の模擬法廷"},
+ shelter:{f:"photos/shelter.jpg", by:"U.S. Navy", title:"CFAS Hosts Simulated Emergency Evacuation Center", lic:"パブリックドメイン", url:"https://commons.wikimedia.org/wiki/File:CFAS_Hosts_Simulated_Emergency_Evacuation_Center_(8734210).jpg", about:"体育館での避難所開設訓練"},
+ forest:{f:"photos/forest.jpg", by:"KKPCW", title:"Satoyama Satellite in Kaisho Forest - 6", lic:"CC BY-SA 4.0", licUrl:"https://creativecommons.org/licenses/by-sa/4.0/", url:"https://commons.wikimedia.org/wiki/File:Satoyama_Satellite_in_Kaisho_Forest_-_6.jpg", about:"愛知・海上の森"},
+ drought:{f:"photos/drought.jpg", by:"Ippukucho", title:"HousenLake", lic:"CC BY 3.0", licUrl:"https://creativecommons.org/licenses/by/3.0/", url:"https://commons.wikimedia.org/wiki/File:HousenLake.JPG", about:"水位が下がった秋田・宝仙湖"},
+ okinawa:{f:"photos/okinawa.jpg", by:"Sonata", title:"20100526辺野古", lic:"CC BY-SA 3.0", licUrl:"https://creativecommons.org/licenses/by-sa/3.0/", url:"https://commons.wikimedia.org/wiki/File:20100526%E8%BE%BA%E9%87%8E%E5%8F%A4.JPG", about:"空から見た辺野古の海岸"},
+ school:{f:"photos/school.jpg", by:"Alpsdake", title:"Yaotsu Town Shionami Junior high school (closed)", lic:"CC BY-SA 4.0", licUrl:"https://creativecommons.org/licenses/by-sa/4.0/", url:"https://commons.wikimedia.org/wiki/File:Yaotsu_Town_Shionami_Junior_high_school_(closed).jpg", about:"岐阜・八百津町の閉校した中学校"}
+};
+const photo = (k, cls="photo") => PHOTOS[k] ? `<img class="${cls}" src="${PHOTOS[k].f}" alt="" decoding="async">` : SCENES[k]();
+const credit = k => { const ph = PHOTOS[k]; if(!ph) return ""; return `<p class="credit">写真：${esc(ph.about)}／${esc(ph.by)}「<a href="${ph.url}" target="_blank" rel="noopener">${esc(ph.title)}</a>」${ph.licUrl ? `<a href="${ph.licUrl}" target="_blank" rel="noopener">${ph.lic}</a>` : ph.lic}（Wikimedia Commons）。色合いを加工しています。</p>`; };
+const HES = ["すぐに決めた","少し迷った","迷った","かなり迷った","まだ決めきれない"];
+const DAY = ["朝型","どちらかといえば朝","どちらでもない","どちらかといえば夜","夜型"];
+const ROOM_POSTS = {
+ 1:[["見本","会議の設定だと、遺族の方の声をどう扱うかで一番迷いました。皆さんはどうでしたか。"],["見本","廃止か維持か以前に、自分は今の制度のことをよく知らなかったと気づきました。"]],
+ 2:[["見本","地元の防災訓練に初めて行きました。避難所の段ボールベッドを組み立てる体験があって、想像より大変でした。"],["見本","障害のある家族がいるので、避難所の情報が届くかがいつも心配です。"]],
+ 3:[["見本","うちの町でも似た話がありました。説明会に行ったら、賛成の人も反対の人も「町を残したい」は同じでした。"]],
+ 4:[["見本","渇水のとき、決め方の話になるのが面白いと思いました。決まったあとの納得感って大事ですね。"]],
+ 5:[["見本","廃校を使ったカフェに行ったことがあります。黒板がそのまま残っていて、いい場所でした。"],["見本","維持費のことを考えると、複数世代の案は運営が大変そうだと感じました。"]]
+};
+
+/* =========================================================
+   状態（このブラウザの中だけに保存）
+   ========================================================= */
+const KEY = "tomoshibi-demo-v3";
+const fresh = () => ({me:null, acts:{}, matches:{}, notes:[], unseen:0, view:"card", filter:"all", big:false, sel:null,
+  sim:{answers:{}, history:[], done:false, tags:[], tagsEdited:false}, mtab:"empathy",
+  set:{visibility:"matched", useForMatch:true, dialogueDiff:true, lifestyle:true, matchOn:true, showLife:true, showReasons:true},
+  blocked:[], log:[], joined:[], posts:{}, reported:[], msgs:{}, expanded:[], mapShow:{match:true, liked:true, likedme:true, beyond:true}, mapZoom:1});
+function load(){ try{ const v = localStorage.getItem(KEY); if(!v) return null; const o = JSON.parse(v), f = fresh();
+  return {...f, ...o, sim:{...f.sim, ...(o.sim||{})}, set:{...f.set, ...(o.set||{})}}; }catch(e){ return null; } }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+let S = load() || fresh();
+let route = S.me ? "home" : "register";
+let roomId = null, cmpId = null, personId = null, chatId = null, prevRoute = "home";
+const timers = [];
+
+const $ = s => document.querySelector(s);
+const main = $("#main");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tone = p => ["l","o","t"][p.id % 3];
+const TONE_HEX = {o:"#FC6203", t:"#2BBF9E", l:"#FFD23F"};
+const avatar = (p, me) => me ? `<div class="av me" aria-hidden="true">${esc(S.me.name[0])}</div>` : `<div class="av ${tone(p)}" aria-hidden="true">${esc(p.name[0])}</div>`;
+const byId = id => PEOPLE.find(p => p.id === +id);
+const caseById = id => CASES.find(c => c.id === +id);
+const alive = () => PEOPLE.filter(p => !S.blocked.includes(p.id));
+const shared = p => S.me ? p.themes.filter(t => S.me.themes.includes(t)) : [];
+const inter = (a,b) => (a||[]).filter(x => (b||[]).includes(x));
+const isMinor = () => S.me && S.me.age === 0;
+const fmtDate = t => { const d = new Date(t); return `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`; };
+const md = t => { const d = new Date(t); return `${d.getMonth()+1}.${d.getDate()}`; };
+const pad2 = n => String(n).padStart(2,"0");
+function addLog(text, kind){ S.log.unshift({at:Date.now(), text, kind}); S.log = S.log.slice(0,60); }
+function say(msg){ $("#live").textContent = msg; document.querySelectorAll(".toast").forEach(t => t.remove()); const t = document.createElement("div"); t.className = "toast"; t.setAttribute("role","status"); t.textContent = msg; document.body.appendChild(t); setTimeout(()=>t.remove(), 2600); }
+function weekInfo(){ const d = new Date(); const start = new Date(d.getFullYear(),0,1); const wk = Math.ceil(((d - start)/864e5 + start.getDay() + 1)/7);
+  const left = (8 - d.getDay()) % 7 || 7; return {wk, left, label:`${d.getMonth()+1}月第${Math.ceil(d.getDate()/7)}週`}; }
+const WEEKDAY = "日月火水木金土";
+
+/* ---------- 文字サイズ・ナビ ---------- */
+const fontBtn = $("#fontBtn");
+function applyFont(){ document.documentElement.classList.toggle("big", !!S.big); fontBtn.setAttribute("aria-pressed", String(!!S.big)); fontBtn.setAttribute("aria-label", S.big ? "文字を標準の大きさに戻す" : "文字を大きくする"); }
+fontBtn.onclick = () => { S.big = !S.big; applyFont(); save(); };
+applyFont();
+$("#logo").onclick = () => { if(S.me) go("home"); };
+$("#msgBtn").onclick = () => { if(S.me) go("matches"); };
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => go(b.dataset.go));
+function go(r){ if(!["person","chat","room","compare","settings"].includes(route)) prevRoute = route; route = r; if(r === "matches"){ S.unseen = 0; save(); } render(); main.scrollTop = 0; }
+function updateNav(){
+  const tabs = $("#tabs"); tabs.hidden = route === "register";
+  const cur = ({room:"think", compare:"think", chat:"matches", settings:"passport", person:prevRoute})[route] || route;
+  tabs.querySelectorAll("button").forEach(b => { if(b.dataset.go === cur) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
+  $("#msgBtn").hidden = route === "register"; if(route === "matches" || route === "chat") $("#msgBtn").setAttribute("aria-current","page"); else $("#msgBtn").removeAttribute("aria-current"); const bd = $("#badge"); bd.hidden = !S.unseen; bd.textContent = S.unseen; bd.setAttribute("aria-label", `新しいお知らせ${S.unseen}件`);
+}
+function render(){
+  updateNav();
+  ({register:renderRegister, home:renderHome, explore:renderExplore, person:renderPerson, think:renderThink, graph:renderGraph, matches:renderMatches, chat:renderChat, passport:renderPassport, settings:renderSettings, room:renderRoom, compare:renderCompare})[route]();
+}
+function openPerson(id){ personId = id; go("person"); }
+
+/* =========================================================
+   登録（1問ずつ。自分を表現するように答える）
+   ========================================================= */
+let regStep = -1, draft = null;
+const toggleIn = (arr, v) => arr.includes(v) ? arr.filter(x => x !== v) : [...arr, v];
+const REG = [
+ {q:"はじめまして。\nなんと呼べばいいですか。", html:d => `
+   <div class="field"><label for="f-name">呼び名（ニックネームでも）</label><input type="text" id="f-name" value="${esc(d.name)}" autocomplete="nickname"></div>
+   <div class="field"><label for="f-area">住んでいるところ</label><input type="text" id="f-area" value="${esc(d.area)}" placeholder="例：山梨県"></div>`,
+  read:d => { d.name = $("#f-name").value.trim(); d.area = $("#f-area").value.trim(); return d.name ? null : "呼び名を入れてください"; }},
+ {q:"年代を教えてください。", sub:"18歳未満の方は、シミュレーションとパスポートを使えます。マッチングと連絡先の交換は使えません。",
+  html:d => `<div class="bigpick" role="group" aria-label="年代">${AGES.map((a,i)=>`<button data-age="${i}" aria-pressed="${d.age===i}"><span><b>${a}</b></span></button>`).join("")}</div>`,
+  bind:d => main.querySelectorAll("[data-age]").forEach(b => b.onclick = () => { d.age = +b.dataset.age; main.querySelectorAll("[data-age]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); }),
+  read:d => d.age >= 0 ? null : "年代を選んでください"},
+ {q:"いまのあなたに、\nいちばん近いのは。",
+  html:d => `<div class="bigpick" role="group" aria-label="いまのあなた">${STATUS.map((s,i)=>`<button data-st="${i}" aria-pressed="${d.status===i}"><span><b>${s}</b><small>${STATUS_SUB[i]}</small></span></button>`).join("")}</div>`,
+  bind:d => main.querySelectorAll("[data-st]").forEach(b => b.onclick = () => { d.status = +b.dataset.st; main.querySelectorAll("[data-st]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); }),
+  read:() => null},
+ {q:"気になっている\nテーマに触れてください。", sub:"いくつでも。触れた言葉がオレンジになります。",
+  html:d => `<div class="wordpick" role="group" aria-label="関心のあるテーマ">${THEMES.map(t=>`<button data-th="${esc(t)}" aria-pressed="${d.themes.includes(t)}">${esc(t)}</button>`).join("")}</div><p class="note" id="thCount">${d.themes.length}つ選んでいます</p>`,
+  bind:d => main.querySelectorAll("[data-th]").forEach(b => b.onclick = () => { d.themes = toggleIn(d.themes, b.dataset.th); b.setAttribute("aria-pressed", String(d.themes.includes(b.dataset.th))); $("#thCount").textContent = `${d.themes.length}つ選んでいます`; }),
+  read:d => d.themes.length ? null : "テーマを1つ以上選んでください"},
+ {q:"いま、やっていること。\nやってみたいこと。",
+  html:d => `<div class="field"><label for="f-doing" class="sr">やっていること・やりたいこと</label><textarea id="f-doing" maxlength="120" placeholder="例：里山で子どもと大人が過ごせる場をつくっています">${esc(d.doing)}</textarea><span class="hint">120文字まで。まだ何もしていなければ、気になっていることを。</span></div>
+   <fieldset class="field"><legend>さがしているもの</legend><div class="chips">${SEEK.map(s=>`<button type="button" class="chip" data-sk="${esc(s)}" aria-pressed="${d.seeking.includes(s)}">${s}</button>`).join("")}</div></fieldset>`,
+  bind:d => main.querySelectorAll("[data-sk]").forEach(b => b.onclick = () => { d.seeking = toggleIn(d.seeking, b.dataset.sk); b.setAttribute("aria-pressed", String(d.seeking.includes(b.dataset.sk))); }),
+  read:d => { d.doing = $("#f-doing").value.trim(); return null; }},
+ {q:"あなたの一日は、\n朝と夜のどちら寄り？", sub:"ここからは、暮らしの共通点で人と出会うための質問です。とばしても大丈夫です。", skip:true,
+  html:d => `<div class="sky" id="sky" aria-hidden="true"><i></i></div>
+   <div class="dayscale"><label for="f-day" class="sr">朝型か夜型か</label><input type="range" id="f-day" min="0" max="4" step="1" value="${d.day ?? 2}" aria-valuetext="${DAY[d.day ?? 2]}"><div class="ends"><span>朝</span><output id="dayOut">${DAY[d.day ?? 2]}</output><span>夜</span></div></div>
+   <fieldset class="field"><legend>週末のあなたがよくしていること</legend><div class="chips">${LIFE.map(s=>`<button type="button" class="chip" data-lf="${esc(s)}" aria-pressed="${d.life.includes(s)}">${s}</button>`).join("")}</div></fieldset>`,
+  bind:d => { const sky = () => { const v = +$("#f-day").value, x = 8 + v*22;
+      $("#sky").style.background = ["#FFD3A8","#FFC08A","#E8A07A","#5B4A7A","#22203F"][v];
+      const s = $("#sky i"); s.style.left = `calc(${x}% - 23px)`; s.style.background = v < 3 ? "#FC6203" : "#FFF1D6"; s.style.boxShadow = v < 3 ? "0 0 0 10px rgba(252,98,3,.2)" : "inset -10px -4px 0 0 #22203F"; };
+    $("#f-day").oninput = e => { d.day = +e.target.value; $("#dayOut").textContent = DAY[d.day]; e.target.setAttribute("aria-valuetext", DAY[d.day]); sky(); }; sky();
+    main.querySelectorAll("[data-lf]").forEach(b => b.onclick = () => { d.life = toggleIn(d.life, b.dataset.lf); b.setAttribute("aria-pressed", String(d.life.includes(b.dataset.lf))); }); },
+  read:() => null},
+ {q:"得意なことと、\nこれからやりたいこと。", skip:true,
+  html:d => `<fieldset class="field"><legend>人より少し得意なこと</legend><div class="chips">${SKILLS.map(s=>`<button type="button" class="chip" data-sl="${esc(s)}" aria-pressed="${d.skills.includes(s)}">${s}</button>`).join("")}</div></fieldset>
+   <fieldset class="field"><legend>これからやってみたいこと</legend><div class="chips">${WANT.map(s=>`<button type="button" class="chip" data-wt="${esc(s)}" aria-pressed="${d.want.includes(s)}">${s}</button>`).join("")}</div></fieldset>`,
+  bind:d => { main.querySelectorAll("[data-sl]").forEach(b => b.onclick = () => { d.skills = toggleIn(d.skills, b.dataset.sl); b.setAttribute("aria-pressed", String(d.skills.includes(b.dataset.sl))); });
+    main.querySelectorAll("[data-wt]").forEach(b => b.onclick = () => { d.want = toggleIn(d.want, b.dataset.wt); b.setAttribute("aria-pressed", String(d.want.includes(b.dataset.wt))); }); },
+  read:() => null},
+ {q:"最後に、\n連絡先を。", sub:"お互いにいいねしてマッチングした相手にだけ見えます。",
+  html:d => `<div class="field"><label for="f-ig">Instagram</label><input type="text" id="f-ig" value="${esc(d.ig)}"></div>
+   <div class="field"><label for="f-line">LINE ID</label><input type="text" id="f-line" value="${esc(d.line)}"></div>`,
+  read:d => { d.ig = $("#f-ig").value.trim(); d.line = $("#f-line").value.trim(); return null; }}
+];
+function renderRegister(){
+  const editing = !!S.me;
+  if(!draft){ draft = JSON.parse(JSON.stringify(S.me || SAMPLE_ME)); draft.life = (draft.life||[]).filter(x => x !== "朝型" && x !== "夜型"); if(draft.day === undefined) draft.day = 2; }
+  if(regStep < 0 && !editing){
+    main.innerHTML = `<section class="screen" aria-labelledby="rh">
+      <div class="today"><div class="date"><span>ともしび</span><span>社会を考える人の名簿</span></div>
+        <h1 id="rh">考え方で、\n人と出会う。</h1>
+        <p>社会のことを考えたい人、もう動いている人、ただ気になっている人。答えのない問いに向き合うと、思いがけない人とつながります。</p>
+        <button class="btn" id="startReg">はじめる <span class="ar">→</span></button></div>
+      <button class="rowlink" id="trySim"><div><b>登録せずに、問いをひとつ体験する</b><small>「市民会議の席で」から始まる6つの場面</small></div><span class="ar">→</span></button>
+      <button class="rowlink" id="demoBtn"><div><b>記録がたまった状態で見る</b><small>デモ用の見本データで、すべての画面を見られます</small></div><span class="ar">→</span></button>
+    </section>`;
+    $("#startReg").onclick = () => { regStep = 0; renderRegister(); };
+    $("#trySim").onclick = () => startSim(0);
+    $("#demoBtn").onclick = loadDemo;
+    return; }
+  if(regStep < 0) regStep = 0;
+  const st = REG[regStep], last = regStep === REG.length - 1;
+  main.innerHTML = `<section class="screen reg" aria-labelledby="regq">
+    <div class="regtop"><span>${pad2(regStep+1)}</span><div class="regbar" aria-hidden="true"><i style="width:${(regStep+1)/REG.length*100}%"></i></div><span>${pad2(REG.length)}</span></div>
+    <h1 class="regq" id="regq" tabindex="-1" style="white-space:pre-line">${esc(st.q)}</h1>
+    ${st.sub ? `<p class="lead">${esc(st.sub)}</p>` : ""}
+    <div class="regbody">${st.html(draft)}</div>
+    <p class="err" id="regErr" hidden></p>
+    <div class="regnav"><button class="btn line" id="regBack">${regStep === 0 ? (editing ? "やめる" : "もどる") : "もどる"}</button>
+      ${st.skip && !last ? `<button class="btn line" id="regSkip">とばす</button>` : ""}
+      <button class="btn o" id="regNext">${last ? (editing ? "保存する" : "登録する") : "次へ"} <span class="ar">→</span></button></div>
+  </section>`;
+  st.bind && st.bind(draft);
+  $("#regq").focus({preventScroll:true});
+  $("#regBack").onclick = () => { if(regStep === 0){ regStep = -1; draft = null; if(editing) go("passport"); else renderRegister(); return; } regStep--; renderRegister(); };
+  const sk = $("#regSkip"); if(sk) sk.onclick = () => { regStep++; renderRegister(); };
+  $("#regNext").onclick = () => {
+    const err = st.read(draft);
+    if(err){ $("#regErr").textContent = err; $("#regErr").hidden = false; return; }
+    if(!last){ regStep++; renderRegister(); main.scrollTop = 0; return; }
+    const first = !S.me, d = draft;
+    const life = [...d.life]; if(d.day <= 1) life.push("朝型"); if(d.day >= 3) life.push("夜型");
+    S.me = {name:d.name, area:d.area, age:d.age, status:d.status, themes:d.themes, doing:d.doing, seeking:d.seeking, life, day:d.day, skills:d.skills, want:d.want, ig:d.ig, line:d.line, since:(S.me && S.me.since) || Date.now()};
+    if(first) addLog("ともしびに登録","start");
+    regStep = -1; draft = null; save(); say(first ? "ようこそ。登録しました" : "プロフィールを保存しました");
+    if(first && pendingResult){ pendingResult = false; go("home"); openResult(); return; }
+    go(first ? "home" : "passport");
+  };
+}
+
+/* =========================================================
+   ホーム（毎日ひらく編集ページ）
+   ========================================================= */
+function todayCase(){ const un = CASES.find(c => !S.sim.answers[c.id]); if(un) return un; const d = new Date(); return CASES[(d.getDate()) % CASES.length]; }
+function renderHome(){
+  const d = new Date(), c = todayCase(), answered = !!S.sim.answers[c.id];
+  const pool = alive().filter(p => !S.acts[p.id]);
+  const feat = (() => { if(!pool.length) return null; if(S.sim.done && S.set.useForMatch){ const f = pool.map(p => ({p, f:profileOf(p)})).sort((a,b) => (b.f.diffActs.length + (b.f.bothTalk?2:0)) - (a.f.diffActs.length + (a.f.bothTalk?2:0)))[0]; return f; } const p = pool.find(p => shared(p).length === 0) || pool[0]; return {p, f:S.me ? profileOf(p) : null}; })();
+  const near = pool.filter(p => shared(p).length).slice(0,8);
+  const ms = Object.keys(S.matches).filter(id => !S.blocked.includes(+id)).length;
+  const fof = new Set(); Object.keys(S.matches).map(Number).forEach(m => friendsOf(m).forEach(f => { if(!S.matches[f]) fof.add(f); }));
+  const big = c.dist.indexOf(Math.max(...c.dist));
+  main.innerHTML = `
+  <section class="screen" aria-labelledby="hq">
+    <div class="today">
+      <div class="date"><span>${d.getMonth()+1}月${d.getDate()}日（${WEEKDAY[d.getDay()]}）</span><span>今日の問い</span></div>
+      <h1 id="hq">${esc(c.kicker)}</h1>
+      <p>${esc(c.lines[0])}</p>
+      <button class="btn" id="goQ">${answered ? "もう一度考える" : "この場面に入る"} <span class="ar">→</span></button>
+    </div>
+    ${feat ? `<div class="sec"><h2>今週の出会い</h2><span class="eyebrow">${feat.f && feat.f.diffActs.length ? "ちがう選択をした人" : "ちがうテーマの人"}</span></div>
+    <article class="feature">
+      <div class="who">${avatar(feat.p)}<div><div class="nm">${esc(feat.p.name)}</div><span class="lead" style="font-size:.88em">${esc(feat.p.area)}・${STATUS[feat.p.status]}</span></div></div>
+      <p class="quote">「${esc(feat.p.sim.open || feat.p.doing)}」</p>
+      ${feat.f && feat.f.diffActs.length ? `<p class="why">「${esc(caseById(feat.f.diffActs[0]).heading)}」で、あなたとはちがう選択をした人です。${feat.f.bothTalk ? "二人とも、話し合いを大切にしています。" : ""}</p>` : `<p class="why">あなたとは関心のテーマがちがう人です。だからこそ、知らない景色を見せてくれるかもしれません。</p>`}
+      <button class="link" data-person="${feat.p.id}">どこが重なって、どこがちがうか見る →</button>
+    </article>` : ""}
+    ${near.length ? `<div class="sec"><h2>同じテーマの人</h2><button class="link" data-go2="explore">すべて見る</button></div>
+    <div class="hscroll" role="list">${near.map(p=>`<button class="ptile ${tone(p)}" role="listitem" data-person="${p.id}"><span class="ini" aria-hidden="true">${esc(p.name[0])}</span><span><b>${esc(p.name)}</b><small>${esc(shared(p).join("・"))}</small></span></button>`).join("")}</div>` : ""}
+    <div class="sec"><h2>みんなの答え</h2><span class="sample">見本</span></div>
+    <div class="stat"><span class="big-num">${c.dist[big]}<small style="font-size:.4em">%</small></span><p style="margin:0">「${esc(c.heading)}」では、${c.dist[big]}%の人が<b>「${esc(big < c.opts.length ? c.opts[big] : "その他")}」</b>を選びました。あなたはどうしますか。</p></div>
+    <div class="sec"><h2>つながりの地図</h2><button class="link" data-go2="graph">ひらく</button></div>
+    <div class="mapline"><div><span class="big-num" style="color:var(--o)">${ms}</span><small>つながった人</small></div><div><span class="big-num" style="color:var(--t)">${fof.size}</span><small>友達の友達</small></div><div><span class="big-num">${Object.keys(S.sim.answers).length}</span><small>考えた場面</small></div></div>
+  </section>`;
+  $("#goQ").onclick = () => startSim(CASES.indexOf(c), true);
+  main.querySelectorAll("[data-person]").forEach(b => b.onclick = () => openPerson(+b.dataset.person));
+  main.querySelectorAll("[data-go2]").forEach(b => b.onclick = () => go(b.dataset.go2));
+}
+
+/* =========================================================
+   探す（スワイプ）
+   ========================================================= */
+function matchBlocked(){
+  if(isMinor()) return `<div><h2>18歳未満の方は、マッチングを使えません</h2><p class="lead">社会シミュレーションと、じぶんのページは使えます。</p></div>`;
+  if(!S.set.matchOn) return `<div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start"><h2>マッチングを止めています</h2><p class="lead">いまは、ほかの人の「探す」にもあなたは出ません。</p><button class="btn o" id="resume">マッチングを再開する</button></div>`;
+  return "";
+}
+function bindCommon(){
+  main.querySelectorAll("[data-go2]").forEach(b => b.onclick = () => go(b.dataset.go2));
+  const r = $("#resume"); if(r) r.onclick = () => { S.set.matchOn = true; addLog("マッチングを再開","set"); save(); render(); };
+}
+function deck(){ return alive().filter(p => !S.acts[p.id]).filter(p => { const n = shared(p).length; return S.filter === "all" || (S.filter === "same" ? n > 0 : n === 0); }); }
+function cardHTML(p, back){
+  const sh = shared(p), lc = S.set.lifestyle ? inter(S.me.life,p.life) : [];
+  return `<article class="card ${back?"back":""}" data-id="${p.id}" ${back?'aria-hidden="true"':'tabindex="0" aria-label="'+esc(p.name)+'さん"'}>
+    <span class="stamp s-same" aria-hidden="true">同じ活動</span><span class="stamp s-interest" aria-hidden="true">興味あり</span><span class="stamp s-skip" aria-hidden="true">スキップ</span>
+    <div class="portrait ${tone(p)}"><span class="big" aria-hidden="true">${esc(p.name[0])}</span><span class="st">${STATUS[p.status]}</span>
+      <div><div class="name">${esc(p.name)}</div><div class="area">${esc(p.area)}</div></div></div>
+    <div class="cardbody">
+      <p class="quote">${esc(p.doing)}</p>
+      <div>${p.themes.map(t=>`<span class="tg ${sh.includes(t)?"hit":""}">${t}</span>`).join("")}</div>
+      ${sh.length ? `<span class="mk o">同じテーマが${sh.length}つ</span>` : `<span class="mk t">ちがうテーマの人</span>`}
+      ${lc.length ? `<span class="mk">暮らしの共通点：${lc.join("・")}</span>` : ""}
+      <button class="link more" data-person="${p.id}">この人のページを見る →</button>
+    </div></article>`;
+}
+function renderExplore(){
+  const blocked = matchBlocked();
+  if(blocked){ main.innerHTML = `<section class="screen"><h1>探す</h1>${blocked}</section>`; bindCommon(); return; }
+  const d = deck(), f = S.filter;
+  main.innerHTML = `
+  <section class="screen" aria-labelledby="eh">
+    <h1 id="eh">探す</h1>
+    <div class="bar">
+      <div class="seg" role="group" aria-label="表示する人をしぼる"><button data-f="all" aria-pressed="${f==="all"}">みんな</button><button data-f="same" aria-pressed="${f==="same"}">同じテーマ</button><button data-f="diff" aria-pressed="${f==="diff"}">ちがうテーマ</button></div>
+      <div class="seg vt" role="group" aria-label="表示のしかた"><button data-v="card" aria-pressed="${S.view==="card"}">カード</button><button data-v="list" aria-pressed="${S.view==="list"}">一覧</button></div>
+    </div>
+    ${S.view === "card" ? cardStage(d) : listView()}
+  </section>`;
+  main.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { S.filter = b.dataset.f; save(); renderExplore(); });
+  main.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { S.view = b.dataset.v; save(); renderExplore(); });
+  main.querySelectorAll("[data-person]").forEach(b => { b.onpointerdown = e => e.stopPropagation(); b.onclick = () => openPerson(+b.dataset.person); });
+  if(S.view === "card") bindCard(); else main.querySelectorAll(".lacts button").forEach(b => b.onclick = () => { act(+b.dataset.id, b.dataset.a); renderExplore(); });
+  const r = $("#resetSkip"); if(r) r.onclick = () => { for(const k in S.acts) if(S.acts[k] === "skip") delete S.acts[k]; save(); renderExplore(); };
+}
+function cardStage(d){
+  if(!d.length) return `<div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start;padding:30px 0"><h2>この条件の人は、ここまで。</h2><p class="lead">スキップした人をもう一度見るか、しぼりこみを変えてください。</p><button class="btn o" id="resetSkip">スキップした人をもう一度見る</button></div>`;
+  return `<div class="stage" id="stage">${d[1] ? cardHTML(d[1], true) : ""}${cardHTML(d[0])}</div>
+    <div class="actions">
+      <button class="act skip" data-a="skip" aria-label="スキップ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+      <button class="act same" data-a="same"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.9A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></svg>同じ活動</button>
+      <button class="act interest" data-a="interest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>興味あり</button>
+    </div>
+    <p class="keys">右へスワイプで「同じ活動」、上で「ちがう活動だけど興味あり」、左でスキップ。キーボードは → ↑ ←。</p>`;
+}
+function listView(){
+  const all = alive().filter(p => { const n = shared(p).length; return S.filter === "all" || (S.filter === "same" ? n > 0 : n === 0); });
+  return `<div class="list">${all.map(p => { const a = S.acts[p.id], sh = shared(p);
+    return `<article class="lrow">${avatar(p)}<div>
+      <h3><button class="link" style="min-height:0;text-decoration:none;color:var(--ink);font-size:1em" data-person="${p.id}">${esc(p.name)}</button>　<small class="lead" style="font-weight:400">${esc(p.area)}・${STATUS[p.status]}</small></h3>
+      <p>${esc(p.doing)}</p><div>${p.themes.map(t=>`<span class="tg ${sh.includes(t)?"hit":""}">${t}</span>`).join("")}</div>
+      ${a && a !== "skip" ? `<span class="done-label">${S.matches[p.id] ? "マッチング成立" : (a==="same"?"同じ活動でいいね済み":"興味ありでいいね済み")}</span>` :
+      `<div class="lacts"><button class="same" data-id="${p.id}" data-a="same">同じ活動でいいね</button><button class="interest" data-id="${p.id}" data-a="interest">興味あり</button></div>`}
+    </div></article>`; }).join("")}</div>`;
+}
+function bindCard(){
+  const stage = $("#stage"); if(!stage) return;
+  const card = stage.querySelector(".card:not(.back)");
+  main.querySelectorAll(".act").forEach(b => b.onclick = () => fling(card, b.dataset.a));
+  card.onkeydown = e => { const m = {ArrowRight:"same",ArrowUp:"interest",ArrowLeft:"skip"}[e.key]; if(m){ e.preventDefault(); fling(card, m); } };
+  let sx, sy, dx = 0, dy = 0, drag = false; const st = card.querySelectorAll(".stamp");
+  card.onpointerdown = e => { drag = true; sx = e.clientX; sy = e.clientY; card.setPointerCapture(e.pointerId); card.classList.remove("anim"); };
+  card.onpointermove = e => { if(!drag) return; dx = e.clientX - sx; dy = e.clientY - sy;
+    card.style.transform = `translate(${dx}px,${dy}px) rotate(${dx/18}deg)`;
+    const up = dy < -40 && Math.abs(dy) > Math.abs(dx);
+    st[0].style.opacity = !up && dx > 0 ? Math.min(dx/100,1) : 0; st[1].style.opacity = up ? Math.min(-dy/100,1) : 0; st[2].style.opacity = !up && dx < 0 ? Math.min(-dx/100,1) : 0; };
+  card.onpointerup = card.onpointercancel = () => { if(!drag) return; drag = false;
+    const up = dy < -100 && Math.abs(dy) > Math.abs(dx);
+    if(up) fling(card,"interest"); else if(dx > 100) fling(card,"same"); else if(dx < -100) fling(card,"skip");
+    else { card.classList.add("anim"); card.style.transform = ""; st.forEach(s => s.style.opacity = 0); }
+    dx = dy = 0; };
+  card.focus({preventScroll:true});
+}
+function fling(card, a){
+  const id = +card.dataset.id; card.querySelectorAll(".stamp")[{same:0,interest:1,skip:2}[a]].style.opacity = 1;
+  card.classList.add("anim"); card.style.opacity = 0;
+  card.style.transform = a === "same" ? "translate(140%,0) rotate(20deg)" : a === "skip" ? "translate(-140%,0) rotate(-20deg)" : "translate(0,-130%)";
+  const back = card.parentElement.querySelector(".card.back"); if(back){ back.classList.add("anim"); back.classList.remove("back"); }
+  setTimeout(() => { act(id, a); if(route === "explore") renderExplore(); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 300);
+}
+
+/* ---------- いいね・マッチング ---------- */
+function act(id, a){
+  const p = byId(id);
+  if(isMinor() || !S.set.matchOn){ say("いまはマッチングを使えません"); return; }
+  S.acts[id] = a; save();
+  if(a === "skip"){ say(`${p.name}さんをスキップしました`); return; }
+  if(p.likesYou) makeMatch(p, true);
+  else { say(`${p.name}さんに「${a==="same"?"同じ活動で":"興味あり"}」を送りました`);
+    if(p.later) timers.push(setTimeout(() => { if(!S.matches[id] && !S.blocked.includes(id)) makeMatch(p, false); }, 5000)); }
+}
+function makeMatch(p, now){
+  S.matches[p.id] = {at:Date.now(), exchanged:false};
+  S.notes.unshift({id:p.id, at:Date.now(), text: now ? `${p.name}さんとマッチングしました。${p.name}さんにも通知が届いています。` : `${p.name}さんがいいねを返しました。マッチング成立です。`});
+  addLog(`${p.name}さんとマッチング`,"match");
+  S.unseen++; save(); updateNav(); showMatch(p);
+}
+function showMatch(p){
+  const ov = document.createElement("div"); ov.className = "overlay"; ov.setAttribute("role","dialog"); ov.setAttribute("aria-modal","true"); ov.setAttribute("aria-labelledby","ovh");
+  const f = S.sim.done ? profileOf(p) : null;
+  ov.innerHTML = `<div class="ov-inner">
+    <div class="pair" aria-hidden="true">${avatar(null,true)}${avatar(p)}</div>
+    <h2 id="ovh">つながった。</h2>
+    <p>${esc(p.name)}さんと、お互いにいいねしました。${esc(p.name)}さんにも通知が届いています。</p>
+    ${f && f.commonAx.length ? `<p style="font-weight:400">二人とも「${f.commonAx.map(k=>AXL[k]).join("」「")}」を大切にしています。</p>` : ""}
+    <button class="btn dark" id="ov-x">連絡先を交換する</button><button class="btn ghost" id="ov-m">メッセージを書く</button><button class="btn ghost" id="ov-c">あとで</button></div>`;
+  document.body.appendChild(ov);
+  const close = () => { ov.remove(); document.removeEventListener("keydown", onk); };
+  const onk = e => { if(e.key === "Escape") close(); };
+  document.addEventListener("keydown", onk);
+  $("#ov-x").onclick = () => { S.matches[p.id].exchanged = true; save(); close(); closeSim(); go("matches"); say(`${p.name}さんと連絡先を交換しました`); };
+  $("#ov-m").onclick = () => { close(); closeSim(); chatId = p.id; go("chat"); };
+  $("#ov-c").onclick = () => { close(); if(simEl) renderSim(); else if(route === "explore") bindCard(); else render(); };
+  $("#ov-x").focus(); $("#live").textContent = `${p.name}さんとマッチング成立`;
+}
+
+/* =========================================================
+   デモ用の記録
+   ========================================================= */
+function loadDemo(){
+  if(!S.me) S.me = {...SAMPLE_ME, since:Date.now() - 21*864e5};
+  const now = Date.now(), day = 864e5;
+  S.log = [{at:now - 21*day, text:"ともしびに登録", kind:"start"}];
+  DEMO_MATCHES.forEach((id,i) => {
+    S.acts[id] = byId(id).themes.some(t => S.me.themes.includes(t)) ? "same" : "interest";
+    if(!S.matches[id]){ S.matches[id] = {at:now - (14-i*3)*day, exchanged:true}; S.notes.push({id, at:now - (14-i*3)*day, text:`${byId(id).name}さんとマッチングしました。`}); }
+    S.log.push({at:now - (14-i*3)*day, text:`${byId(id).name}さんとマッチング`, kind:"match"});
+  });
+  S.sim.answers = {
+    1:{choice:3, reasons:[1,5], reasonText:"", hesit:4, at:now-2*day},
+    2:{choice:3, reasons:[0,2], reasonText:"できることを探して動きたい", cond:1, hesit:1, at:now-2*day},
+    3:{choice:3, reasons:[1,0,4], reasonText:"子どもたちに森を残したい。でも働く場所も必要なので、まず話を聞きたい", cond:3, hesit:3, at:now-2*day},
+    4:{choice:4, reasons:[4,0], reasonText:"みんなが納得できる決め方が大事", alloc:[3,3,1,3], hesit:2, at:now-2*day},
+    5:{choice:4, reasons:[0,2,4], reasonText:"子どももお年寄りも集まれる場所にしたい", cond:2, hesit:2, at:now-2*day},
+    6:{choice:2, reasons:[4,0], reasonText:"", cond:3, hesit:4, at:now-2*day}};
+  S.sim.history = [{caseId:3, choice:1, at:now-9*day}, {caseId:5, choice:0, at:now-9*day}];
+  S.sim.done = true; S.sim.tags = autoTags(); S.sim.tagsEdited = false;
+  S.acts[2] = "interest"; S.expanded = []; S.mapShow = {match:true, liked:true, likedme:true, beyond:true};
+  S.msgs = {1:[{me:true, text:"量り売りの日、気になっていました。どんな人が来ますか。", at:now-3*day}]};
+  S.log.push({at:now - 2*day, text:`社会シミュレーション（${weekInfo().label}）に回答`, kind:"sim"});
+  S.log.push({at:now - 1*day, text:"対話ルーム「森と地域経済」に参加", kind:"sim"});
+  S.joined = [{name:"里山保全のボランティア", at:now - 5*day}];
+  S.log.push({at:now - 5*day, text:"里山保全のボランティアに参加", kind:"act"});
+  S.log.sort((a,b) => b.at - a.at);
+  S.sel = null; save(); say("デモ用の記録を入れました"); go("home");
+}
+
+/* =========================================================
+   情景（写真の代わりに描く）
+   ========================================================= */
+function rng(seed){ return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const SV = '<svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">';
+const SCENES = {
+ justice(){
+  return `${SV}<rect width="400" height="800" fill="#EEEAE2"/>
+   <text x="200" y="560" text-anchor="middle" font-family="Shippori Mincho B1,serif" font-weight="800" font-size="470" fill="#1F1B17" opacity=".045">問</text>
+   <g class="beam"><line x1="70" y1="640" x2="330" y2="640" stroke="#1F1B17" stroke-width="2" opacity=".4"/><circle cx="70" cy="640" r="6" fill="#A33A0C" opacity=".7"/><circle cx="330" cy="640" r="6" fill="#A33A0C" opacity=".7"/></g>
+   <line x1="200" y1="640" x2="200" y2="770" stroke="#1F1B17" stroke-width="2" opacity=".4"/></svg>`; },
+ shelter(){
+  const r = rng(7); let stars = "", houses = "", wins = "";
+  for(let i=0;i<40;i++) stars += `<circle cx="${(r()*400).toFixed(0)}" cy="${(r()*330).toFixed(0)}" r="${(r()*1.3+.3).toFixed(1)}" fill="#fff" opacity="${(r()*.6+.2).toFixed(2)}"/>`;
+  let x = -10, k = 0;
+  while(x < 410){ const w = 34 + r()*30, h = 34 + r()*46, top = 650 - h;
+    if(x > 200 && x < 370){ x += 8; continue; }
+    houses += `<path d="M${x.toFixed(0)} 650V${top.toFixed(0)}L${(x+w/2).toFixed(0)} ${(top-18).toFixed(0)}L${(x+w).toFixed(0)} ${top.toFixed(0)}V650Z" fill="#12131C"/>`;
+    wins += `<rect class="hw ${k%2?"b":"a"}" x="${(x+w/2-5).toFixed(0)}" y="${(top+12).toFixed(0)}" width="10" height="10" rx="1"/>`;
+    x += w + 4; k++; }
+  let gw = ""; for(let i=0;i<6;i++) gw += `<rect class="gw" x="${222+i*22}" y="595" width="14" height="22" rx="2"/>`;
+  return `${SV}<defs><linearGradient id="gSh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141A31"/><stop offset=".55" stop-color="#3A3352"/><stop offset=".78" stop-color="#B0653E"/><stop offset=".86" stop-color="#E39A5B"/></linearGradient></defs>
+   <rect width="400" height="800" fill="url(#gSh)"/>${stars}
+   <path d="M0 600Q100 560 200 590T400 575V800H0Z" fill="#232338" opacity=".9"/>
+   ${houses}<path d="M210 650V585Q285 545 360 585V650Z" fill="#17171F"/>${gw}${wins}
+   <path class="link1" d="M40 640Q120 600 200 640T380 640" fill="none" stroke="#FFC46B" stroke-width="2" stroke-dasharray="4 6"/>
+   <g class="radio" fill="none" stroke="#FFC46B" stroke-width="2"><line x1="120" y1="650" x2="120" y2="540" stroke="#2A2A38" stroke-width="4"/><path d="M135 530a20 20 0 0 1 0 24M145 520a34 34 0 0 1 0 44M105 530a20 20 0 0 0 0 24M95 520a34 34 0 0 0 0 44"/></g>
+   <rect y="650" width="400" height="150" fill="#0D0E15"/><rect class="night" width="400" height="800" fill="#05060C"/></svg>`; },
+ forest(){
+  const r = rng(11); const tri = (cls, y0, hmin, hmax, col, n, xmin=0, xmax=400) => { let s = ""; for(let i=0;i<n;i++){ const x = xmin + r()*(xmax-xmin), h = hmin + r()*(hmax-hmin), w = h*.42;
+    s += `<path d="M${x.toFixed(0)} ${(y0-h).toFixed(0)}L${(x+w/2).toFixed(0)} ${y0}H${(x-w/2).toFixed(0)}Z" fill="${col}"/>`; } return `<g class="${cls}">${s}</g>`; };
+  return `${SV}<defs><linearGradient id="gFo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4E2CC"/><stop offset=".55" stop-color="#B5CFB6"/><stop offset="1" stop-color="#7FA585"/></linearGradient></defs>
+   <rect width="400" height="800" fill="url(#gFo)"/><circle cx="290" cy="170" r="54" fill="#FF8A4C" opacity=".55"/>
+   <path d="M0 470L80 380L150 440L230 350L320 430L400 370V800H0Z" fill="#8DB093"/>
+   ${tri("", 560, 60, 110, "#5E8C61", 30)}
+   <rect y="520" width="400" height="60" fill="#E7F0E1" opacity=".35"/>
+   ${tri("", 660, 90, 160, "#3F6B47", 14, 0, 200)}${tri("rt", 660, 90, 160, "#3F6B47", 14, 200, 400)}
+   <g class="bld" fill="#6B6F73"><rect x="250" y="590" width="40" height="70"/><rect x="295" y="560" width="50" height="100"/><rect x="350" y="605" width="36" height="55"/></g>
+   <g class="crane" stroke="#4A4E52" stroke-width="5" fill="none"><path d="M300 660V430M300 440H390M300 440L230 470"/><line x1="380" y1="440" x2="380" y2="520" stroke-width="2"/></g>
+   <rect class="smog" width="400" height="800" fill="#7C7F80" opacity=".25"/>
+   <g class="birds" fill="none" stroke="#24452E" stroke-width="3" stroke-linecap="round"><path d="M90 250q10-10 20 0q10-10 20 0"/><path d="M150 210q8-8 16 0q8-8 16 0"/><path d="M60 300q7-7 14 0q7-7 14 0"/></g>
+   <g class="flags"><line x1="120" y1="700" x2="120" y2="640" stroke="#24452E" stroke-width="3"/><path d="M120 640l26 8-26 8z" fill="#FC6203"/><line x1="270" y1="710" x2="270" y2="650" stroke="#24452E" stroke-width="3"/><path d="M270 650l26 8-26 8z" fill="#FC6203"/></g>
+   ${tri("", 800, 150, 230, "#24452E", 8)}</svg>`; },
+ drought(){
+  const r = rng(5); let cracks = "";
+  for(let i=0;i<26;i++){ let x = r()*400, y = 560 + r()*240, d = `M${x.toFixed(0)} ${y.toFixed(0)}`; for(let j=0;j<4;j++){ x += (r()-.5)*70; y += (r()-.3)*30; d += `L${x.toFixed(0)} ${y.toFixed(0)}`; } cracks += `<path d="${d}" fill="none" stroke="#7E5A35" stroke-width="${(r()*2+1).toFixed(1)}" opacity=".55"/>`; }
+  return `${SV}<defs><linearGradient id="gDr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE4C3"/><stop offset=".6" stop-color="#F0AE72"/></linearGradient></defs>
+   <rect width="400" height="800" fill="url(#gDr)"/><circle cx="300" cy="190" r="80" fill="#FF7A3A" opacity=".55"/>
+   <path d="M0 520Q120 470 220 505T400 490V800H0Z" fill="#C99A62"/><rect y="545" width="400" height="255" fill="#B98A55"/>
+   <ellipse cx="150" cy="600" rx="140" ry="30" fill="#A07A4B"/><ellipse class="water-level" cx="150" cy="604" rx="78" ry="14" fill="#6E9CB0"/>${cracks}</svg>`; },
+ school(){
+  let w = ""; for(let row=0;row<3;row++) for(let c=0;c<8;c++){ const sec = c<3 ? "a" : c<5 ? "b" : "c"; const mix = (row*8+c)%3===0 ? " m" : "";
+    w += `<rect class="w ${sec}${mix}" x="${58+c*37}" y="${500+row*38}" width="22" height="24" rx="2"/>`; }
+  return `${SV}<defs><linearGradient id="gSc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E2240"/><stop offset=".45" stop-color="#8C3F62"/><stop offset=".72" stop-color="#F07A3E"/><stop offset=".8" stop-color="#F6B66E"/></linearGradient></defs>
+   <rect width="400" height="800" fill="url(#gSc)"/><circle cx="90" cy="560" r="60" fill="#FFD9A0" opacity=".55"/>
+   <path d="M0 620Q200 590 400 615V800H0Z" fill="#2A1E2E"/>
+   <rect x="40" y="480" width="320" height="140" fill="#1E1624"/><path d="M30 482H370L355 465H45Z" fill="#160F1B"/>
+   <rect x="180" y="410" width="40" height="72" fill="#1E1624"/><circle cx="200" cy="435" r="12" fill="#F5E6D3" opacity=".7"/><path d="M200 435V427M200 435l6 3" stroke="#1E1624" stroke-width="2"/>
+   ${w}<rect x="372" y="560" width="28" height="60" fill="#1E1624"/><rect class="gymw" x="378" y="575" width="16" height="14"/>
+   <g class="steam" fill="#F5E6D3" opacity=".9"><circle cx="330" cy="455" r="10" opacity=".4"/><circle cx="342" cy="432" r="13" opacity=".3"/><circle cx="356" cy="404" r="16" opacity=".2"/></g>
+   <g class="shield"><path d="M200 340l30 10v22c0 18-14 28-30 34-16-6-30-16-30-34v-22z" fill="none" stroke="#FFCF7A" stroke-width="4"/></g>
+   <rect x="0" y="620" width="400" height="180" fill="#1A1220"/></svg>`; },
+ okinawa(){
+  let posts = ""; for(let i=0;i<14;i++){ const x = 250 + i*12; posts += `<line x1="${x}" y1="560" x2="${x}" y2="600" stroke="#2B3A44" stroke-width="2"/>`; }
+  return `${SV}<defs><linearGradient id="gOk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FC4E3"/><stop offset=".45" stop-color="#CFE9F2"/><stop offset=".56" stop-color="#FFE2B8"/></linearGradient><linearGradient id="gSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B9FB6"/><stop offset="1" stop-color="#5FD0C8"/></linearGradient></defs>
+   <rect width="400" height="800" fill="url(#gOk)"/><circle cx="90" cy="300" r="46" fill="#FFF3D6" opacity=".8"/>
+   <rect y="440" width="400" height="190" fill="url(#gSea)"/>
+   <g fill="#3D4B55"><rect x="250" y="452" width="80" height="12"/><path d="M262 452V392M262 400L310 430" stroke="#3D4B55" stroke-width="3" fill="none"/><rect x="40" y="458" width="46" height="8"/></g>
+   <path d="M0 470Q100 462 200 470T400 466" stroke="#fff" stroke-width="2" fill="none" opacity=".5"/>
+   <path d="M0 610Q120 590 220 605T400 595V800H0Z" fill="#F4E3C3"/>
+   <line x1="240" y1="565" x2="420" y2="565" stroke="#2B3A44" stroke-width="2"/>${posts}
+   <path d="M0 700Q140 680 260 700T400 690V800H0Z" fill="#EBD5AC"/></svg>`; },
+ dawn(){
+  return `${SV}<defs><radialGradient id="gDa" cx=".5" cy=".12" r=".95"><stop offset="0" stop-color="#FF8A4C"/><stop offset=".4" stop-color="#B3541A"/><stop offset="1" stop-color="#121A2E"/></radialGradient></defs>
+   <rect width="400" height="800" fill="url(#gDa)"/></svg>`; }
+};
+
+/* =========================================================
+   社会シミュレーション
+   ========================================================= */
+let simEl = null, run = null, pendingResult = false;
+function startSim(idx, single){
+  run = {idx, phase:"story", line:0, single:!!single, draft:null, startPrev:JSON.parse(JSON.stringify(S.sim.answers))};
+  if(!simEl){ simEl = document.createElement("div"); simEl.className = "sim"; simEl.setAttribute("role","dialog"); simEl.setAttribute("aria-modal","true"); simEl.setAttribute("aria-label","社会シミュレーション"); document.body.appendChild(simEl);
+    document.addEventListener("keydown", simKey); }
+  renderSim();
+}
+function closeSim(){ if(!simEl) return; simEl.remove(); simEl = null; run = null; document.removeEventListener("keydown", simKey); if(S.me) render(); else renderRegister(); }
+function simKey(e){
+  if(!simEl || document.querySelector(".overlay")) return;
+  if(e.key === "Escape"){ closeSim(); return; }
+  if(run && run.phase === "story" && (e.key === "Enter" || e.key === " ") && !(e.target.closest && e.target.closest("button,textarea,input,a"))){ e.preventDefault(); advanceStory(); }
+}
+function openResult(){ if(!simEl) startSim(0); run = {idx:CASES.length, phase:"result"}; renderSim(); }
+function advanceStory(){ const c = CASES[run.idx]; if(run.line < c.lines.length - 1){ run.line++; renderSim(); } else { run.phase = "choose"; renderSim(); } }
+const STEPS = {story:"場面", choose:"あなたの行動", conseq:"そのあと", reason:"その理由", cond:"状況が変わった", others:"ほかの人は", result:"今週のまとめ"};
+function renderSim(){
+  if(!simEl || !run) return;
+  const isRes = run.phase === "result", c = isRes ? null : CASES[run.idx];
+  const a = c ? (S.sim.answers[c.id] || {}) : {};
+  simEl.dataset.theme = isRes ? "dawn" : c.theme;
+  simEl.dataset.phase = run.phase;
+  let v = ""; if(c && ["conseq","reason","cond","others"].includes(run.phase) && a.choice >= 0) v = a.choice;
+  if(c && run.phase === "choose" && run.draft && run.draft.choice >= 0) v = run.draft.choice;
+  simEl.dataset.v = v;
+  simEl.dataset.cond = (c && run.phase === "cond") ? "1" : "";
+  const sceneKey = isRes ? "dawn" : c.theme;
+  if(simEl.dataset.scene !== sceneKey){ simEl.innerHTML = `<div class="scene">${photo(sceneKey)}</div><div class="sim-top"></div><div class="sim-ui"><div class="panel" tabindex="-1"></div></div>`; simEl.dataset.scene = sceneKey; }
+  simEl.querySelector(".sim-top").innerHTML = `<button class="sim-close" id="simClose">${isRes ? "閉じる" : "中断する"}</button>
+    <div class="prog">${isRes ? `${CASES.length}つの場面をふり返る` : `${pad2(run.idx+1)} / ${pad2(CASES.length)}　${esc(c.issue)}`}
+      <div class="bars" aria-hidden="true">${CASES.map((_,i)=>`<i class="${i<=run.idx?"on":""}"></i>`).join("")}</div></div>`;
+  $("#simClose").onclick = closeSim;
+  const old = simEl.querySelector(".panel"), panel = old.cloneNode(false); old.replaceWith(panel);
+  panel.innerHTML = `<span class="steplab">${STEPS[run.phase]}</span>` + ({story:pStory, choose:pChoose, conseq:pConseq, reason:pReason, cond:pCond, others:pOthers, result:pResult})[run.phase](c, a);
+  bindSim(c);
+  const focusT = panel.querySelector("[data-focus]") || panel; focusT.focus({preventScroll:true});
+}
+function pStory(c){
+  const shown = c.lines.slice(0, run.line + 1);
+  return `${run.line === 0 ? `<h2 class="kicker fadein">${esc(c.kicker)}</h2>` : ""}
+    ${shown.map((l,i)=>`<p class="storyline ${i<run.line?"old":"fadein"}">${esc(l)}</p>`).join("")}
+    ${run.line === 0 ? credit(c.theme) : ""}
+    <div class="srow"><button class="sbtn ghost" id="allLines">ぜんぶ読む</button><button class="sbtn" id="nextLine" data-focus>${run.line < c.lines.length-1 ? "つづき" : "どうする？"} <span>→</span></button></div>`;
+}
+/* --- 話ごとの選び方 --- */
+function chooseBody(c, d){
+  const pressed = i => String(d.choice === i);
+  if(c.ui === "slips") return `<div class="slips" role="group" aria-label="提案メモ">${c.opts.map((o,i)=>`<button class="slip" data-c="${i}" aria-pressed="${pressed(i)}"><span class="lt">${LT[i]}</span>${esc(o)}</button>`).join("")}</div>`;
+  if(c.ui === "around") return `<div class="around" role="group" aria-label="向かう先">${c.opts.map((o,i)=>`<button class="dir d${i}" data-c="${i}" aria-pressed="${pressed(i)}"><span class="ar" aria-hidden="true">${["↑","→","←","↓"][i]}</span>${esc(c.dirs[i])}<small style="font-weight:400;opacity:.8">${esc(o)}</small></button>`).join("")}<div class="me" aria-hidden="true">あなた</div></div>`;
+  if(c.ui === "slider"){ const order = [0,2,1], pos = order.indexOf(d.choice);
+    return `<div class="scale"><label for="fs" class="sr">開発と保全のあいだ</label>
+      <input type="range" id="fs" min="0" max="2" step="1" value="${pos >= 0 ? pos : 1}" aria-valuetext="${pos >= 0 ? c.opts[d.choice] : "まだ選んでいません"}">
+      <div class="ticks" aria-hidden="true"><span class="${pos===0?"on":""}">開発を<br>進める</span><span class="${pos===1?"on":""}">縮小して<br>両立</span><span class="${pos===2?"on":""}">開発を<br>中止する</span></div>
+      <p class="now" id="fsNow">${pos >= 0 ? esc(c.opts[d.choice]) : "つまみを動かすと、森の景色が変わります。"}</p></div>
+      <div class="alt"><button class="talkbtn" data-c="3" aria-pressed="${pressed(3)}">決める前に、専門家の調査と住民の話し合いをする</button></div>`; }
+  if(c.ui === "water"){ const al = d.alloc, left = 10 - al.reduce((s,x)=>s+x,0), labs = ["くらし","農業","工場","川の生き物"];
+    return `<div class="drops" aria-live="polite"><span>残り ${left} 滴</span><span class="left" aria-hidden="true">${"<i></i>".repeat(left)}</span></div>
+      <div class="buckets">${labs.map((l,i)=>`<div class="bucket"><b>${al[i]*10}%</b><span class="glass" aria-hidden="true"><span class="fill" style="height:${al[i]*20}%"></span></span><span>${l}</span>
+        <div class="pm"><button data-m="${i}" aria-label="${l}から1滴へらす" ${al[i]===0||d.talk?"disabled":""}>−</button><button data-p="${i}" aria-label="${l}に1滴足す" ${left===0||d.talk?"disabled":""}>＋</button></div></div>`).join("")}</div>
+      <button class="talkbtn" id="talkT" aria-pressed="${!!d.talk}">配分は、関係者が話し合って決める仕組みにしたい</button>
+      <p class="chosen">${d.choice >= 0 ? `いまの考え：${esc(c.opts[d.choice])}` : "10滴すべて配ると、決められます。"}</p>`; }
+  if(c.ui === "voices"){ const rd = d.read || [];
+    return `<div class="voices" role="group" aria-label="住民の声">${c.stake.map(([w,t],i)=>`<button class="vbub ${rd.includes(i)?"open":""}" data-vo="${i}" aria-expanded="${rd.includes(i)}"><b>${esc(w)}</b><span>${rd.includes(i) ? "「" + esc(t) + "」" : "押して声を聞く"}</span></button>`).join("")}</div>
+      <p class="chosen">${rd.length ? `${rd.length}人の声を聞きました` : "まず、何人かの声を聞いてみてください。"}</p>
+      <div class="copts" role="group" aria-label="提案">${c.opts.map((o,i)=>`<button data-c="${i}" aria-pressed="${pressed(i)}">${LT[i]}　${esc(o)}</button>`).join("")}</div>`; }
+  if(c.ui === "rooms") return `<div class="bldg" role="group" aria-label="校舎の部屋">${c.rooms.map(([r,u],i)=>`<button class="room ${i===4?"all":""}" data-c="${i}" aria-pressed="${pressed(i)}">${esc(r)}<small>${esc(u)}</small></button>`).join("")}</div>
+    <p class="chosen">${d.choice >= 0 ? esc(c.opts[d.choice]) : ""}</p>`;
+  return "";
+}
+function deriveWater(d){ if(d.talk){ d.choice = 4; return; } const sum = d.alloc.reduce((s,x)=>s+x,0); if(sum < 10){ d.choice = null; return; } const mx = Math.max(...d.alloc); d.choice = d.alloc.indexOf(mx); }
+function pChoose(c){
+  const prev = run.startPrev[c.id], cur = S.sim.answers[c.id];
+  if(!run.draft) run.draft = {choice: cur?.choice ?? null, other: cur?.other || "", alloc: cur?.alloc ? [...cur.alloc] : [0,0,0,0], talk: c.ui === "water" && cur?.choice === 4};
+  const d = run.draft;
+  return `<h2 class="q" data-focus tabindex="-1">${esc(c.q)}</h2>
+    ${prev ? `<p class="prev">前回のあなた：「${esc(prev.choice >= 0 ? c.opts[prev.choice] : prev.other)}」</p>` : ""}
+    <div id="chooseBody">${chooseBody(c, d)}</div>
+    <button class="otherbtn" id="otherT" aria-pressed="${d.choice===-1}">どれでもない。自分の言葉で書く</button>
+    <div id="otherBox" ${d.choice===-1?"":"hidden"}><label class="sr" for="otherTxt">その他の行動</label><textarea id="otherTxt" maxlength="200" placeholder="あなたなら、どうしますか">${esc(d.other)}</textarea></div>
+    ${c.note ? `<p class="muted" style="margin:0;font-size:.86em">${esc(c.note)}</p>` : ""}
+    <div class="srow"><span></span><button class="sbtn" id="confirmChoice" ${d.choice===null||d.choice===undefined?"disabled":""}>これで決める</button></div>`;
+}
+function allocHTML(v){
+  const labs = ["くらし","農業","工場","川の生き物"];
+  return `<div class="water" role="img" aria-label="水の配分：${labs.map((l,i)=>`${l}${v[i]}%`).join("、")}">${labs.map((l,i)=>`<div><b>${v[i]}%</b><span class="glass"><span class="fill" style="height:${Math.round(v[i]/50*100)}%"></span></span>${l}</div>`).join("")}</div>`;
+}
+const PRESET = [[45,20,20,15],[25,45,15,15],[25,25,35,15],[25,20,15,40],[30,27,23,20]];
+function pConseq(c, a){
+  const txt = a.choice >= 0 ? c.conseq[a.choice] : c.conseqOther;
+  const al = c.ui === "water" ? (a.alloc && a.alloc.reduce((s,x)=>s+x,0) === 10 && a.choice !== 4 ? a.alloc.map(x=>x*10) : (a.choice >= 0 ? PRESET[a.choice] : [25,25,25,25])) : null;
+  return `<p class="youchose">あなたの選択　${a.choice >= 0 ? `「${esc(c.opts[a.choice])}」` : `「${esc(a.other)}」`}</p>
+    <p class="conseq fadein" data-focus tabindex="-1">${esc(txt)}</p>
+    ${al ? allocHTML(al) : ""}
+    <div class="srow"><span></span><button class="sbtn" id="toReason">なぜ選んだ？ <span>→</span></button></div>`;
+}
+function pReason(c, a){
+  const order = a.reasons || [];
+  return `<h2 class="q" data-focus tabindex="-1">その行動を選んだ理由を、\n大事な順に3つまで。</h2>
+    <div class="rank" role="group" aria-label="理由">${c.reasons.map((r,i)=>{ const k = order.indexOf(i); return `<button data-r="${i}" ${k>=0?`data-rank="${k+1}"`:""} aria-pressed="${k>=0}" aria-label="${esc(r.label)}${k>=0?`（${k+1}番目）`:""}"><i>${k>=0?k+1:""}</i>${esc(r.label)}</button>`; }).join("")}</div>
+    <label for="reasonTxt" style="font-weight:700">自分の言葉で（書かなくても進めます）</label>
+    <textarea id="reasonTxt" maxlength="200" placeholder="例：子どもたちの将来を考えると…">${esc(a.reasonText||"")}</textarea>
+    <div class="hes"><label for="hes" style="font-weight:700">決めるまで、どれくらい迷いましたか</label>
+      <input type="range" id="hes" min="0" max="4" step="1" value="${a.hesit ?? 1}" aria-valuetext="${HES[a.hesit ?? 1]}">
+      <div class="ends"><span>すぐ</span><output id="hesOut">${HES[a.hesit ?? 1]}</output><span>決めきれない</span></div></div>
+    <div class="srow"><span></span><button class="sbtn" id="toNext">${c.cond ? "次へ" : "ほかの人は？"} <span>→</span></button></div>`;
+}
+function pCond(c, a){
+  const mode = a.cond === undefined ? null : a.cond === 0 ? "keep" : "change";
+  const m = run.condMode || mode;
+  return `<p class="twist fadein" data-focus tabindex="-1">${esc(c.cond.text)}</p>
+    <h2 class="q">${esc(c.cond.q)}</h2>
+    <div class="yn" role="group" aria-label="判断を変えるか"><button data-yn="keep" aria-pressed="${m==="keep"}">変えない</button><button data-yn="change" aria-pressed="${m==="change"}">変える</button></div>
+    <div class="copts" ${m==="change"?"":"hidden"} role="group" aria-label="どう変えるか">${c.cond.opts.slice(1).map((o,i)=>`<button data-k="${i+1}" aria-pressed="${a.cond===i+1}">${esc(o)}</button>`).join("")}</div>
+    <div class="srow"><button class="sbtn ghost" id="skipCond">答えずに進む</button><button class="sbtn" id="toOthers" ${a.cond===undefined?"disabled":""}>ほかの人は？ <span>→</span></button></div>`;
+}
+function matrixSVG(dist, mine){
+  let dots = "", k = 0;
+  dist.forEach((v,oi) => { for(let j=0;j<v;j++){ const x = 14 + (k%10)*28, y = 14 + Math.floor(k/10)*28;
+    dots += `<circle cx="${x}" cy="${y}" r="10" fill="${OPT_COLORS[oi]}" ${oi===mine?'stroke="currentColor" stroke-width="3"':'opacity=".7"'}/>`; k++; } });
+  return `<svg viewBox="0 0 282 282" role="img" aria-label="100人あたりの選択の分かれ方">${dots}</svg>`;
+}
+function pOthers(c, a){
+  const mine = a.choice >= 0 ? a.choice : c.opts.length;
+  const diffIdx = c.views.map((_,i)=>i).filter(i => i !== a.choice);
+  const dv = diffIdx.length ? c.views[diffIdx[(c.id + run.idx) % diffIdx.length]] : "";
+  const last = run.single || run.idx >= CASES.length - 1;
+  return `<h2 class="q" data-focus tabindex="-1">100人がこの場にいたら。</h2>
+    <p class="muted" style="margin:0;font-size:.84em"><span class="sample" style="color:var(--s-accent)">見本</span>　回答${c.n}人分を100人に直しています。公開するときは本物の回答だけで数え、回答が少ないうちは出しません。</p>
+    <div class="matrix" style="color:var(--s-fg)">${matrixSVG(c.dist, mine)}</div>
+    <div class="legend2">${[...c.opts,"その他"].map((o,i)=>`<div class="${i===mine?"you":""}"><i style="background:${OPT_COLORS[i]}">${LT[i]}</i><span>${i===mine?"あなた　":""}${esc(o)}</span><b>${c.dist[i]}%</b></div>`).join("")}</div>
+    <p class="muted" style="margin:0">多いほうが正しい、ということはありません。</p>
+    <span class="steplab">匿名で寄せられた理由</span>
+    ${c.voices.map(v=>`<p class="voice">${esc(v)}</p>`).join("")}
+    ${dv ? `<span class="steplab">あなたとはちがう考え</span><p class="voice" style="border-color:#2BBF9E">${esc(dv)}</p>` : ""}
+    <span class="steplab">知っておきたい事実</span>
+    ${c.safety ? `<p class="safetynote"><b>安全のために</b>　${esc(c.safety)}</p>` : ""}
+    <p style="margin:0">${esc(c.facts)}</p>
+    <div class="srcs">${c.src.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">出典：${esc(n)}（外部サイト）</a>`).join("")}</div>
+    ${credit(c.theme)}
+    <span class="steplab">ここから動く</span>
+    <div class="chiprow">${c.acts2.map(x=>`<button class="schip" data-join="${esc(x)}" aria-pressed="${S.joined.some(j=>j.name===x)}">${esc(x)}に関心がある</button>`).join("")}<button class="schip" id="toRoom">対話ルーム「${esc(c.room)}」へ</button></div>
+    <div class="srow"><span class="muted" style="font-size:.84em">${Object.keys(S.sim.answers).length} / ${CASES.length} 場面に回答</span>
+      <button class="sbtn" id="nextCase">${last ? (run.single ? "おわる" : "まとめを見る") : "次の場面へ"} <span>→</span></button></div>`;
+}
+function bindSim(c){
+  const q = s => simEl.querySelector(s), qa = s => simEl.querySelectorAll(s);
+  if(run.phase === "story"){ q("#nextLine").onclick = advanceStory; q("#allLines").onclick = () => { run.line = c.lines.length - 1; renderSim(); }; }
+  if(run.phase === "choose"){
+    const d = run.draft;
+    const refresh = () => { q("#chooseBody").innerHTML = chooseBody(c, d); bindChoose(); q("#confirmChoice").disabled = d.choice === null || d.choice === undefined; q("#otherT").setAttribute("aria-pressed", String(d.choice === -1)); q("#otherBox").hidden = d.choice !== -1; simEl.dataset.v = d.choice >= 0 ? d.choice : ""; };
+    const pickC = i => { d.choice = i; if(c.ui === "water"){ d.talk = i === 4; } refresh(); };
+    const bindChoose = () => {
+      qa("[data-vo]").forEach(b => b.onclick = () => { const i = +b.dataset.vo; d.read = d.read || []; if(!d.read.includes(i)) d.read.push(i); else d.read = d.read.filter(x => x !== i); refresh(); });
+      qa("#chooseBody [data-c]").forEach(b => b.onclick = () => { if(c.ui === "water") return; pickC(+b.dataset.c); });
+      if(c.ui === "slider"){ const r = q("#fs"); const order = [0,2,1];
+        r.oninput = () => { d.choice = order[+r.value]; simEl.dataset.v = d.choice; q("#fsNow").textContent = c.opts[d.choice]; r.setAttribute("aria-valuetext", c.opts[d.choice]); qa(".ticks span").forEach((s,i) => s.classList.toggle("on", i === +r.value)); q("#confirmChoice").disabled = false; q("#otherT").setAttribute("aria-pressed","false"); q("#otherBox").hidden = true; q(".talkbtn").setAttribute("aria-pressed","false"); };
+        r.onchange = r.oninput;
+        q(".talkbtn").onclick = () => pickC(3); }
+      if(c.ui === "water"){
+        qa("[data-p]").forEach(b => b.onclick = () => { d.alloc[+b.dataset.p]++; deriveWater(d); refresh(); });
+        qa("[data-m]").forEach(b => b.onclick = () => { d.alloc[+b.dataset.m]--; deriveWater(d); refresh(); });
+        q("#talkT").onclick = () => { d.talk = !d.talk; deriveWater(d); refresh(); }; }
+    };
+    bindChoose();
+    q("#otherT").onclick = () => { if(d.choice === -1){ d.choice = null; } else { d.choice = -1; d.talk = false; } refresh(); if(d.choice === -1) q("#otherTxt").focus(); };
+    q("#otherTxt").oninput = e => d.other = e.target.value;
+    q("#confirmChoice").onclick = () => {
+      if(d.choice === -1 && !d.other.trim()){ q("#otherTxt").focus(); say("自分の行動を書いてください"); return; }
+      const old = run.startPrev[c.id];
+      if(old && !S.sim.history.some(h => h.caseId === c.id && h.at === old.at)) S.sim.history.push({caseId:c.id, choice:old.choice, other:old.other, at:old.at});
+      const prevAns = S.sim.answers[c.id] || {};
+      S.sim.answers[c.id] = {choice:d.choice, other:d.choice === -1 ? d.other.trim() : "", reasons:prevAns.reasons || [], reasonText:prevAns.reasonText || "", hesit:prevAns.hesit, at:Date.now(), ...(c.ui === "water" ? {alloc:[...d.alloc]} : {})};
+      run.draft = null; save(); run.phase = "conseq"; renderSim();
+    };
+  }
+  if(run.phase === "conseq") q("#toReason").onclick = () => { run.phase = "reason"; renderSim(); };
+  if(run.phase === "reason"){
+    const ans = S.sim.answers[c.id]; if(ans.hesit === undefined) ans.hesit = 1;
+    qa(".rank button").forEach(b => b.onclick = () => { const i = +b.dataset.r, r = ans.reasons;
+      if(r.includes(i)) ans.reasons = r.filter(x => x !== i); else if(r.length >= 3){ say("3つまでです。外してから選んでください"); return; } else ans.reasons = [...r, i];
+      save(); qa(".rank button").forEach(x => { const k = ans.reasons.indexOf(+x.dataset.r); x.setAttribute("aria-pressed", String(k>=0)); if(k>=0) x.dataset.rank = k+1; else delete x.dataset.rank; x.querySelector("i").textContent = k>=0 ? k+1 : ""; x.setAttribute("aria-label", c.reasons[+x.dataset.r].label + (k>=0?`（${k+1}番目）`:"")); }); });
+    q("#reasonTxt").oninput = e => { ans.reasonText = e.target.value; save(); };
+    q("#hes").oninput = e => { ans.hesit = +e.target.value; q("#hesOut").textContent = HES[ans.hesit]; e.target.setAttribute("aria-valuetext", HES[ans.hesit]); save(); };
+    q("#toNext").onclick = () => { run.phase = c.cond ? "cond" : "others"; run.condMode = null; renderSim(); };
+  }
+  if(run.phase === "cond"){
+    const ans = S.sim.answers[c.id];
+    qa("[data-yn]").forEach(b => b.onclick = () => { run.condMode = b.dataset.yn; if(b.dataset.yn === "keep"){ ans.cond = 0; } else if(!(ans.cond > 0)){ delete ans.cond; } save(); renderSim(); });
+    qa("[data-k]").forEach(b => b.onclick = () => { ans.cond = +b.dataset.k; save(); renderSim(); });
+    q("#toOthers").onclick = () => { run.phase = "others"; renderSim(); };
+    q("#skipCond").onclick = () => { delete ans.cond; save(); run.phase = "others"; renderSim(); };
+  }
+  if(run.phase === "others"){
+    qa("[data-join]").forEach(b => b.onclick = () => joinActivity(b.dataset.join, b));
+    q("#toRoom").onclick = () => { roomId = c.id; closeSim(); if(S.me) go("room"); else say("対話ルームは登録すると使えます"); };
+    q("#nextCase").onclick = () => {
+      if(run.single){ finishSet(Object.keys(S.sim.answers).length === CASES.length); closeSim(); return; }
+      if(run.idx < CASES.length - 1){ run.idx++; run.phase = "story"; run.line = 0; renderSim(); }
+      else { finishSet(true); run.phase = "result"; renderSim(); }
+    };
+  }
+  if(run.phase === "result") bindResult();
+}
+function joinActivity(name, btn){
+  if(!S.me){ say("登録すると、関心のある活動をじぶんのページに記録できます"); return; }
+  if(S.joined.some(j => j.name === name)){ say("もう記録してあります"); return; }
+  S.joined.push({name, at:Date.now()}); addLog(`「${name}」に関心ありと記録`,"act"); save();
+  btn.setAttribute("aria-pressed","true"); say(`「${name}」を記録しました`);
+}
+function finishSet(all){
+  if(all) S.sim.done = true;
+  if(!S.sim.tagsEdited) S.sim.tags = autoTags();
+  if(S.me) addLog(all ? `社会シミュレーション（${weekInfo().label}）に回答` : "場面にひとつ回答","sim");
+  save();
+}
+
+/* ---------- 判断の軸（機微な問いは含めない。理由は順位で重みづけ） ---------- */
+const RW = [1.5,1.2,1];
+function axesVec(){
+  const v = Object.fromEntries(AX.map(k => [k,0]));
+  CASES.filter(c => !c.sensitive).forEach(c => { const a = S.sim.answers[c.id]; if(!a) return; (a.reasons||[]).forEach((i,k) => v[c.reasons[i].ax] += RW[k] ?? 1);
+    if(a.choice >= 0 && c.talkOpt.includes(a.choice)) v.dialogue += .5; });
+  return v;
+}
+const topAx = (v, n=3) => AX.filter(k => v[k] > 0).sort((a,b) => v[b] - v[a]).slice(0,n);
+const fmtN = x => Number.isInteger(x) ? x : x.toFixed(1);
+function flowerSVG(v, col="#FC6203"){
+  const max = Math.max(1, ...AX.map(k => v[k]));
+  let petals = "", labels = "";
+  AX.forEach((k,i) => { const ang = i*45 - 90, len = 34 + (v[k]/max)*96, rad = ang*Math.PI/180;
+    petals += `<g transform="rotate(${ang+90})"><path class="petal" style="animation-delay:${i*70}ms" d="M0 0C ${len*.42} ${-len*.3}, ${len*.32} ${-len*.86}, 0 ${-len}C ${-len*.32} ${-len*.86}, ${-len*.42} ${-len*.3}, 0 0Z" fill="${col}" fill-opacity="${(.25 + .65*v[k]/max).toFixed(2)}"/></g>`;
+    const lx = Math.cos(rad)*158, ly = Math.sin(rad)*158;
+    labels += `<text x="${lx.toFixed(0)}" y="${(ly+5).toFixed(0)}" text-anchor="${Math.abs(lx)<10?"middle":lx>0?"start":"end"}" font-size="13" font-weight="700" fill="currentColor">${AXL[k]}${v[k]?` ${fmtN(v[k])}`:""}</text>`; });
+  return `<svg viewBox="-240 -190 480 380" role="img" aria-label="判断の軸：${topAx(v,8).map(k=>AXL[k]).join("、") || "まだ記録がありません"}">
+    <circle r="130" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-dasharray="2 6"/>${petals}<circle r="10" fill="${col}"/>${labels}</svg>`;
+}
+/* 二人の花を重ねて、重なりとちがいを見せる */
+function twoFlowerSVG(mine, theirs, name){
+  const m1 = Math.max(1, ...AX.map(k => mine[k])), m2 = Math.max(1, ...AX.map(k => theirs[k]));
+  const petal = (len, fill, op, stroke) => `<path d="M0 0C ${len*.42} ${-len*.3}, ${len*.32} ${-len*.86}, 0 ${-len}C ${-len*.32} ${-len*.86}, ${-len*.42} ${-len*.3}, 0 0Z" fill="${fill}" fill-opacity="${op}" ${stroke?`stroke="${stroke}" stroke-width="2"`:""}/>`;
+  let g = "", labels = "";
+  AX.forEach((k,i) => { const ang = i*45 - 90, rad = ang*Math.PI/180;
+    const a = mine[k] ? 30 + mine[k]/m1*100 : 0, b = theirs[k] ? 30 + theirs[k]/m2*100 : 0;
+    g += `<g transform="rotate(${ang+90})">${b ? petal(b, "#2BBF9E", .45, "#0E7C66") : ""}${a ? petal(a, "#FC6203", .55) : ""}</g>`;
+    const both = a && b, lx = Math.cos(rad)*156, ly = Math.sin(rad)*156;
+    labels += `<text x="${lx.toFixed(0)}" y="${(ly+5).toFixed(0)}" text-anchor="${Math.abs(lx)<10?"middle":lx>0?"start":"end"}" font-size="13" font-weight="${both?800:500}" fill="currentColor" ${both?"":'opacity=".6"'}>${both?"● ":""}${AXL[k]}</text>`; });
+  return `<svg viewBox="-240 -190 480 380" role="img" aria-label="あなたと${esc(name)}さんの判断の軸の重なり">${g}<circle r="8" fill="currentColor"/>${labels}</svg>`;
+}
+const STYLE_TXT = {fair:"誰にとっても公平かを確かめる",indiv:"一人ひとりの事情に目を向ける",safety:"まず安全を確かめる",long:"長い目で影響を考える",feasible:"実際にできるかを考える",dialogue:"話し合いから始める",speed:"必要なときは素早く動く",future:"次の世代のことを考える"};
+
+/* ---------- 自由記述から言葉を拾う（本人が確認・修正） ---------- */
+const TAGDICT = [["子ども","子ども"],["子供","子ども"],["森","自然"],["自然","自然"],["話","対話"],["納得","対話"],["地域","地域"],["町","地域"],["安全","安全"],["将来","未来"],["未来","未来"],["次の世代","未来"],["仕事","しごと"],["働","しごと"],["雇用","しごと"],["お年寄り","高齢の人"],["高齢","高齢の人"],["水","水"],["みんな","みんなで"],["一緒","みんなで"],["家族","家族"],["動","行動"]];
+function autoTags(){
+  const txt = CASES.filter(c=>!c.sensitive).map(c => { const a = S.sim.answers[c.id]; return a ? (a.reasonText||"") + " " + (a.other||"") : ""; }).join(" ");
+  const set = new Set(); TAGDICT.forEach(([w,t]) => { if(txt.includes(w)) set.add(t); });
+  topAx(axesVec(),2).forEach(k => set.add(AXL[k]));
+  return [...set].slice(0,8);
+}
+
+/* ---------- 3種類のマッチング ---------- */
+function cos(a,b){ let d=0,x=0,y=0; AX.forEach(k => { d += (a[k]||0)*(b[k]||0); x += (a[k]||0)**2; y += (b[k]||0)**2; }); return x&&y ? d/Math.sqrt(x*y) : 0; }
+function profileOf(p){
+  const mine = axesVec(), myTop = topAx(mine), thTop = topAx(p.sim.ax);
+  const ids = CASES.filter(c=>!c.sensitive).map(c=>c.id);
+  const sameActs = ids.filter(id => S.sim.answers[id] && S.sim.answers[id].choice === p.sim.acts[id]);
+  const diffActs = ids.filter(id => S.sim.answers[id] && S.sim.answers[id].choice !== p.sim.acts[id]);
+  const me = S.me || {};
+  return {sim:cos(mine,p.sim.ax), commonAx:inter(myTop,thTop), onlyMe:myTop.filter(k=>!thTop.includes(k)), onlyThem:thTop.filter(k=>!myTop.includes(k)), sameActs, diffActs, bothTalk: mine.dialogue > 0 && p.sim.talk,
+    themes:shared(p), life:S.set.lifestyle ? inter(me.life,p.life) : [], want:inter(me.want,p.want),
+    give:p.skills.filter(s => !(me.skills||[]).includes(s)), mySkills:(me.skills||[]).filter(s => !p.skills.includes(s))};
+}
+function computeMatches(){
+  const pool = alive().map(p => ({p, f:profileOf(p)}));
+  const score = {
+    empathy: ({f}) => f.sim*3 + f.commonAx.length + f.themes.length*.8 + f.sameActs.length*.5 + f.life.length*.3,
+    discovery: ({f}) => (S.set.dialogueDiff ? 1 : 0) * (f.diffActs.length*.9 + (f.themes.length===0?1.5:0) + (f.bothTalk?1.6:0) - f.sim) + f.life.length*.2,
+    cocreate: ({f}) => f.want.length*1.5 + Math.min(f.give.length,2)*.6 + Math.min(f.mySkills.length,2)*.4 + f.themes.length*.5 + f.life.length*.2
+  };
+  const used = new Set(), out = {};
+  ["empathy","discovery","cocreate"].forEach(t => { out[t] = pool.filter(x => !used.has(x.p.id)).sort((a,b) => score[t](b) - score[t](a)).slice(0,2); out[t].forEach(x => used.add(x.p.id)); });
+  return out;
+}
+const MTYPES = {empathy:["共感","課題への向き合い方や関心が近い人"], discovery:["発見","ちがう選択から、新しい視点をくれる人"], cocreate:["共創","得意なことや、やりたいことがかみ合う人"]};
+function texts(p, f, type){
+  const cA = caseById(f.diffActs[0]), think = [];
+  if(f.commonAx.length) think.push(`二人とも「${f.commonAx.map(k=>AXL[k]).join("」「")}」を大切にして判断しています。`);
+  if(f.diffActs.length && f.bothTalk) think.push("選んだ行動はちがっても、二人とも話し合いや情報を集めることを大切にしています。");
+  if(f.sameActs.length) think.push(`${f.sameActs.map(id=>`「${caseById(id).heading}」`).join("")}で、同じ行動を選びました。`);
+  if(!think.length) think.push("判断の理由はちがう部分が多い人です。話すと発見がありそうです。");
+  const together = f.want.length ? `どちらも「${f.want[0]}」と考えています。${f.mySkills[0] && f.give[0] ? `あなたの「${f.mySkills[0]}」と、${p.name}さんの「${f.give[0]}」を合わせられそうです。` : ""}`
+    : (f.give[0] ? `${p.name}さんは「${f.give[0]}」が得意です。${p.want[0] ? `「${p.want[0]}」と考えています。` : ""}` : "まずは情報交換から始められそうです。");
+  const topic = cA ? `「${cA.heading}」で、ちがう選択をしています。その理由を聞いてみる。` : (f.themes[0] ? `${f.themes[0]}のこれから` : `${p.themes[0]}のこと`);
+  const opener = type === "discovery" && cA ? `「${cA.heading}」で、${p.name}さんがその選択をした理由を聞いてもいいですか。` :
+    type === "cocreate" ? `${p.name}さんの「${p.doing.slice(0,18)}…」の話、もう少し聞かせてください。一緒にできることがあるかもしれません。` :
+    `シミュレーションで${f.commonAx[0] ? `「${AXL[f.commonAx[0]]}」` : "同じところ"}を大切にしていたのが気になりました。ふだんの活動でもそうですか。`;
+  return {think, together, topic, opener};
+}
+function personHTML({p,f}, type){
+  const T = texts(p, f, type), done = S.acts[p.id] && S.acts[p.id] !== "skip";
+  return `<article class="person">
+    <div class="ph">${avatar(p)}<div><h3 style="font-family:var(--f-head);font-weight:900;font-size:1.3em">${esc(p.name)}</h3><span class="muted" style="font-size:.86em">${esc(p.area)}・${STATUS[p.status]}</span></div></div>
+    <div class="two-fl">${twoFlowerSVG(axesVec(), p.sim.ax, p.name)}</div>
+    <dl>
+      <dt>重なるところ</dt><dd>${T.think.map(esc).join("<br>")}</dd>
+      <dt>ちがうところ</dt><dd>${f.onlyThem.length ? `${esc(p.name)}さんは「${f.onlyThem.map(k=>AXL[k]).join("」「")}」を、あなたより大事にしています。` : "大きなちがいは見えません。"}${p.sim.open && S.set.dialogueDiff ? `<br><span class="muted">本人が公開した考え：</span>「${esc(p.sim.open)}」` : ""}</dd>
+      <dt>共通の興味</dt><dd>${esc([...f.themes, ...f.life.map(x=>"暮らし："+x)].join("・") || "まだ重なりは少なめです")}</dd>
+      <dt>一緒にできそうなこと</dt><dd>${esc(T.together)}</dd>
+      <dt>最初のひとこと</dt><dd class="op">${esc(T.opener)}</dd>
+    </dl>
+    <div class="pacts">${done ? `<span class="muted" style="font-weight:700">${S.matches[p.id] ? "マッチング成立" : "いいね済み"}</span>` :
+      `<button class="same" data-like="same" data-id="${p.id}">同じ活動でいいね</button><button class="interest" data-like="interest" data-id="${p.id}">興味ありでいいね</button>`}
+      <button class="blk" data-pg="${p.id}">ページを見る</button><button class="blk" data-block="${p.id}">ブロック・通報</button></div>
+  </article>`;
+}
+function netSVG(M){
+  const pts = {empathy:[-120,-40], discovery:[120,-40], cocreate:[0,110]}; let s = "";
+  Object.entries(M).forEach(([t,list],ti) => { const [cx,cy] = pts[t];
+    list.forEach(({p},i) => { const x = cx + (i? 34:-34)*(t==="cocreate"?1:.6), y = cy + (i?18:-18);
+      s += `<line class="ln" style="animation-delay:${ti*250+i*120}ms" x1="0" y1="0" x2="${x}" y2="${y}" stroke="currentColor" stroke-opacity=".5" stroke-width="2"/>`;
+      s += `<g class="nd" style="animation-delay:${ti*250+i*120+500}ms;transform-origin:${x}px ${y}px"><circle cx="${x}" cy="${y}" r="20" fill="${TONE_HEX[tone(p)]}"/><text x="${x}" y="${y+6}" text-anchor="middle" fill="#1E2A4A" font-size="16" font-weight="800">${esc(p.name[0])}</text></g>`; });
+    s += `<text x="${cx}" y="${cy + (t==="cocreate"?58:-52)}" text-anchor="middle" font-size="15" font-weight="900" fill="currentColor">${MTYPES[t][0]}</text>`; });
+  return `<svg viewBox="-200 -110 400 300" role="img" aria-label="あなたを中心に、共感・発見・共創の出会いが広がる図">${s}<circle r="28" fill="#FC6203"/><text y="7" text-anchor="middle" fill="#1E2A4A" font-size="20" font-weight="900">${esc((S.me?.name||"あ")[0])}</text></svg>`;
+}
+function pResult(){
+  const v = axesVec(), top = topAx(v), answered = Object.keys(S.sim.answers).length;
+  const canMatch = S.me && !isMinor() && S.set.useForMatch && S.set.matchOn;
+  const M = canMatch ? computeMatches() : null, t = S.mtab;
+  return `<h2 class="kicker" data-focus tabindex="-1" style="font-size:clamp(1.9em,7.6vw,2.7em)">${answered}つの場面で、\nあなたが選んだこと。</h2>
+    <div class="flower">${flowerSVG(v)}</div>
+    <p style="margin:0">${top.length ? `あなたの回答には「${top.map(k=>STYLE_TXT[k]).join("」「")}」という向き合い方がよく出てきました。性格の診断ではなく、今週のあなたの記録です。` : "理由を選ぶと、ここに判断の軸が描かれます。"}</p>
+    <p class="muted" style="margin:0;font-size:.84em">死刑制度の場面は、判断の軸にもマッチングにも含めていません。</p>
+    <span class="steplab">あなたの言葉から拾ったキーワード</span>
+    <p class="muted" style="margin:0;font-size:.86em">自由記述と理由から拾った言葉です。人物像を決めつけるものではありません。違っていたら外したり足したりしてください。マッチングには、ここに残した言葉だけを使います。</p>
+    <div class="tagedit">${S.sim.tags.map((x,i)=>`<span>${esc(x)}<button data-rmtag="${i}" aria-label="${esc(x)}を外す">×</button></span>`).join("") || `<span class="muted">まだありません</span>`}</div>
+    <div class="addtag"><label class="sr" for="newTag">キーワードを足す</label><input type="text" id="newTag" maxlength="12" placeholder="キーワードを足す"><button class="sbtn ghost" id="addTag">足す</button></div>
+    <div class="perm">
+      <fieldset><legend>回答を見せる範囲</legend>
+        ${[["private","自分だけ"],["matched","マッチングした人だけ"],["public","みんなに（名前は出さずに）"]].map(([k,l])=>`<label><input type="radio" name="vis" value="${k}" ${S.set.visibility===k?"checked":""}><span>${l}</span></label>`).join("")}</fieldset>
+      <label><input type="checkbox" id="useMatch" ${S.set.useForMatch?"checked":""}><span>回答をマッチングに使う<br><span class="muted" style="font-size:.85em">見せる範囲とは別の設定です。いつでも止められます。</span></span></label>
+      <label><input type="checkbox" id="diffTalk" ${S.set.dialogueDiff?"checked":""}><span>ちがう考えの人とも話してみたい（発見の出会い）</span></label>
+      <label><input type="checkbox" id="lifeMix" ${S.set.lifestyle?"checked":""}><span>趣味や暮らしの共通点も組み合わせる（総合マッチング）</span></label>
+    </div>
+    <span class="steplab">出会えそうな人　<span class="sample" style="color:var(--s-accent)">見本の登録者</span></span>
+    ${!S.me ? `<p style="margin:0">登録すると、出会えそうな人の表示、回答の保存、対話、活動への参加ができます。</p><button class="sbtn" id="regNow">登録して、出会えそうな人を見る</button>` :
+      isMinor() ? `<p style="margin:0">18歳未満の方は、マッチングを使えません。判断の軸とじぶんのページは使えます。</p>` :
+      !S.set.matchOn ? `<p style="margin:0">マッチングを止めています。設定から再開できます。</p>` :
+      !S.set.useForMatch ? `<p style="margin:0">回答をマッチングに使わない設定になっています。</p>` :
+      `<div class="net" style="color:var(--s-fg)">${netSVG(M)}</div>
+      <div class="mt" role="tablist">${Object.entries(MTYPES).map(([k,[l]])=>`<button role="tab" data-mt="${k}" aria-selected="${t===k}">${l}</button>`).join("")}</div>
+      <p class="muted" style="margin:0;font-size:.88em">${MTYPES[t][1]}。オレンジがあなた、青緑が相手。濃く重なったところが、二人の共通点です。相性の点数は出しません。</p>
+      ${M[t].length ? M[t].map(x => personHTML(x,t)).join("") : `<p class="muted">いまは候補がいません。</p>`}`}
+    <div class="srow"><button class="sbtn ghost" id="toPassport">じぶんのページへ</button><button class="sbtn" id="resClose">閉じる</button></div>`;
+}
+function bindResult(){
+  const q = s => simEl.querySelector(s), qa = s => simEl.querySelectorAll(s);
+  qa("[data-rmtag]").forEach(b => b.onclick = () => { S.sim.tags.splice(+b.dataset.rmtag,1); S.sim.tagsEdited = true; save(); renderSim(); });
+  const addT = () => { const v = q("#newTag").value.trim(); if(!v) return; if(!S.sim.tags.includes(v)) S.sim.tags.push(v); S.sim.tagsEdited = true; save(); renderSim(); };
+  q("#addTag").onclick = addT; q("#newTag").onkeydown = e => { if(e.key === "Enter"){ e.preventDefault(); addT(); } };
+  qa("input[name=vis]").forEach(r => r.onchange = () => { S.set.visibility = r.value; save(); say("見せる範囲を変えました"); });
+  q("#useMatch").onchange = e => { S.set.useForMatch = e.target.checked; if(S.me) addLog(e.target.checked ? "回答をマッチングに使う設定に変更" : "回答をマッチングに使わない設定に変更","set"); save(); renderSim(); };
+  q("#diffTalk").onchange = e => { S.set.dialogueDiff = e.target.checked; save(); renderSim(); };
+  q("#lifeMix").onchange = e => { S.set.lifestyle = e.target.checked; save(); renderSim(); };
+  qa("[data-mt]").forEach(b => b.onclick = () => { S.mtab = b.dataset.mt; save(); renderSim(); });
+  qa("[data-like]").forEach(b => b.onclick = () => { act(+b.dataset.id, b.dataset.like); if(!document.querySelector(".overlay")) renderSim(); });
+  qa("[data-block]").forEach(b => b.onclick = () => askBlock(+b.dataset.block, b.closest(".person"), renderSim));
+  qa("[data-pg]").forEach(b => b.onclick = () => { const id = +b.dataset.pg; closeSim(); openPerson(id); });
+  const rg = q("#regNow"); if(rg) rg.onclick = () => { pendingResult = true; closeSim(); route = "register"; regStep = 0; render(); };
+  q("#toPassport").onclick = () => { closeSim(); if(S.me) go("passport"); };
+  q("#resClose").onclick = closeSim;
+}
+
+/* ---------- ブロック・通報 ---------- */
+function askBlock(id, host, after){
+  if(host.querySelector(".safety")) return;
+  const p = byId(id); const box = document.createElement("div"); box.className = "safety";
+  box.innerHTML = `<b>${esc(p.name)}さんをブロックしますか。</b><span style="font-size:.9em">お互いに表示されなくなり、マッチングも解除されます。相手には知らされません。</span>
+    <label for="rep-${id}" style="font-weight:700;font-size:.9em">通報の理由（任意）</label>
+    <select id="rep-${id}"><option value="">通報はしない</option><option>不快なメッセージ・ハラスメント</option><option>勧誘・営業・宗教や政治の勧誘</option><option>なりすまし・うその情報</option><option>未成年の可能性がある</option><option>その他</option></select>
+    <div style="display:flex;gap:8px"><button class="btn" data-y>ブロックする</button><button class="btn line" data-n>やめる</button></div>`;
+  host.appendChild(box); box.querySelector("select").focus();
+  box.querySelector("[data-n]").onclick = () => box.remove();
+  box.querySelector("[data-y]").onclick = () => { const why = box.querySelector("select").value;
+    S.blocked.push(id); delete S.matches[id]; delete S.acts[id]; if(why) S.reported.push({id, why, at:Date.now()});
+    save(); say(why ? `${p.name}さんをブロックし、通報しました（デモ）` : `${p.name}さんをブロックしました`); after(); };
+}
+
+/* =========================================================
+   相手のページ（個人誌）
+   ========================================================= */
+function renderPerson(){
+  const p = byId(personId);
+  if(!p || S.blocked.includes(p.id)){ go("explore"); return; }
+  const f = profileOf(p), a = S.acts[p.id], T = texts(p, f, f.diffActs.length ? "discovery" : "empathy");
+  const hasSim = Object.keys(S.sim.answers).length > 0;
+  const cases = CASES.filter(c => !c.sensitive && S.sim.answers[c.id]);
+  main.innerHTML = `
+  <section class="screen" aria-labelledby="pn">
+    <button class="backlink" id="back">← もどる</button>
+    <div class="zine-cover ${tone(p)}"><span class="ini" aria-hidden="true">${esc(p.name[0])}</span>
+      <div class="vol"><span>${esc(p.area)}</span><span>${STATUS[p.status]}</span></div>
+      <h1 class="nm" id="pn">${esc(p.name)}</h1>
+      <p class="quote">「${esc(p.doing)}」</p></div>
+    <dl class="facts"><dt>テーマ</dt><dd>${p.themes.map(t=>`<span class="tg ${shared(p).includes(t)?"hit":""}">${t}</span>`).join("")}</dd>
+      <dt>さがしている</dt><dd>${esc(p.seeking.join("・"))}</dd>
+      <dt>得意なこと</dt><dd>${esc(p.skills.join("・"))}</dd>
+      <dt>暮らし</dt><dd>${esc(p.life.join("・"))}</dd>
+      <dt>やりたいこと</dt><dd>${esc(p.want.join("・"))}</dd></dl>
+    ${p.sim.open ? `<div class="sec"><h2>この人の考え</h2><span class="eyebrow">本人が公開</span></div><p class="quote">${esc(p.sim.open)}</p>` : ""}
+    <div class="sec"><h2>重なるところ、ちがうところ</h2></div>
+    ${hasSim ? `<div class="overlap">${twoFlowerSVG(axesVec(), p.sim.ax, p.name)}
+      <div class="olegend"><span><i style="background:#FC6203"></i>あなた</span><span><i style="background:#2BBF9E"></i>${esc(p.name)}さん</span><span><i style="background:#8C8A2E"></i>重なり</span></div>
+      <p style="margin:0">${esc(T.think.join(" "))}</p>
+      ${f.onlyThem.length ? `<p style="margin:0">${esc(p.name)}さんは「${f.onlyThem.map(k=>AXL[k]).join("」「")}」を、あなたより大事にしています。</p>` : ""}</div>
+      ${cases.map(c => { const mine = S.sim.answers[c.id], o = p.sim.acts[c.id], same = mine.choice === o;
+        return `<div class="cmpline"><b>${esc(c.heading)}</b><div class="two"><div><small>あなた</small>${esc(mine.choice >= 0 ? c.opts[mine.choice] : mine.other)}</div><div><small>${esc(p.name)}さん</small>${esc(c.opts[o])}</div></div>
+          <span class="res" style="color:${same?"var(--o-deep)":"var(--t)"}">${same ? "同じ選択" : "ちがう選択。理由を聞くきっかけになります"}</span></div>`; }).join("")}`
+    : `<p class="lead">「考える」で場面に答えると、${esc(p.name)}さんと考え方がどこで重なるかが見えるようになります。</p><button class="btn o" id="goThink" style="align-self:flex-start">場面に答える</button>`}
+    <div class="sec"><h2>最初のひとこと</h2></div>
+    <p class="opener">${esc(T.opener)}</p>
+    ${isMinor() || !S.set.matchOn ? "" : a && a !== "skip" ? `<p class="done-label">${S.matches[p.id] ? "マッチング成立" : "いいね済み・返事待ち"}</p>` :
+      `<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="btn o" data-like="same">同じ活動でいいね</button><button class="btn t" data-like="interest">興味ありでいいね</button></div>`}
+    <button class="link" id="blk" style="align-self:flex-start">ブロック・通報</button>
+  </section>`;
+  $("#back").onclick = () => go(prevRoute || "explore");
+  const gt = $("#goThink"); if(gt) gt.onclick = () => startSim(0);
+  main.querySelectorAll("[data-like]").forEach(b => b.onclick = () => { act(p.id, b.dataset.like); if(!document.querySelector(".overlay")) renderPerson(); });
+  $("#blk").onclick = () => askBlock(p.id, $("#blk").parentElement, () => go("explore"));
+}
+
+/* =========================================================
+   考える
+   ========================================================= */
+function renderThink(){
+  const w = weekInfo(), answered = CASES.filter(c => S.sim.answers[c.id]).length;
+  const nextIdx = CASES.findIndex(c => !S.sim.answers[c.id]);
+  main.innerHTML = `
+  <section class="screen" aria-labelledby="th">
+    <div class="issue"><div class="bg">${photo("forest")}</div>
+      <div class="in"><span class="wk"><span>WEEK ${w.wk}　${w.label}</span><span>次の号まで ${w.left}日</span></span>
+        <h1 id="th">もし、あなたが<br>その場にいたら。</h1>
+        <p>答えのない${CASES.length}つの場面で、自分ならどう動くかを決めます。知識を問うクイズではありません。</p>
+        <button class="btn" id="startSim">${answered === 0 ? "1つめの場面へ" : nextIdx >= 0 ? `${nextIdx+1}つめの場面から続ける` : "もう一度答える（前回と比べられます）"} <span class="ar">→</span></button></div></div>
+    <div class="sec"><h2>今週の${CASES.length}つの場面</h2><span class="eyebrow">${answered} / ${CASES.length}</span></div>
+    <div class="eps" role="list">${CASES.map((c,i)=>`<button class="ep" role="listitem" data-ep="${i}"><span class="sw">${photo(c.theme)}<span class="no" aria-hidden="true">${pad2(i+1)}</span>${S.sim.answers[c.id] ? `<span class="done">回答済み</span>` : ""}</span>
+      <b>${esc(c.heading)}</b><small>${esc(c.issue)}</small></button>`).join("")}</div>
+    ${S.sim.done ? `<button class="rowlink" id="seeResult"><div><b>今週のまとめと、出会えそうな人</b><small>判断の軸／共感・発見・共創の出会い</small></div><span class="ar">→</span></button>` : ""}
+    <button class="rowlink" id="toCompare"><div><b>友達と同じ場面に答えて、比べる</b><small>マッチングした人と、選んだ行動を並べて見られます</small></div><span class="ar">→</span></button>
+    <div class="sec"><h2>対話ルーム</h2></div>
+    <div>${CASES.map(c=>`<button class="rowlink" data-room="${c.id}"><div><b>${esc(c.room)}</b><small>投稿 ${(ROOM_POSTS[c.id]||[]).length + ((S.posts[c.id]||[]).length)}件</small></div><span class="ar">→</span></button>`).join("")}</div>
+    <div class="sec"><h2>これから届く場面</h2></div>
+    <div class="soon">${LIBRARY.map(x=>`<span>${esc(x)}</span>`).join("")}</div>
+    <p class="note">場面は毎週入れかわります。このデモでは${CASES.length}つで固定しています。</p>
+  </section>`;
+  $("#startSim").onclick = () => startSim(nextIdx >= 0 ? nextIdx : 0);
+  main.querySelectorAll("[data-ep]").forEach(b => b.onclick = () => startSim(+b.dataset.ep, true));
+  const sr = $("#seeResult"); if(sr) sr.onclick = openResult;
+  $("#toCompare").onclick = () => { cmpId = null; go("compare"); };
+  main.querySelectorAll("[data-room]").forEach(b => b.onclick = () => { roomId = +b.dataset.room; go("room"); });
+}
+
+/* ---------- 対話ルーム ---------- */
+function renderRoom(){
+  const c = caseById(roomId) || CASES[0], mine = S.posts[c.id] || [];
+  main.innerHTML = `
+  <section class="screen" aria-labelledby="rmh">
+    <button class="backlink" id="back">← 考える</button>
+    <div><span class="eyebrow">対話ルーム</span><h1 id="rmh">${esc(c.room)}</h1><p class="lead">「${esc(c.heading)}」に答えた人たちの部屋です。</p></div>
+    <div class="rules"><b>この部屋の約束</b><ul><li>相手の考えを否定する前に、理由を聞く</li><li>多い意見が正しいとは限らない</li><li>自分や他人を特定できることは書かない</li>${c.sensitive?"<li>考え方で人を分けたり、責めたりしない</li>":""}</ul></div>
+    <div>${[...mine.map(m=>["あなた",m.text,m.at]), ...(ROOM_POSTS[c.id]||[])].map(([who,txt,at],i)=>`<article class="post"><header><span>${who==="見本"?`匿名 <span class="sample">見本</span>`:"あなた"}${at?`　${fmtDate(at)}`:""}</span>${who==="見本"?`<button class="rep" data-rep="${i}">通報</button>`:""}</header><p>${esc(txt)}</p></article>`).join("")}</div>
+    <div class="field"><label for="postTxt">考えたことを書く</label><textarea id="postTxt" maxlength="300" placeholder="選んだ理由や、迷ったこと"></textarea>
+      <span class="hint">名前は出ません。このデモでは、このブラウザの中だけに保存されます。</span></div>
+    <button class="btn block" id="post">投稿する</button>
+    <button class="btn o block" id="join">「${esc(c.acts2[0])}」に参加する</button>
+  </section>`;
+  $("#back").onclick = () => go("think");
+  $("#post").onclick = () => { const t = $("#postTxt").value.trim(); if(!t){ $("#postTxt").focus(); return; }
+    (S.posts[c.id] = S.posts[c.id] || []).unshift({text:t, at:Date.now()}); addLog(`対話ルーム「${c.room}」に投稿`,"sim"); save(); say("投稿しました"); renderRoom(); };
+  main.querySelectorAll("[data-rep]").forEach(b => b.onclick = () => { b.textContent = "通報済み"; b.disabled = true; say("通報しました（デモ）"); });
+  $("#join").onclick = e => joinActivity(c.acts2[0], e.currentTarget);
+}
+
+/* ---------- 友達と比べる ---------- */
+function renderCompare(){
+  const friends = Object.keys(S.matches).map(Number).filter(id => !S.blocked.includes(id));
+  const cases = CASES.filter(c => !c.sensitive);
+  const p = cmpId ? byId(cmpId) : null;
+  main.innerHTML = `
+  <section class="screen" aria-labelledby="ch">
+    <button class="backlink" id="back">← もどる</button>
+    <h1 id="ch">友達と比べる</h1>
+    <p class="lead">同じ場面に答えた友達と、選んだ行動を並べます。死刑制度の場面は比べる対象に入れていません。</p>
+    <div class="contact"><b style="font-size:.86em">友達をさそう</b><div class="crow"><span id="invite">ともしびの今週の場面「森か、仕事か」に答えてみて。答えたら、お互いの選択を比べよう。</span><button class="mini" id="copyInv">コピー</button></div></div>
+    ${!friends.length ? `<p class="lead">マッチングした人と比べられます。まだ比べられる人がいません。</p>` :
+    `<div class="seg" role="group" aria-label="比べる相手" style="flex-wrap:wrap">${friends.map(id=>`<button data-f="${id}" aria-pressed="${cmpId===id}">${esc(byId(id).name)}</button>`).join("")}</div>
+    ${p ? `<div>${cases.map(c => { const a = S.sim.answers[c.id], o = p.sim.acts[c.id]; const same = a && a.choice === o;
+      return `<div class="cmpline"><b>${esc(c.heading)}</b><div class="two"><div><small>あなた</small>${a ? esc(a.choice>=0 ? c.opts[a.choice] : a.other) : "未回答"}</div><div><small>${esc(p.name)}さん</small>${o>=0 ? esc(c.opts[o]) : "未回答"}</div></div>
+        ${a ? `<span class="res" style="color:${same?"var(--o-deep)":"var(--t)"}">${same ? "同じ選択" : "ちがう選択。理由を聞くきっかけになります"}</span>` : ""}</div>`; }).join("")}</div>
+      <div class="overlap">${twoFlowerSVG(axesVec(), p.sim.ax, p.name)}</div>` : `<p class="lead">比べる相手を選んでください。</p>`}`}
+  </section>`;
+  $("#back").onclick = () => go(prevRoute === "matches" ? "matches" : "think");
+  main.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { cmpId = +b.dataset.f; renderCompare(); });
+  $("#copyInv").onclick = () => copyText($("#invite"));
+}
+async function copyText(el){ try{ await navigator.clipboard.writeText(el.textContent); say("コピーしました"); }
+  catch(e){ const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); say("文字を選びました。長押しかCtrl+Cでコピーできます"); } }
+
+/* =========================================================
+   つながりの地図
+   ========================================================= */
+const friendsOf = id => FRIENDS.filter(e => e.includes(id)).map(e => e[0] === id ? e[1] : e[0]).filter(x => !S.blocked.includes(x));
+/* 関心のある社会問題ごとに区画を分け、その上に人の相関図を広げる */
+const ZONES = [
+ {k:"env", name:"環境・自然", themes:["環境・気候","動物","食と農"], fill:"#DDEFCC", line:"#6E9E48"},
+ {k:"local", name:"地域・防災", themes:["地域づくり","防災"], fill:"#FFD5AE", line:"#D9762A"},
+ {k:"edu", name:"子ども・教育", themes:["教育","子ども・若者"], fill:"#FFEBA8", line:"#C39410"},
+ {k:"care", name:"暮らし・福祉", themes:["貧困・格差","福祉・障害"], fill:"#F7C2B1", line:"#C55538"},
+ {k:"rights", name:"人権・平和", themes:["ジェンダー","平和・人権"], fill:"#E4D2F0", line:"#8A63B3"},
+ {k:"world", name:"国際・多文化", themes:["難民・移民","国際協力"], fill:"#C9E4F1", line:"#2F86B0"}
+];
+const zoneOf = themes => ZONES.find(z => z.themes.includes((themes||[])[0])) || ZONES[1];
+const REL = {
+ me:{label:"わたし"}, match:{label:"マッチ", edge:"マッチ", stroke:"#FC6203", w:4, dash:""},
+ liked:{label:"いいねした", edge:"いいね→", stroke:"#FC6203", w:2.2, dash:"7 5"},
+ likedme:{label:"いいねをくれた", edge:"←いいね", stroke:"#0E7C66", w:2.2, dash:"7 5"},
+ fof:{label:"友達の友達"}, beyond:{label:"さらに先"}
+};
+function mapModel(){
+  const vis = new Map();
+  const add = (id, rel, hop, via) => { if(S.blocked.includes(id)) return false; const cur = vis.get(id); if(!cur || cur.hop > hop){ vis.set(id, {rel, hop, via}); return true; } return false; };
+  Object.keys(S.matches).map(Number).forEach(id => add(id, "match", 1, null));
+  Object.keys(S.acts).map(Number).filter(id => S.acts[id] !== "skip" && !S.matches[id]).forEach(id => add(id, "liked", 1, null));
+  PEOPLE.filter(p => p.likesYou && !S.acts[p.id] && !S.matches[p.id]).forEach(p => add(p.id, "likedme", 1, null));
+  const exp = new Set([...[...vis.keys()].filter(id => vis.get(id).rel === "match"), ...(S.expanded || [])]);
+  let changed = true;
+  while(changed){ changed = false;
+    for(const id of [...vis.keys()]){ if(!exp.has(id)) continue; const h = vis.get(id).hop;
+      friendsOf(id).forEach(f => { if(add(f, h + 1 === 2 ? "fof" : "beyond", h + 1, id)) changed = true; }); } }
+  return {vis, exp};
+}
+function pathTo(id, vis){
+  const out = []; let cur = id, guard = 0;
+  while(cur != null && guard++ < 10){ out.unshift(cur); const v = vis.get(cur); cur = v ? v.via : null; }
+  return ["あなた", ...out.map(x => byId(x).name)];
+}
+function renderGraph(){
+  if(!S.mapShow) S.mapShow = {match:true, liked:true, likedme:true, beyond:true};
+  if(!S.expanded) S.expanded = [];
+  const {vis, exp} = mapModel();
+  const show = id => { const r = vis.get(id).rel; return r === "match" ? S.mapShow.match : r === "liked" ? S.mapShow.liked : r === "likedme" ? S.mapShow.likedme : S.mapShow.beyond; };
+  const ids = [...vis.keys()].filter(show);
+  const counts = {match:0, liked:0, likedme:0, beyond:0}; vis.forEach(v => counts[v.rel === "fof" ? "beyond" : v.rel]++);
+  // 区画と席
+  const W = 1040, H = 790, ZW = 330, ZH = 380, card = {w:128, h:66};
+  const zpos = ZONES.map((z,i) => ({...z, x:10 + (i%3)*(ZW+10), y:10 + Math.floor(i/3)*(ZH+10)}));
+  const seats = {}; zpos.forEach(z => seats[z.k] = 0);
+  const pos = {};
+  const place = (key, themes) => { const z = zpos.find(q => q.k === zoneOf(themes).k), n = seats[z.k]++;
+    const col = n % 2, row = Math.floor(n / 2) % 4, layer = Math.floor(n / 8);
+    pos[key] = {x: z.x + 26 + col*152 + layer*14, y: z.y + 56 + row*78 + layer*10, z}; };
+  place("me", S.me.themes);
+  const order = ["match","liked","likedme","fof","beyond"];
+  ids.sort((a,b) => order.indexOf(vis.get(a).rel) - order.indexOf(vis.get(b).rel) || vis.get(a).hop - vis.get(b).hop).forEach(id => place(id, byId(id).themes));
+  const ctr = k => ({x: pos[k].x + card.w/2, y: pos[k].y + card.h/2});
+  const elbow = (a, b) => { const A = ctr(a), B = ctr(b), mx = Math.round((A.x + B.x)/2); return {d:`M${A.x} ${A.y}H${mx}V${B.y}H${B.x}`, lx:mx, ly:Math.round((A.y + B.y)/2)}; };
+  let edges = "", labels = "";
+  const tag = (x, y, t, col) => { const w = t.length * 11 + 12; return `<g aria-hidden="true"><rect x="${x - w/2}" y="${y - 10}" width="${w}" height="20" rx="3" fill="#FFFDFB" stroke="${col}" stroke-width="1.2"/><text x="${x}" y="${y + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="${col}">${t}</text></g>`; };
+  ids.forEach(id => { const r = vis.get(id).rel; if(!REL[r].edge) return; const e = elbow("me", id);
+    edges += `<path d="${e.d}" fill="none" stroke="${REL[r].stroke}" stroke-width="${REL[r].w}" ${REL[r].dash?`stroke-dasharray="${REL[r].dash}"`:""} stroke-linejoin="round"/>`;
+    labels += tag(e.lx, e.ly, REL[r].edge, REL[r].stroke); });
+  FRIENDS.forEach(([a,b]) => { if(!pos[a] || !pos[b]) return; const e = elbow(a, b);
+    edges += `<path d="${e.d}" fill="none" stroke="#3A4767" stroke-width="1.4" stroke-linejoin="round" opacity=".75"/>`;
+    labels += tag(e.lx, e.ly, "友達", "#3A4767"); });
+  const zones = zpos.map(z => `<g aria-hidden="true"><rect x="${z.x}" y="${z.y}" width="${ZW}" height="${ZH}" rx="6" fill="${z.fill}" stroke="${z.line}" stroke-width="3"/>
+    <rect x="${z.x}" y="${z.y}" width="${z.name.length*17 + 28}" height="34" rx="6" fill="${z.line}"/><text x="${z.x + 14}" y="${z.y + 23}" font-size="16" font-weight="900" fill="#fff" style="font-family:'Zen Kaku Gothic New',sans-serif">${z.name}</text>
+    <text x="${z.x + ZW - 12}" y="${z.y + ZH - 12}" text-anchor="end" font-size="11" font-weight="700" fill="${z.line}">${z.themes.join("・")}</text></g>`).join("");
+  const nodeSVG = (key) => {
+    const isMe = key === "me", p = isMe ? null : byId(key), P = pos[key], v = isMe ? null : vis.get(key);
+    const more = !isMe && friendsOf(key).some(f => !vis.has(f) && f !== undefined) && !exp.has(key);
+    const sel = S.sel === key;
+    const fill = isMe ? "#FC6203" : "#FFFDFB", tc = "#1E2A4A", sc = isMe ? "rgba(30,42,74,.8)" : "#56607A";
+    const circ = isMe ? "#1E2A4A" : TONE_HEX[tone(p)];
+    const faded = v && v.hop >= 2;
+    const name = isMe ? S.me.name : p.name, sub = isMe ? "わたし" : (v.hop >= 3 ? `${v.hop - 1}つ先の友達` : REL[v.rel].label);
+    return `<g class="mnode${sel?" sel":""}" data-n="${key}" tabindex="0" role="button" transform="translate(${P.x} ${P.y})" aria-label="${esc(name)}（${sub}）">
+      <rect width="${card.w}" height="${card.h}" rx="5" fill="${fill}" stroke="${sel ? "#0E7C66" : "#1E2A4A"}" stroke-width="${sel ? 4 : 1.6}" ${faded ? 'stroke-dasharray="4 3"' : ""}/>
+      <circle cx="28" cy="33" r="18" fill="${circ}" ${faded ? 'opacity=".75"' : ""}/>
+      <text x="28" y="39.5" text-anchor="middle" font-size="17" font-weight="900" fill="${isMe ? "#FC6203" : "#1E2A4A"}">${esc(name[0])}</text>
+      <text x="54" y="29" font-size="14" font-weight="800" fill="${tc}">${esc(name.length > 5 ? name.slice(0,5) + "…" : name)}</text>
+      <text x="54" y="47" font-size="10.5" font-weight="700" fill="${sc}">${esc(sub)}</text>
+      ${isMe ? `<g><circle cx="0" cy="0" r="14" fill="#1E2A4A"/><text x="0" y="5" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">私</text></g>` : ""}
+      ${more ? `<g><circle cx="${card.w}" cy="${card.h/2}" r="11" fill="#1E2A4A"/><text x="${card.w}" y="${card.h/2 + 5}" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">+</text></g>` : ""}
+    </g>`; };
+  const nodes = nodeSVG("me") + ids.map(nodeSVG).join("");
+  const z = S.mapZoom || 1;
+  const chip = (k, label, n, col) => `<button class="chip" data-show="${k}" aria-pressed="${S.mapShow[k]}" style="${S.mapShow[k]?`background:${col};border-color:${col};color:${k==="beyond"?"#fff":"#1E2A4A"}`:""}">${label}　${n}</button>`;
+  main.innerHTML = `
+  <section class="screen" aria-labelledby="gh">
+    <div><span class="eyebrow">CONNECTION MAP</span><h1 id="gh">つながりの地図</h1>
+      <p class="lead">関心のある社会問題ごとに、色で区切っています。人の「＋」を押すと、その人の先のつながりが広がります。</p></div>
+    <div class="chips" role="group" aria-label="表示するつながり">${chip("match","マッチ",counts.match,"#FC6203")}${chip("liked","いいねした",counts.liked,"#E0701A")}${chip("likedme","いいねをくれた",counts.likedme,"#0E7C66")}${chip("beyond","友達の先",counts.beyond,"#3A4767")}</div>
+    <div class="maptools"><button class="mini" id="zOut" aria-label="縮小">−</button><span class="note" style="min-width:3.5em;text-align:center">${Math.round(z*100)}%</span><button class="mini" id="zIn" aria-label="拡大">＋</button>
+      <span style="flex:1"></span><button class="mini" id="expAll">ぜんぶ広げる</button><button class="mini" id="expReset">最初にもどす</button></div>
+    <div class="mapwrap" id="mapwrap"><svg viewBox="0 0 ${W} ${H}" width="${W*z}" height="${H*z}" role="group" aria-label="社会問題の関心ごとに色分けした、あなたのつながりの地図">${zones}${edges}${labels}${nodes}</svg></div>
+    <div class="maplegend" aria-hidden="true"><span><i style="border-top:4px solid #FC6203"></i>マッチ</span><span><i style="border-top:2px dashed #FC6203"></i>いいねした</span><span><i style="border-top:2px dashed #0E7C66"></i>いいねをくれた</span><span><i style="border-top:2px solid #3A4767"></i>友達どうし</span><span><b>＋</b>まだ先がある</span></div>
+    <div id="sheet">${sheetHTML(S.sel, vis, exp)}</div>
+    <div class="sec"><h2>地図にいる人</h2><span class="eyebrow">${vis.size}人</span></div>
+    <div>${[...vis].sort((a,b) => a[1].hop - b[1].hop).map(([id,v]) => { const p = byId(id), zz = zoneOf(p.themes);
+      return `<button class="mrow" data-n="${id}">${avatar(p)}<div><b>${esc(p.name)}</b><small>${esc(pathTo(id, vis).join(" → "))}</small></div><span class="ztag" style="background:${zz.fill};border-color:${zz.line}">${esc(zz.name)}</span></button>`; }).join("") || `<p class="lead">まだ誰もいません。「探す」でいいねを送ると、ここに広がっていきます。</p>`}</div>
+  </section>`;
+  const wrap = $("#mapwrap");
+  const focus = pos[S.sel] || pos.me;
+  wrap.scrollLeft = Math.max(0, focus.x*z - wrap.clientWidth/2 + 64*z); wrap.scrollTop = Math.max(0, focus.y*z - wrap.clientHeight/2 + 33*z);
+  const pk = id => { S.sel = id === "me" ? null : +id; save(); renderGraph(); const sh = $("#sheet"); if(sh && S.sel) sh.scrollIntoView({block:"nearest", behavior:"smooth"}); };
+  main.querySelectorAll("[data-n]").forEach(n => { n.onclick = () => pk(n.dataset.n); n.onkeydown = e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); pk(n.dataset.n); } }; });
+  main.querySelectorAll("[data-show]").forEach(b => b.onclick = () => { S.mapShow[b.dataset.show] = !S.mapShow[b.dataset.show]; save(); renderGraph(); });
+  $("#zIn").onclick = () => { S.mapZoom = Math.min(1.6, +(z + .2).toFixed(1)); save(); renderGraph(); };
+  $("#zOut").onclick = () => { S.mapZoom = Math.max(.4, +(z - .2).toFixed(1)); save(); renderGraph(); };
+  $("#expAll").onclick = () => { S.expanded = PEOPLE.map(p => p.id); save(); renderGraph(); say("つながりを、たどれるところまで広げました"); };
+  $("#expReset").onclick = () => { S.expanded = []; S.sel = null; save(); renderGraph(); };
+  main.querySelectorAll("[data-exp]").forEach(b => b.onclick = () => { const id = +b.dataset.exp; if(!S.expanded.includes(id)) S.expanded.push(id); save(); const before = vis.size; renderGraph(); say(`${byId(id).name}さんの先に、${mapModel().vis.size - before}人が広がりました`); });
+  main.querySelectorAll("[data-fold]").forEach(b => b.onclick = () => { S.expanded = S.expanded.filter(x => x !== +b.dataset.fold); save(); renderGraph(); });
+  main.querySelectorAll("[data-like]").forEach(b => b.onclick = () => { act(+b.dataset.id, b.dataset.like); if(!document.querySelector(".overlay")) renderGraph(); });
+  main.querySelectorAll("[data-person]").forEach(b => b.onclick = () => openPerson(+b.dataset.person));
+}
+function sheetHTML(id, vis, exp){
+  if(!id || !byId(id) || !vis.has(id)) return `<p class="note">地図の中の人を押すと、ここにくわしく出ます。「＋」がついた人は、その先にまだつながりがあります。</p>`;
+  const p = byId(id), v = vis.get(id), a = S.acts[id], zz = zoneOf(p.themes);
+  const hidden = friendsOf(id).filter(f => !vis.has(f));
+  const canFold = S.expanded.includes(id);
+  return `<article class="sheet" aria-live="polite">
+    <span class="eyebrow">${esc(v.hop >= 3 ? `${v.hop - 1}つ先の友達` : REL[v.rel].label)}　/　${esc(zz.name)}</span>
+    <div style="display:flex;gap:14px;align-items:center">${avatar(p)}<div><h3 style="font-family:var(--f-head);font-weight:900;font-size:1.35em">${esc(p.name)}</h3><span class="lead" style="font-size:.86em">${esc(p.area)}・${STATUS[p.status]}</span></div></div>
+    <p class="path">${pathTo(id, vis).map((n,i,arr) => `<b>${esc(n)}</b>${i < arr.length-1 ? `<span aria-hidden="true">→</span>` : ""}`).join("")}</p>
+    <p class="quote" style="font-size:1.02em">${esc(p.doing)}</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      ${hidden.length && !exp.has(id) ? `<button class="btn o" data-exp="${id}">この人の先を広げる（${hidden.length}人）</button>` : ""}
+      ${canFold ? `<button class="btn line" data-fold="${id}">広げた先をたたむ</button>` : ""}
+      <button class="btn line" data-person="${id}">ページを見る</button>
+    </div>
+    ${a && a !== "skip" || S.matches[id] ? "" : isMinor() || !S.set.matchOn ? "" : `<div class="lacts"><button class="same" data-id="${id}" data-like="same">同じ活動でいいね</button><button class="interest" data-id="${id}" data-like="interest">興味ありでいいね</button></div>`}
+  </article>`;
+}
+
+/* =========================================================
+   メッセージ
+   ========================================================= */
+function ago(t){ const s = Math.round((Date.now()-t)/1000); return s < 60 ? "たった今" : s < 3600 ? `${Math.round(s/60)}分前` : s < 86400 ? `${Math.round(s/3600)}時間前` : `${Math.round(s/86400)}日前`; }
+function renderMatches(){
+  const blocked = matchBlocked();
+  const ms = Object.keys(S.matches).map(Number).filter(id => !S.blocked.includes(id)).sort((a,b) => S.matches[b].at - S.matches[a].at);
+  const pend = Object.keys(S.acts).map(Number).filter(id => S.acts[id] !== "skip" && !S.matches[id] && !S.blocked.includes(id));
+  const notes = S.notes.filter(n => !S.blocked.includes(n.id)).slice(0,3);
+  main.innerHTML = `
+  <section class="screen" aria-labelledby="mh"><h1 id="mh">メッセージ</h1>
+    ${blocked}
+    ${notes.length ? `<div class="sec"><h2>お知らせ</h2></div><div>${notes.map(n=>`<div class="mrow" style="cursor:default;grid-template-columns:12px 1fr auto"><span style="width:10px;height:10px;border-radius:50%;background:var(--o)" aria-hidden="true"></span><div><span>${esc(n.text)}</span></div><time>${ago(n.at)}</time></div>`).join("")}</div>` : ""}
+    <div class="sec"><h2>つながった人</h2><span class="eyebrow">${ms.length}人</span></div>
+    ${ms.length ? `<div>${ms.map(id => { const p = byId(id), th = S.msgs[id] || [], last = th[th.length-1];
+      return `<button class="mrow" data-chat="${id}">${avatar(p)}<div><b>${esc(p.name)}</b><small>${last ? "あなた：" + esc(last.text) : "まだメッセージはありません。最初のひとことを送ってみましょう"}</small></div><time>${ago(last ? last.at : S.matches[id].at)}</time></button>`; }).join("")}</div>`
+      : `<p class="lead">まだつながった人はいません。「探す」や「考える」のまとめから、いいねを送ってみてください。</p><button class="btn o" data-go2="explore" style="align-self:flex-start">探す</button>`}
+    ${pend.length ? `<div class="sec"><h2>返事待ち</h2><span class="eyebrow">${pend.length}人</span></div><div>${pend.map(id => { const p = byId(id); return `<button class="mrow" data-person="${id}">${avatar(p)}<div><b>${esc(p.name)}</b><small>${S.acts[id]==="same"?"同じ活動で":"興味あり"}いいね。相手が返すとつながります</small></div><span></span></button>`; }).join("")}</div>` : ""}
+  </section>`;
+  bindCommon();
+  main.querySelectorAll("[data-chat]").forEach(b => b.onclick = () => { chatId = +b.dataset.chat; go("chat"); });
+  main.querySelectorAll("[data-person]").forEach(b => b.onclick = () => openPerson(+b.dataset.person));
+}
+function renderChat(){
+  const p = byId(chatId); if(!p || !S.matches[p.id]){ go("matches"); return; }
+  const m = S.matches[p.id], th = S.msgs[p.id] || [];
+  const T = S.sim.done ? texts(p, profileOf(p), "empathy") : null;
+  main.innerHTML = `
+  <section class="screen" aria-labelledby="chn">
+    <button class="backlink" id="back">← メッセージ</button>
+    <div style="display:flex;gap:14px;align-items:center">${avatar(p)}<div><h1 id="chn" style="font-size:1.6em">${esc(p.name)}</h1><button class="link" data-person="${p.id}" style="min-height:0">ページを見る</button></div></div>
+    ${isMinor() ? "" : m.exchanged ? `<div class="contact">
+        <div class="crow"><span>Instagram　${esc(p.ig)}</span><button class="mini" data-copy>コピー</button></div>
+        <div class="crow"><span>LINE ID　${esc(p.line)}</span><button class="mini" data-copy>コピー</button></div>
+        <small>あなたの連絡先も${esc(p.name)}さんに届いています。</small></div>` : `<button class="btn o block" id="ex">連絡先を交換する</button>`}
+    <p class="note">このデモでは、メッセージは相手に届かず、返信もありません。送ったものはこのブラウザの中だけに残ります。</p>
+    <div class="thread" aria-live="polite">${th.map(x=>`<div class="bubble me">${esc(x.text)}<small>${ago(x.at)}</small></div>`).join("") || (T ? `<p class="opener">${esc(T.opener)}</p><button class="link" id="useOpener" style="align-self:flex-start">このひとことを使う</button>` : "")}</div>
+    <div class="composer"><label for="msg" class="sr">メッセージ</label><textarea id="msg" maxlength="400" placeholder="メッセージを書く"></textarea><button class="btn o" id="send">送る</button></div>
+    <div style="display:flex;gap:16px"><button class="link" id="cmp">回答を比べる</button><button class="link" id="blk">ブロック・通報</button></div>
+  </section>`;
+  $("#back").onclick = () => go("matches");
+  main.querySelector("[data-person]").onclick = () => openPerson(p.id);
+  const ex = $("#ex"); if(ex) ex.onclick = () => { m.exchanged = true; save(); say("連絡先を交換しました"); renderChat(); };
+  main.querySelectorAll("[data-copy]").forEach(b => b.onclick = () => copyText(b.previousElementSibling));
+  const uo = $("#useOpener"); if(uo) uo.onclick = () => { $("#msg").value = T.opener; $("#msg").focus(); };
+  $("#send").onclick = () => { const t = $("#msg").value.trim(); if(!t){ $("#msg").focus(); return; } (S.msgs[p.id] = S.msgs[p.id] || []).push({me:true, text:t, at:Date.now()}); save(); renderChat(); main.scrollTop = main.scrollHeight; };
+  $("#cmp").onclick = () => { cmpId = p.id; go("compare"); };
+  $("#blk").onclick = () => askBlock(p.id, $("#blk").parentElement.parentElement, () => go("matches"));
+}
+
+/* =========================================================
+   じぶん（個人誌＋ソーシャルパスポート）
+   ========================================================= */
+function passNo(){ const n = [...(S.me.name + (S.me.since||0))].reduce((a,c) => (a*31 + c.charCodeAt(0)) % 1000000, 7); return `TMS-${new Date(S.me.since||Date.now()).getFullYear()}-${String(n).padStart(6,"0")}`; }
+function stampsHTML(){
+  const got = CASES.filter(c => S.sim.answers[c.id]);
+  return [...got.map(c=>`<div class="stp"><span>${esc(c.issue)}</span><small>${md(S.sim.answers[c.id].at)}</small></div>`),
+    ...S.joined.map(j=>`<div class="stp act"><span>${esc(j.name)}</span><small>参加</small></div>`),
+    ...LIBRARY.slice(0, Math.max(0, 10 - got.length - S.joined.length)).map(x=>`<div class="stp off"><span>${esc(x)}</span></div>`)].join("");
+}
+function introText(){
+  const m = S.me, top = topAx(axesVec(),2);
+  const c3 = CASES.find(c => !c.sensitive && S.sim.answers[c.id] && S.sim.answers[c.id].reasonText) || CASES.find(c => !c.sensitive && S.sim.answers[c.id]);
+  const a = c3 && S.sim.answers[c3.id];
+  const ms = Object.keys(S.matches).filter(id => !S.blocked.includes(+id)).length;
+  let t = `${m.area ? m.area + "の" : ""}${m.name}です。${m.doing}\n関心のあるテーマは、${m.themes.join("・")}です。`;
+  if(top.length) t += `\n社会シミュレーションでは、「${top.map(k=>AXL[k]).join("」と「")}」を大切にして判断することが多いようです。`;
+  if(a) t += `\nたとえば「${c3.heading}」という場面では、「${a.choice >= 0 ? c3.opts[a.choice] : a.other}」を選びました。${a.reasonText ? `「${a.reasonText}」と考えたからです。` : ""}`;
+  if(ms || S.joined.length) t += `\nこれまでに${ms ? `${ms}人と出会い` : ""}${ms && S.joined.length ? "、" : ""}${S.joined.length ? `${S.joined.map(j=>j.name).join("・")}に関わってきました` : ""}。`;
+  if((m.want||[]).length) t += `\nこれからは「${m.want.join("」「")}」と思っています。`;
+  return t;
+}
+function seedsList(){
+  const m = S.me, out = [];
+  out.push(`関心のある社会課題：${m.themes.join("・")}`);
+  const hard = CASES.filter(c => !c.sensitive && S.sim.answers[c.id] && S.sim.answers[c.id].hesit >= 3);
+  if(hard.length) out.push(`いちばん迷った場面：「${hard[0].heading}」（${HES[S.sim.answers[hard[0].id].hesit]}）`);
+  const changed = CASES.filter(c => c.cond && S.sim.answers[c.id] && S.sim.answers[c.id].cond > 0);
+  if(changed.length) out.push(`条件が変わって判断を変えた場面：「${changed[0].heading}」（${changed[0].cond.opts[S.sim.answers[changed[0].id].cond]}）`);
+  const top = topAx(axesVec(),3); if(top.length) out.push(`自分の判断の軸：${top.map(k=>AXL[k]).join("・")}`);
+  const ms = Object.keys(S.matches).map(Number).filter(id => !S.blocked.includes(id)).slice(0,2);
+  if(ms.length) out.push(`出会った人から知った視点：${ms.map(id => `${byId(id).name}さん（${byId(id).doing.slice(0,22)}…）`).join("、")}`);
+  if(S.sim.tags.length) out.push(`自分の言葉に多かったキーワード：${S.sim.tags.join("・")}`);
+  if((m.want||[]).length) out.push(`これから取り組みたいこと：${m.want.join("・")}`);
+  return out;
+}
+function historyCmp(){
+  return S.sim.history.map(h => { const c = caseById(h.caseId), now = S.sim.answers[h.caseId]; if(!c || !now) return "";
+    const txt = x => x.choice >= 0 ? c.opts[x.choice] : x.other;
+    return `<li><small>${md(h.at)}</small><span><b>${esc(c.heading)}</b><br>${esc(txt(h))} → いま：${esc(txt(now))}${h.choice === now.choice ? "（変わらず）" : ""}</span></li>`; }).join("");
+}
+function ppCard(){
+  const m = S.me, mrzName = m.name.normalize("NFKC").replace(/\s/g,"");
+  return `<div class="pp">
+    <div class="pp-cover"><b>SOCIAL PASSPORT</b><span>ソーシャルパスポート</span></div>
+    <div class="pp-data"><div class="pp-photo" aria-hidden="true">${esc(m.name[0])}</div>
+      <div class="pp-fields">
+        <div><small>名前</small><b>${esc(m.name)}</b></div><div><small>地域</small><b>${esc(m.area||"—")}</b></div>
+        <div><small>いまの自分</small><b>${STATUS[m.status]}</b></div><div><small>発行日</small><b>${fmtDate(m.since||Date.now())}</b></div>
+        <div style="grid-column:1/-1"><small>番号</small><b style="font-variant-numeric:tabular-nums">${passNo()}</b></div>
+      </div></div>
+    <div class="mrz" aria-hidden="true">P&lt;TMS${esc(mrzName)}&lt;&lt;${m.themes.map(t=>esc(t)).join("&lt;")}&lt;&lt;&lt;&lt;<br>${passNo().replace(/-/g,"")}&lt;${Object.keys(S.sim.answers).length}SIM&lt;${Object.keys(S.matches).length}MET&lt;${S.joined.length}ACT&lt;&lt;&lt;</div>
+  </div>`;
+}
+function renderPassport(){
+  const m = S.me, ms = Object.keys(S.matches).filter(id => !S.blocked.includes(+id)).length, v = axesVec(), top = topAx(v);
+  main.innerHTML = `
+  <section class="screen" aria-labelledby="ph">
+    <div class="zine-cover me"><span class="ini" aria-hidden="true">${esc(m.name[0])}</span>
+      <div class="vol"><span>${esc(m.area||"")}</span><span>${STATUS[m.status]}</span></div>
+      <h1 class="nm" id="ph">${esc(m.name)}</h1>
+      <p class="quote">「${esc(m.doing || "これから見つけていきます。")}」</p></div>
+    <div class="counts"><div><span class="big-num">${Object.keys(S.sim.answers).length}</span><small>考えた場面</small></div><div><span class="big-num">${ms}</span><small>出会った人</small></div><div><span class="big-num">${S.joined.length}</span><small>関わった活動</small></div></div>
+    <div class="sec"><h2>大切にしていること</h2></div>
+    <div class="flowerbox">${flowerSVG(v)}</div>
+    ${top.length ? `<p class="quote" style="font-size:1.05em">${top.map(k=>STYLE_TXT[k]).join("。")}。</p>` : `<p class="lead">「考える」で場面に答えると、ここに判断の軸が描かれます。</p>`}
+    <div class="sec"><h2>関心と暮らし</h2><button class="link" id="edit">直す</button></div>
+    <dl class="facts"><dt>テーマ</dt><dd>${esc(m.themes.join("・"))}</dd><dt>さがしている</dt><dd>${esc((m.seeking||[]).join("・")||"—")}</dd>
+      <dt>得意なこと</dt><dd>${esc((m.skills||[]).join("・")||"—")}</dd><dt>暮らし</dt><dd>${esc((m.life||[]).join("・")||"—")}</dd><dt>やりたいこと</dt><dd>${esc((m.want||[]).join("・")||"—")}</dd></dl>
+    <div class="sec"><h2>ソーシャルパスポート</h2><span class="eyebrow">${passNo()}</span></div>
+    ${ppCard()}
+    <div class="stamps" aria-label="社会問題のスタンプ">${stampsHTML()}</div>
+    <button class="btn o block" id="pdf">PDFレポートを書き出す</button>
+    <div class="sec"><h2>自己紹介のたね</h2><button class="link" id="regen">記録から作り直す</button></div>
+    <label for="intro" class="sr">自己紹介の下書き</label><textarea id="intro" style="min-height:220px;font-family:var(--f-story);font-weight:600;line-height:1.9">${esc(introText())}</textarea>
+    <div style="display:flex;gap:10px;align-items:center"><button class="mini" id="copyIntro">コピー</button><span class="hint">記録から下書きしました。自由に書きかえてください。</span></div>
+    <div class="sec"><h2>発表のたね</h2></div>
+    <ol class="seedlist">${seedsList().map(s=>`<li>${esc(s)}</li>`).join("")}</ol>
+    ${S.sim.history.length ? `<div class="sec"><h2>前の自分と比べる</h2></div><ul class="timeline">${historyCmp()}</ul>` : ""}
+    <div class="sec"><h2>記録</h2></div>
+    <ol class="timeline">${S.log.slice(0,12).map(l=>`<li><small>${md(l.at)}</small><span>${esc(l.text)}</span></li>`).join("") || "<li><span>まだ記録がありません</span></li>"}</ol>
+    <button class="rowlink" id="toGraph"><div><b>つながりの地図</b><small>あなたと、友達の友達まで</small></div><span class="ar">→</span></button>
+    <button class="rowlink" id="toSet"><div><b>設定</b><small>公開範囲、マッチングへの参加、文字の大きさ</small></div><span class="ar">→</span></button>
+  </section>`;
+  $("#pdf").onclick = e => exportPDF(e.currentTarget);
+  $("#copyIntro").onclick = async () => { try{ await navigator.clipboard.writeText($("#intro").value); say("コピーしました"); }catch(e){ $("#intro").select(); say("文字を選びました。Ctrl+Cでコピーできます"); } };
+  $("#regen").onclick = () => { $("#intro").value = introText(); say("記録から作り直しました"); };
+  $("#edit").onclick = () => { regStep = 0; draft = null; go("register"); };
+  $("#toGraph").onclick = () => go("graph");
+  $("#toSet").onclick = () => go("settings");
+}
+function renderSettings(){
+  const sw = (id, on, title, sub, dis) => `<label class="toggle" for="${id}"><span><b>${title}</b><small>${sub}</small></span><input type="checkbox" class="sw-i" role="switch" id="${id}" ${on?"checked":""} ${dis?"disabled":""}></label>`;
+  main.innerHTML = `
+  <section class="screen" aria-labelledby="sh">
+    <button class="backlink" id="back">← じぶん</button>
+    <h1 id="sh">設定</h1>
+    <div class="sec"><h2>マッチング</h2></div>
+    <div>
+      ${sw("s-match", S.set.matchOn, "マッチングに参加する", "止めると、ほかの人の「探す」にあなたが出なくなります。いつでも再開できます。", isMinor())}
+      ${sw("s-use", S.set.useForMatch, "場面への回答をマッチングに使う", "オフにすると、回答はあなたの学びとじぶんのページだけに使います。")}
+      ${sw("s-diff", S.set.dialogueDiff, "ちがう考えの人とも出会いたい", "「発見」の出会いに使います。")}
+      ${sw("s-life", S.set.lifestyle, "趣味や暮らしも組み合わせる", "総合マッチングに使います。")}
+    </div>
+    <div class="sec"><h2>公開する範囲</h2></div>
+    <div class="field"><label for="s-vis">場面への回答を見せる相手</label><select id="s-vis">${[["private","自分だけ"],["matched","マッチングした人だけ"],["public","みんなに（名前は出さずに）"]].map(([k,l])=>`<option value="${k}" ${S.set.visibility===k?"selected":""}>${l}</option>`).join("")}</select></div>
+    <div>
+      ${sw("s-showR", S.set.showReasons, "選んだ理由も見せる", "オフにすると、選んだ行動だけが見え、理由は見えません。")}
+      ${sw("s-showL", S.set.showLife, "暮らしと得意なことをページに出す", "連絡先は、どの設定でもマッチングした相手にだけ見えます。")}
+    </div>
+    <p class="note">このデモでは、公開範囲の設定はこのブラウザの中に保存されるだけで、ほかの人の画面には反映されません。</p>
+    <div class="sec"><h2>表示</h2></div>
+    ${sw("s-big", S.big, "文字を大きくする", "画面上の「Aa」ボタンと同じです。")}
+    <div class="sec"><h2>写真の出典</h2></div>
+    <div>${Object.keys(PHOTOS).map(k => credit(k)).join("")}</div>
+    <div class="sec"><h2>参加をやめる</h2></div>
+    <button class="btn line block" id="withdraw">マッチングへの参加をやめ、回答の利用許可を取り消す</button>
+    <div id="resetBox"><button class="btn line block" id="reset">デモを最初からやり直す</button></div>
+  </section>`;
+  $("#back").onclick = () => go("passport");
+  const bindSw = (id, key, msg) => $(id).onchange = e => { S.set[key] = e.target.checked; if(msg) addLog(msg(e.target.checked),"set"); save(); say("設定を変えました"); };
+  bindSw("#s-match","matchOn", on => on ? "マッチングを再開" : "マッチングを停止");
+  bindSw("#s-use","useForMatch", on => on ? "回答をマッチングに使う設定に変更" : "回答をマッチングに使わない設定に変更");
+  bindSw("#s-diff","dialogueDiff"); bindSw("#s-life","lifestyle"); bindSw("#s-showR","showReasons"); bindSw("#s-showL","showLife");
+  $("#s-big").onchange = e => { S.big = e.target.checked; applyFont(); save(); };
+  $("#s-vis").onchange = e => { S.set.visibility = e.target.value; save(); say("見せる範囲を変えました"); };
+  $("#withdraw").onclick = () => { S.set.matchOn = false; S.set.useForMatch = false; addLog("マッチングへの参加と回答の利用許可を取り消し","set"); save(); say("取り消しました。この画面からいつでも戻せます"); renderSettings(); };
+  $("#reset").onclick = () => {
+    $("#resetBox").innerHTML = `<div class="safety"><b>記録をすべて消して、最初の画面にもどります。よろしいですか。</b>
+      <div style="display:flex;gap:8px"><button class="btn" id="rs-y">やり直す</button><button class="btn line" id="rs-n">やめる</button></div></div>`;
+    $("#rs-y").onclick = () => { timers.forEach(clearTimeout); const big = S.big; S = fresh(); S.big = big; save(); regStep = -1; draft = null; go("register"); };
+    $("#rs-n").onclick = renderSettings;
+  };
+}
+
+/* ---------- PDF ---------- */
+const H2C = "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";
+const JSPDF = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
+function loadScript(src){ return new Promise((res, rej) => { if(src === H2C ? window.html2canvas : window.jspdf) return res();
+  const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = () => rej(new Error("load")); document.head.appendChild(s); }); }
+function reportHTML(){
+  const m = S.me, today = fmtDate(Date.now()), intro = ($("#intro") && $("#intro").value) || introText();
+  const foot = n => `<div class="rp-foot"><span>ともしび ソーシャルパスポート　${passNo()}</span><span>${today} 出力　${n} / 2</span></div>`;
+  const ms = Object.keys(S.matches).map(Number).filter(id => !S.blocked.includes(id));
+  return `
+  <div class="rp"><div class="rp-head"><b>${esc(m.name)}</b><span>ソーシャルパスポート</span></div>
+    ${ppCard()}
+    <div class="two">
+      <div><h2>大切にしていること</h2><div class="flowerbox">${flowerSVG(axesVec())}</div></div>
+      <div><h2>関心と暮らし</h2><ul><li>関心のあるテーマ：${esc(m.themes.join("・"))}</li><li>さがしているもの：${esc((m.seeking||[]).join("・")||"—")}</li><li>得意なこと：${esc((m.skills||[]).join("・")||"—")}</li><li>趣味・暮らし：${esc((m.life||[]).join("・")||"—")}</li><li>これからやってみたいこと：${esc((m.want||[]).join("・")||"—")}</li></ul>
+        <h2 style="margin-top:14px">記録の数</h2><ul><li>考えた場面：${Object.keys(S.sim.answers).length}</li><li>出会った人：${ms.length}</li><li>関わった活動：${S.joined.length}</li></ul></div>
+    </div>
+    <h2>社会問題のスタンプ</h2><div class="stamps">${stampsHTML()}</div>
+    ${foot(1)}</div>
+  <div class="rp"><div class="rp-head"><b>材料ノート</b><span>自己紹介と発表のために</span></div>
+    <h2>自己紹介のたね</h2><div class="intro">${esc(intro)}</div>
+    <h2>発表のたね</h2><ul>${seedsList().map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
+    <h2>考えた場面と、選んだ行動</h2><ul>${CASES.filter(c => S.sim.answers[c.id] && !c.sensitive).map(c => { const a = S.sim.answers[c.id];
+      return `<li><b>${esc(c.heading)}</b>：${esc(a.choice >= 0 ? c.opts[a.choice] : a.other)}${(a.reasons||[]).length ? `（理由：${esc(a.reasons.map(i=>c.reasons[i].label).join("、"))}）` : ""}</li>`; }).join("") || "<li>まだありません</li>"}</ul>
+    <h2>記録</h2><ul>${S.log.slice(0,9).map(l=>`<li>${fmtDate(l.at)}　${esc(l.text)}</li>`).join("")}</ul>
+    ${foot(2)}</div>`;
+}
+async function exportPDF(btn){
+  const label = btn.textContent; btn.disabled = true; btn.textContent = "PDFを作っています…";
+  let host;
+  try{
+    await loadScript(H2C); await loadScript(JSPDF);
+    host = document.createElement("div"); host.className = "report-host"; host.setAttribute("aria-hidden","true"); host.innerHTML = reportHTML(); document.body.appendChild(host);
+    host.querySelectorAll(".petal").forEach(p => p.style.animation = "none");
+    if(document.fonts && document.fonts.ready) await document.fonts.ready;
+    const doc = new window.jspdf.jsPDF({unit:"mm", format:"a4"});
+    const pages = host.querySelectorAll(".rp");
+    for(let i=0;i<pages.length;i++){ const c = await window.html2canvas(pages[i], {scale:2, backgroundColor:"#FFF7EC", logging:false}); if(i) doc.addPage(); doc.addImage(c.toDataURL("image/jpeg",.92), "JPEG", 0, 0, 210, 297); }
+    const fname = `ソーシャルパスポート_${S.me.name}.pdf`;
+    if(window.claude && window.claude.use){
+      const dl = await window.claude.use("downloads");
+      if(!dl){ say("PDFの保存は、claude.aiにサインインして開いたときに使えます"); return; }
+      await dl.save({filename:fname, data:doc.output("blob")}); say("PDFを保存しました"); addLog("パスポートをPDFで書き出し","set"); save();
+    } else { doc.save(fname); say("PDFを書き出しました"); }
+  }catch(e){
+    const code = e && e.code;
+    say(code === "declined" ? "PDFの保存をやめました" : code === "rate_limited" ? "少し待ってから、もう一度押してください" : code === "host_unavailable" ? "このアプリではPDFを保存できません。ブラウザかパソコンで開いてください" : "PDFを作れませんでした。もう一度押してください");
+  }finally{ if(host) host.remove(); btn.disabled = false; btn.textContent = label; }
+}
+
+render();
+})();
+</script>
+</body>
+</html>
