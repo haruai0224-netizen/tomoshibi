@@ -550,7 +550,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--o)}
 @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .q{font-family:var(--f-story);font-weight:800;font-size:1.42em;line-height:1.5;margin:0;text-wrap:balance}
 .srow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-.sbtn{min-height:54px;border-radius:999px;border:0;padding:0 24px;font-weight:700;cursor:pointer;background:var(--s-btn);color:var(--s-on-btn);display:inline-flex;align-items:center;gap:8px;transition:transform .15s var(--ease),opacity .2s}
+.sbtn{min-height:54px;border-radius:999px;border:0;padding:0 24px;white-space:nowrap;font-weight:700;cursor:pointer;background:var(--s-btn);color:var(--s-on-btn);display:inline-flex;align-items:center;gap:8px;transition:transform .15s var(--ease),opacity .2s}
 .sbtn:active{transform:scale(.96)}
 .sbtn.ghost{background:transparent;color:var(--s-fg);box-shadow:inset 0 0 0 1.5px var(--s-line)}
 .sbtn:disabled{opacity:.35;cursor:not-allowed}
@@ -629,6 +629,24 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--o)}
 .vbub span{font-family:var(--f-story);font-weight:600;line-height:1.7;font-size:.98em}
 .vbub:not(.open) span{opacity:.6;font-family:var(--f-body);font-size:.86em}
 .vbub.open{background:rgba(255,246,238,.12);border-color:var(--s-accent)}
+
+/* 立場をかえる */
+.swapcall{border:1.5px dashed var(--s-accent);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.swapcall b{font-family:var(--f-story);font-weight:800;font-size:1.08em;line-height:1.6}
+.swapcall .sbtn{align-self:flex-start}
+.rolecard{border-radius:18px;padding:16px 18px;background:linear-gradient(135deg,rgba(252,98,3,.32),rgba(255,210,63,.14));border:1.5px solid var(--s-accent);display:flex;flex-direction:column;gap:6px}
+.rolecard .rk{font-size:.74em;font-weight:700;letter-spacing:.1em;color:var(--s-accent)}
+.rolecard b{font-family:var(--f-story);font-weight:800;font-size:1.35em;outline:none}
+.rolecard p{margin:0;font-family:var(--f-story);font-weight:600;line-height:1.8}
+.swaptbl{display:flex;flex-direction:column;gap:6px}
+.sw-row{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;border:1.5px solid var(--s-line);font-size:.92em}
+.sw-row span{font-weight:700;font-size:.86em;color:var(--s-muted)}
+.sw-row i{font-style:normal;font-weight:700;font-size:.78em;padding:2px 10px;border-radius:999px;background:rgba(255,246,238,.12);white-space:nowrap}
+.sw-row.me{border-color:var(--s-accent)}
+.sw-row.same i{background:rgba(43,191,158,.35)}
+.sw-row.diff i{background:var(--o);color:#1E2A4A;text-shadow:none}
+.sim[data-theme="justice"] .sw-row i{background:rgba(31,27,23,.1)}
+@media (max-width:599px){.sw-row{grid-template-columns:minmax(0,1fr) auto}.sw-row span{grid-column:1 / -1}}
 
 /* 理由：大事な順に3つ */
 .rank{display:flex;flex-direction:column;gap:8px}
@@ -760,11 +778,13 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--o)}
   .prog .bars i{width:14px}
   .sim-ui{padding:0 8px calc(8px + env(safe-area-inset-bottom,0px))}
   .panel{border-radius:20px 20px 14px 14px;padding:18px 16px;gap:14px}
-  .sim[data-phase="story"] .panel,.sim[data-phase="choose"] .panel,.sim[data-phase="conseq"] .panel,.sim[data-phase="reason"] .panel,.sim[data-phase="cond"] .panel{max-height:76%}
+  .sim[data-phase="story"] .panel,.sim[data-phase="choose"] .panel,.sim[data-phase="swap"] .panel,.sim[data-phase="conseq"] .panel,.sim[data-phase="reason"] .panel,.sim[data-phase="cond"] .panel{max-height:76%}
   .sim[data-theme="forest"] .sim-ui{justify-content:flex-end}
   .sim[data-theme="justice"] .panel{padding:20px 16px}
   .panel > .srow:last-child{bottom:-18px;margin:0 -16px -18px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
   .panel > .srow:last-child .sbtn:last-child{flex:1;justify-content:center}
+  .panel > .srow:last-child{flex-wrap:nowrap;gap:8px}
+  .panel > .srow:last-child .sbtn.ghost{flex:0 1 auto;min-width:0;padding:0 14px;font-size:.86em;overflow:hidden;text-overflow:ellipsis}
   .kicker{font-size:clamp(1.8em,8.6vw,2.4em)}
   .storyline,.conseq,.twist{font-size:1.06em;line-height:1.85}
   .q{font-size:1.22em}
@@ -867,7 +887,7 @@ const SAMPLE_ME = {name:"ゆめの",area:"山梨県",age:2,status:0,themes:["地
 /* ---------- 今週の場面（話ごとに選び方がちがう） ---------- */
 const R = (label, ax) => ({label, ax});
 const CASES = [
- {id:1, theme:"justice", ui:"slips", issue:"死刑制度と司法", room:"刑罰と司法", sensitive:true, heading:"市民会議の席で",
+ {id:1, theme:"justice", ui:"slips", issue:"死刑制度と司法", room:"刑罰と司法", sensitive:true, heading:"市民会議の席で", roles:[["被害者の遺族","家族を事件で亡くした。何年たっても、毎日そのことを考えている。"],["冤罪で長く服役した人","無実を訴え続け、二十年後にやり直しの裁判で無罪になった。"],["裁判員を経験した会社員","くじで選ばれ、重い事件の判決に加わったことがある。"]],
   kicker:"もし、あなたが\nその席にいたら。",
   lines:["あなたは、ある国の刑罰制度について話し合う市民会議のメンバーに選ばれました。","被害者の遺族からは、厳しい刑罰を求める声が届いています。","一方で、冤罪の可能性や、国が人の命を奪うことへの懸念も示されています。","会議の最後に、あなたが提案を述べる番が来ました。"],
   q:"手元のメモから、提出する提案を1枚選んでください。",
@@ -881,7 +901,7 @@ const CASES = [
   voices:["遺族の立場に立つと、簡単に廃止とは言えないと思いました。","一人でも冤罪があれば取り返しがつかない、と考えました。","この場で決めるには、自分は知らないことが多すぎると感じました。"],
   views:["遺族の方の気持ちを置き去りにしたくない、という考えから維持を選んだ人もいました。","廃止か維持かの二択ではなく、まず対象を絞るべきだという考えもありました。","命を奪う刑罰そのものに疑問がある、という考えから廃止を選んだ人もいました。","今の自分たちには判断材料が足りない、と考えた人もいました。"],
   acts2:["司法や人権について学ぶ勉強会","犯罪被害者を支える活動"]},
- {id:2, theme:"shelter", ui:"around", issue:"災害時の行動と防災", room:"防災と避難所", heading:"揺れが収まったあと",
+ {id:2, theme:"shelter", ui:"around", issue:"災害時の行動と防災", room:"防災と避難所", heading:"揺れが収まったあと", roles:[["車いすで暮らす人","段差やがれきがあると、一人では移動できない。"],["小さな子を育てる親","1歳の子を抱えていて、目を離すことができない。"],["日本語がまだ苦手な留学生","放送や貼り紙の日本語が、ほとんど読めない。"]],
   kicker:"揺れが収まったあと、\nあなたは。",
   lines:["大きな地震がありました。あなた自身の安全は確保できています。","まわりには、助けを必要としている人がいるようです。","行政や支援団体も、すでに対応を始めています。"],
   q:"まず、どこへ向かいますか。",
@@ -897,7 +917,7 @@ const CASES = [
   voices:["家族の無事が分からないと、ほかのことが手につかないと思いました。","行政の手が届くまでの時間を、近くの人で埋めたいと考えました。","正しい情報がないまま動くと、かえって混乱すると思いました。"],
   views:["自分の身近な人を守ることが、結果的に地域を守ることになるという考えもありました。","目の前で困っている人を放っておけない、という人もいました。","まず正しい情報を集めて広めることが一番役に立つ、という考えもありました。","自分にできる役割を見つけることを大切にした人もいました。"],
   acts2:["地域の防災訓練","避難所運営のボランティア"]},
- {id:3, theme:"forest", ui:"slider", issue:"環境保全と地域経済", room:"森と地域経済", heading:"森か、仕事か",
+ {id:3, theme:"forest", ui:"slider", issue:"環境保全と地域経済", room:"森と地域経済", heading:"森か、仕事か", roles:[["森の近くに三代住む農家","子どものころから、この森の水で田んぼを作ってきた。"],["地元の高校3年生","卒業後、町に残るか出ていくかを、いま迷っている。"],["工場で働く予定だった人","開発が決まれば、この町で正社員になれるはずだった。"]],
   kicker:"森か、\n仕事か。",
   lines:["あなたが暮らす地域に、大規模な開発計画が持ち上がりました。","実現すれば、数百人分の雇用が生まれ、商店街にも人が戻ると期待されています。","しかしその場所には、希少な生き物がすむ森があります。","開発が進めば、この森の生態系は失われるかもしれません。"],
   q:"つまみを動かして、あなたの判断を決めてください。",
@@ -911,7 +931,7 @@ const CASES = [
   voices:["森は一度なくなると、何十年も戻らないと思いました。","働く場がなければ、森を守る人もいなくなると考えました。","どちらか一方だけを選ぶのは、まだ早いと感じました。"],
   views:["町に若い人が残れることを何より大事にした人もいました。","失われたら戻らないものを守るべきだ、という考えもありました。","全部か無しかではなく、折り合いをつけることを大切にした人もいました。","決める前に、森と町の両方をよく知るべきだと考えた人もいました。"],
   acts2:["里山保全のボランティア","自然観察会"]},
- {id:4, theme:"drought", ui:"water", issue:"気候変動と水資源", room:"水と気候", heading:"残りの水を、どう分けるか",
+ {id:4, theme:"drought", ui:"water", issue:"気候変動と水資源", room:"水と気候", heading:"残りの水を、どう分けるか", roles:[["米農家","今週水が来なければ、今年の稲はだめになる。"],["工場の経営者","操業を止めれば、40人の従業員の給料が払えなくなる。"],["川で漁をする人","水が減って、川の魚がめっきり少なくなった。"]],
   kicker:"残りは\n30%。",
   lines:["長いあいだ雨が降らず、ダムの水は例年の3割まで減りました。","限られた水を、住民の暮らし、農業、地域の工場、川の生き物のために分けなければなりません。","あなたは地域の対策会議に呼ばれました。"],
   q:"10滴の水を、4つのコップに配ってください。",
@@ -924,7 +944,7 @@ const CASES = [
   voices:["飲み水と衛生は、命に直接かかわると思いました。","いま我慢しても、川が枯れたら元に戻らないと考えました。","誰か一人が決めるより、納得して従えることが大事だと思いました。"],
   views:["まず命と健康を守ることを最優先にした人もいました。","食べものを作る力を失わないことを大切にした人もいました。","働く場がなくなれば生活も続かない、という考えもありました。","自然を守ることが、長い目で見て人を守ることだという考えもありました。","配分そのものより、決め方を大切にした人もいました。"],
   acts2:["水と森を守る活動","節水を広める取り組み"]},
- {id:5, theme:"school", ui:"rooms", issue:"少子高齢化と地域の過疎化", room:"地域の未来", heading:"閉校した学校の、次の役目",
+ {id:5, theme:"school", ui:"rooms", issue:"少子高齢化と地域の過疎化", room:"地域の未来", heading:"閉校した学校の、次の役目", roles:[["町に一つだけの中学校の生徒","放課後に友達と集まれる場所が、町にほとんどない。"],["一人暮らしの高齢者","誰とも話さずに一日が終わる日が増えてきた。"],["町の消防団員","大雨や地震のとき、町の人をどこに集めるかで悩んできた。"]],
   kicker:"空っぽの\n校舎。",
   lines:["人口が減り続ける町で、去年、小学校が閉校しました。","校舎をどう使うか、住民の話し合いが開かれています。","使える予算は限られていて、すべての案を実現することはできません。"],
   q:"校舎の鍵を、ひとつだけ渡せます。どの部屋に渡しますか。",
@@ -939,7 +959,7 @@ const CASES = [
   voices:["子どもがいる町でなければ、未来がないと思いました。","毎日行ける場所があることが、高齢の人の支えになると考えました。","仕事がなければ、どの施設も続かないと思いました。"],
   views:["若い世代が戻ってくる理由をつくることを大切にした人もいました。","いま町に暮らしている人の毎日を大切にした人もいました。","続けられる仕組み、つまり収入を生むことを重視した人もいました。","もしものときに町を守れる場所を重視した人もいました。","一つに絞らず、みんなの場所にすることを大切にした人もいました。"],
   acts2:["地域の居場所づくり","多世代交流のイベント"]},
- {id:6, theme:"okinawa", ui:"voices", issue:"沖縄の基地建設", room:"沖縄と基地", sensitive:true, heading:"海と基地のあいだで",
+ {id:6, theme:"okinawa", ui:"voices", issue:"沖縄の基地建設", room:"沖縄と基地", sensitive:true, heading:"海と基地のあいだで", roles:[["基地の近くの小学校の先生","授業中、上空を通る音で声が聞こえなくなることがある。"],["基地で働く人","この仕事で家族を養い、子どもを学校に通わせている。"],["本土から移り住んだ若い夫婦","この海が好きで移住してきたが、地元の議論には入りづらい。"]],
   kicker:"その海辺で、\nだれの声を聞く？",
   lines:["あなたは、沖縄のある海辺の町で開かれる住民の対話集会で、進行役を頼まれました。","この町の沖合では、国による基地の建設工事が進められています。","工事に反対する人、国の安全のために必要だと考える人、仕事や暮らしへの影響を気にする人。さまざまな立場の住民が集まっています。","集会の最後に、町として次に何をするか、提案をひとつまとめることになりました。"],
   q:"集まった人の声を聞いてから、まとめる提案を選んでください。",
@@ -1312,8 +1332,8 @@ function loadDemo(){
   });
   S.sim.answers = {
     1:{choice:3, reasons:[1,5], reasonText:"", hesit:4, at:now-2*day},
-    2:{choice:3, reasons:[0,2], reasonText:"できることを探して動きたい", cond:1, hesit:1, at:now-2*day},
-    3:{choice:3, reasons:[1,0,4], reasonText:"子どもたちに森を残したい。でも働く場所も必要なので、まず話を聞きたい", cond:3, hesit:3, at:now-2*day},
+    2:{choice:3, reasons:[0,2], reasonText:"できることを探して動きたい", cond:1, hesit:1, roles:{0:2, 1:0, 2:2}, at:now-2*day},
+    3:{choice:3, reasons:[1,0,4], reasonText:"子どもたちに森を残したい。でも働く場所も必要なので、まず話を聞きたい", cond:3, hesit:3, roles:{0:1, 1:3, 2:0}, at:now-2*day},
     4:{choice:4, reasons:[4,0], reasonText:"みんなが納得できる決め方が大事", alloc:[3,3,1,3], hesit:2, at:now-2*day},
     5:{choice:4, reasons:[0,2,4], reasonText:"子どももお年寄りも集まれる場所にしたい", cond:2, hesit:2, at:now-2*day},
     6:{choice:2, reasons:[4,0], reasonText:"", cond:3, hesit:4, at:now-2*day}};
@@ -1424,14 +1444,14 @@ function simKey(e){
 }
 function openResult(){ if(!simEl) startSim(0); run = {idx:CASES.length, phase:"result"}; renderSim(); }
 function advanceStory(){ const c = CASES[run.idx]; if(run.line < c.lines.length - 1){ run.line++; renderSim(); } else { run.phase = "choose"; renderSim(); } }
-const STEPS = {story:"場面", choose:"あなたの行動", conseq:"そのあと", reason:"その理由", cond:"状況が変わった", others:"ほかの人は", result:"今週のまとめ"};
+const STEPS = {story:"場面", choose:"あなたの行動", conseq:"そのあと", reason:"その理由", cond:"状況が変わった", others:"ほかの人は", swap:"立場をかえる", swapsum:"立場をかえたあと", result:"今週のまとめ"};
 function renderSim(){
   if(!simEl || !run) return;
   const isRes = run.phase === "result", c = isRes ? null : CASES[run.idx];
   const a = c ? (S.sim.answers[c.id] || {}) : {};
   simEl.dataset.theme = isRes ? "dawn" : c.theme;
   simEl.dataset.phase = run.phase;
-  let v = ""; if(c && ["conseq","reason","cond","others"].includes(run.phase) && a.choice >= 0) v = a.choice;
+  let v = ""; if(c && ["conseq","reason","cond","others","swap","swapsum"].includes(run.phase) && a.choice >= 0) v = a.choice;
   if(c && run.phase === "choose" && run.draft && run.draft.choice >= 0) v = run.draft.choice;
   simEl.dataset.v = v;
   simEl.dataset.cond = (c && run.phase === "cond") ? "1" : "";
@@ -1442,7 +1462,7 @@ function renderSim(){
       <div class="bars" aria-hidden="true">${CASES.map((_,i)=>`<i class="${i<=run.idx?"on":""}"></i>`).join("")}</div></div>`;
   $("#simClose").onclick = closeSim;
   const old = simEl.querySelector(".panel"), panel = old.cloneNode(false); old.replaceWith(panel);
-  panel.innerHTML = `<span class="steplab">${STEPS[run.phase]}</span>` + ({story:pStory, choose:pChoose, conseq:pConseq, reason:pReason, cond:pCond, others:pOthers, result:pResult})[run.phase](c, a);
+  panel.innerHTML = `<span class="steplab">${STEPS[run.phase]}</span>` + ({story:pStory, choose:pChoose, conseq:pConseq, reason:pReason, cond:pCond, others:pOthers, swap:pSwap, swapsum:pSwapSum, result:pResult})[run.phase](c, a);
   bindSim(c);
   const focusT = panel.querySelector("[data-focus]") || panel; focusT.focus({preventScroll:true});
 }
@@ -1540,6 +1560,8 @@ function pOthers(c, a){
     <div class="matrix" style="color:var(--s-fg)">${matrixSVG(c.dist, mine)}</div>
     <div class="legend2">${[...c.opts,"その他"].map((o,i)=>`<div class="${i===mine?"you":""}"><i style="background:${OPT_COLORS[i]}">${LT[i]}</i><span>${i===mine?"あなた　":""}${esc(o)}</span><b>${c.dist[i]}%</b></div>`).join("")}</div>
     <p class="muted" style="margin:0">多いほうが正しい、ということはありません。</p>
+    <div class="swapcall"><span class="steplab">立場をかえて、もう一度</span><b>${esc(c.roles.map(r=>r[0]).join("、"))}。</b><span>この人たちだったら、あなたは同じ行動を選びますか。</span>
+      <button class="sbtn" id="toSwap">${a.roles && Object.keys(a.roles).length ? "もう一度、立場をかえる" : "立場をかえて選ぶ"} <span aria-hidden="true">⇄</span></button></div>
     <span class="steplab">匿名で寄せられた理由</span>
     ${c.voices.map(v=>`<p class="voice">${esc(v)}</p>`).join("")}
     ${dv ? `<span class="steplab">あなたとはちがう考え</span><p class="voice" style="border-color:#2BBF9E">${esc(dv)}</p>` : ""}
@@ -1552,6 +1574,26 @@ function pOthers(c, a){
     <div class="chiprow">${c.acts2.map(x=>`<button class="schip" data-join="${esc(x)}" aria-pressed="${S.joined.some(j=>j.name===x)}">${esc(x)}に関心がある</button>`).join("")}<button class="schip" id="toRoom">対話ルーム「${esc(c.room)}」へ</button></div>
     <div class="srow"><span class="muted" style="font-size:.84em">${Object.keys(S.sim.answers).length} / ${CASES.length} 場面に回答</span>
       <button class="sbtn" id="nextCase">${last ? (run.single ? "おわる" : "まとめを見る") : "次の場面へ"} <span>→</span></button></div>`;
+}
+function pSwap(c, a){
+  const r = c.roles[run.role], sel = (a.roles || {})[run.role];
+  return `<div class="rolecard fadein"><span class="rk">立場 ${run.role+1} / ${c.roles.length}</span><b data-focus tabindex="-1">${esc(r[0])}</b><p>${esc(r[1])}</p></div>
+    <h2 class="q">この人だったら、どうしますか。</h2>
+    <div class="copts" role="group" aria-label="選択肢">${c.opts.map((o,i)=>`<button data-rc="${i}" aria-pressed="${sel===i}">${LT[i]}　${esc(o)}</button>`).join("")}</div>
+    <p class="muted" style="margin:0;font-size:.84em">あなた自身の答え：「${esc(a.choice >= 0 ? c.opts[a.choice] : a.other)}」</p>
+    <div class="srow"><button class="sbtn ghost" id="swapBack">もどる</button><button class="sbtn" id="swapNext" ${sel === undefined ? "disabled" : ""}>${run.role < c.roles.length-1 ? "次の立場へ" : "ふり返る"} <span>→</span></button></div>`;
+}
+function pSwapSum(c, a){
+  const rs = a.roles || {}, mine = a.choice;
+  const rows = c.roles.map((r,i) => ({r, v:rs[i]})).filter(x => x.v !== undefined);
+  const diff = rows.filter(x => x.v !== mine).length;
+  const last = run.single || run.idx >= CASES.length - 1;
+  return `<h2 class="q" data-focus tabindex="-1">立場をかえると、選ぶ行動は変わりましたか。</h2>
+    <div class="swaptbl"><div class="sw-row me"><span>あなた自身</span><b>${esc(mine >= 0 ? c.opts[mine] : a.other)}</b><i>基準</i></div>
+      ${rows.map(x => `<div class="sw-row ${x.v === mine ? "same" : "diff"}"><span>${esc(x.r[0])}</span><b>${esc(c.opts[x.v])}</b><i>${x.v === mine ? "同じ" : "ちがう"}</i></div>`).join("")}</div>
+    <p class="conseq" style="font-size:1.05em">${diff === 0 ? "どの立場になっても、同じ行動を選びました。この問いには、あなたの考えの芯がありそうです。" : `${rows.length}つの立場のうち${diff}つで、選ぶ行動が変わりました。立場によって見える景色がちがう問いのようです。`}</p>
+    <p class="muted" style="margin:0;font-size:.84em">この記録は、あなたのページの「立場をかえた記録」に残ります。マッチングには使いません。</p>
+    <div class="srow"><button class="sbtn ghost" id="swapAgain">ほかの人の答えにもどる</button><button class="sbtn" id="swapDone">${last ? (run.single ? "おわる" : "まとめを見る") : "次の場面へ"} <span>→</span></button></div>`;
 }
 function bindSim(c){
   const q = s => simEl.querySelector(s), qa = s => simEl.querySelectorAll(s);
@@ -1610,6 +1652,19 @@ function bindSim(c){
       else { finishSet(true); run.phase = "result"; renderSim(); }
     };
   }
+  const nextFrom = () => {
+    if(run.single){ finishSet(Object.keys(S.sim.answers).length === CASES.length); closeSim(); return; }
+    if(run.idx < CASES.length - 1){ run.idx++; run.phase = "story"; run.line = 0; renderSim(); }
+    else { finishSet(true); run.phase = "result"; renderSim(); } };
+  if(run.phase === "others"){ q("#toSwap").onclick = () => { run.phase = "swap"; run.role = 0; renderSim(); }; }
+  if(run.phase === "swap"){
+    const ans = S.sim.answers[c.id]; ans.roles = ans.roles || {};
+    qa("[data-rc]").forEach(b => b.onclick = () => { ans.roles[run.role] = +b.dataset.rc; save(); qa("[data-rc]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); q("#swapNext").disabled = false; });
+    q("#swapBack").onclick = () => { if(run.role > 0){ run.role--; } else { run.phase = "others"; } renderSim(); };
+    q("#swapNext").onclick = () => { if(run.role < c.roles.length - 1){ run.role++; renderSim(); }
+      else { run.phase = "swapsum"; if(S.me) addLog(`「${c.heading}」で立場をかえて考えた`, "sim"); save(); renderSim(); } };
+  }
+  if(run.phase === "swapsum"){ q("#swapAgain").onclick = () => { run.phase = "others"; renderSim(); }; q("#swapDone").onclick = nextFrom; }
   if(run.phase === "result") bindResult();
 }
 function joinActivity(name, btn){
@@ -2136,6 +2191,8 @@ function seedsList(){
   out.push(`関心のある社会課題：${m.themes.join("・")}`);
   const hard = CASES.filter(c => !c.sensitive && S.sim.answers[c.id] && S.sim.answers[c.id].hesit >= 3);
   if(hard.length) out.push(`いちばん迷った場面：「${hard[0].heading}」（${HES[S.sim.answers[hard[0].id].hesit]}）`);
+  const sw = CASES.filter(c => !c.sensitive && S.sim.answers[c.id] && S.sim.answers[c.id].roles && Object.values(S.sim.answers[c.id].roles).some(v => v !== S.sim.answers[c.id].choice));
+  if(sw.length){ const a = S.sim.answers[sw[0].id]; const who = Object.entries(a.roles).filter(([,v]) => v !== a.choice).map(([i]) => sw[0].roles[i][0]); out.push(`立場をかえると判断が変わった場面：「${sw[0].heading}」（${who.join("・")}の立場で）`); }
   const changed = CASES.filter(c => c.cond && S.sim.answers[c.id] && S.sim.answers[c.id].cond > 0);
   if(changed.length) out.push(`条件が変わって判断を変えた場面：「${changed[0].heading}」（${changed[0].cond.opts[S.sim.answers[changed[0].id].cond]}）`);
   const top = topAx(axesVec(),3); if(top.length) out.push(`自分の判断の軸：${top.map(k=>AXL[k]).join("・")}`);
@@ -2187,6 +2244,9 @@ function renderPassport(){
     <div style="display:flex;gap:10px;align-items:center"><button class="mini" id="copyIntro">コピー</button><span class="hint">記録から下書きしました。自由に書きかえてください。</span></div>
     <div class="sec"><h2>発表のたね</h2></div>
     <ol class="seedlist">${seedsList().map(s=>`<li>${esc(s)}</li>`).join("")}</ol>
+    ${(() => { const rows = CASES.filter(c => S.sim.answers[c.id] && S.sim.answers[c.id].roles && Object.keys(S.sim.answers[c.id].roles).length); if(!rows.length) return "";
+      return `<div class="sec"><h2>立場をかえた記録</h2><span class="eyebrow">${rows.length}場面</span></div><ul class="timeline">${rows.map(c => { const a = S.sim.answers[c.id], rs = a.roles, ks = Object.keys(rs); const d = ks.filter(k => rs[k] !== a.choice).map(k => c.roles[k][0]);
+        return `<li><small>${ks.length}人</small><span><b>${esc(c.heading)}</b><br>${d.length ? `${esc(d.join("・"))}の立場で、判断が変わった` : "どの立場でも、同じ判断だった"}</span></li>`; }).join("")}</ul>`; })()}
     ${S.sim.history.length ? `<div class="sec"><h2>前の自分と比べる</h2></div><ul class="timeline">${historyCmp()}</ul>` : ""}
     <div class="sec"><h2>記録</h2></div>
     <ol class="timeline">${S.log.slice(0,12).map(l=>`<li><small>${md(l.at)}</small><span>${esc(l.text)}</span></li>`).join("") || "<li><span>まだ記録がありません</span></li>"}</ol>
