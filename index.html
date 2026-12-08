@@ -407,6 +407,19 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--o)}
 .toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:90;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:700;font-size:.88em;max-width:min(440px,calc(100vw - 32px));animation:toastIn .3s var(--ease)}
 @keyframes toastIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
 
+/* ---------- シンプルにする部品 ---------- */
+.quiet{margin:0;font-size:.9em;color:var(--ink-2);display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.quiet .link{min-height:40px}
+.tapmore{align-self:flex-start;font-size:.78em;font-weight:700;color:var(--ink-2);border:1.5px solid var(--line);border-radius:999px;padding:2px 10px}
+.fold{border-top:1px solid var(--s-line, var(--line));padding-top:10px}
+.fold > summary{cursor:pointer;list-style:none;font-weight:700;font-size:.92em;min-height:40px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.fold > summary::-webkit-details-marker{display:none}
+.fold > summary::after{content:"＋";font-family:var(--f-head);font-weight:900;color:var(--s-accent, var(--o-deep));transition:transform .25s}
+.fold[open] > summary::after{transform:rotate(45deg)}
+.fold[open] > summary{margin-bottom:10px}
+.fold > *:not(summary){margin-bottom:10px}
+.sim[data-phase="story"] .panel{cursor:pointer}
+
 /* ---------- スマホ専用の組み方 ---------- */
 .maptools{flex-wrap:wrap}
 .sec{flex-wrap:wrap;row-gap:2px}
@@ -820,7 +833,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--o)}
 <div class="app">
   <header class="top">
     <button class="logo" id="logo" aria-label="ともしび ホームへ"><span><i></i> ともしび</span><small>社会を考える人と出会う</small></button>
-    <div class="hbtns"><button class="hbtn msg" id="msgBtn" aria-label="メッセージ" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="badge" id="badge" hidden></span></button><button class="hbtn" id="fontBtn" aria-pressed="false" aria-label="文字を大きくする">Aa</button></div>
+    <div class="hbtns"><button class="hbtn msg" id="msgBtn" aria-label="メッセージ" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="badge" id="badge" hidden></span></button><button class="hbtn" id="fontBtn" aria-pressed="false" aria-label="文字を大きくする" hidden>Aa</button></div>
   </header>
   <main id="main" tabindex="-1"></main>
   <nav class="tabs" id="tabs" aria-label="メニュー" hidden>
@@ -1115,8 +1128,7 @@ function renderRegister(){
         <h1 id="rh">考え方で、\n人と出会う。</h1>
         <p>社会のことを考えたい人、もう動いている人、ただ気になっている人。答えのない問いに向き合うと、思いがけない人とつながります。</p>
         <button class="btn" id="startReg">はじめる <span class="ar">→</span></button></div>
-      <button class="rowlink" id="trySim"><div><b>登録せずに、問いをひとつ体験する</b><small>「市民会議の席で」から始まる6つの場面</small></div><span class="ar">→</span></button>
-      <button class="rowlink" id="demoBtn"><div><b>記録がたまった状態で見る</b><small>デモ用の見本データで、すべての画面を見られます</small></div><span class="ar">→</span></button>
+      <p class="quiet">先に見てみる：<button class="link" id="trySim">登録せずに体験</button><span aria-hidden="true">／</span><button class="link" id="demoBtn">見本のデータで見る</button></p>
     </section>`;
     $("#startReg").onclick = () => { regStep = 0; renderRegister(); };
     $("#trySim").onclick = () => startSim(0);
@@ -1215,19 +1227,18 @@ function cardHTML(p, back){
       <div>${p.themes.map(t=>`<span class="tg ${sh.includes(t)?"hit":""}">${t}</span>`).join("")}</div>
       ${sh.length ? `<span class="mk o">同じテーマが${sh.length}つ</span>` : `<span class="mk t">ちがうテーマの人</span>`}
       ${lc.length ? `<span class="mk">暮らしの共通点：${lc.join("・")}</span>` : ""}
-      <button class="link more" data-person="${p.id}">この人のページを見る →</button>
+      <span class="tapmore" aria-hidden="true">押すとくわしく</span>
     </div></article>`;
 }
 function renderExplore(){
   const blocked = matchBlocked();
   if(blocked){ main.innerHTML = `<section class="screen"><h1>探す</h1>${blocked}</section>`; bindCommon(); return; }
-  const d = deck(), f = S.filter;
+  S.view = "card"; const d = deck(), f = S.filter;
   main.innerHTML = `
   <section class="screen ${S.view === "card" ? "fit" : ""}" aria-labelledby="eh">
     <h1 id="eh">探す</h1>
     <div class="bar">
       <div class="seg" role="group" aria-label="表示する人をしぼる"><button data-f="all" aria-pressed="${f==="all"}">みんな</button><button data-f="same" aria-pressed="${f==="same"}">同じテーマ</button><button data-f="diff" aria-pressed="${f==="diff"}">ちがうテーマ</button></div>
-      <div class="seg vt" role="group" aria-label="表示のしかた"><button data-v="card" aria-pressed="${S.view==="card"}">カード</button><button data-v="list" aria-pressed="${S.view==="list"}">一覧</button></div>
     </div>
     ${S.view === "card" ? cardStage(d) : listView()}
   </section>`;
@@ -1261,14 +1272,15 @@ function bindCard(){
   const stage = $("#stage"); if(!stage) return;
   const card = stage.querySelector(".card:not(.back)");
   main.querySelectorAll(".act").forEach(b => b.onclick = () => fling(card, b.dataset.a));
-  card.onkeydown = e => { const m = {ArrowRight:"same",ArrowUp:"interest",ArrowLeft:"skip"}[e.key]; if(m){ e.preventDefault(); fling(card, m); } };
+  card.onkeydown = e => { if(e.key === "Enter"){ e.preventDefault(); openPerson(+card.dataset.id); return; } const m = {ArrowRight:"same",ArrowUp:"interest",ArrowLeft:"skip"}[e.key]; if(m){ e.preventDefault(); fling(card, m); } };
   let sx, sy, dx = 0, dy = 0, drag = false; const st = card.querySelectorAll(".stamp");
   card.onpointerdown = e => { drag = true; sx = e.clientX; sy = e.clientY; card.setPointerCapture(e.pointerId); card.classList.remove("anim"); };
   card.onpointermove = e => { if(!drag) return; dx = e.clientX - sx; dy = e.clientY - sy;
     card.style.transform = `translate(${dx}px,${dy}px) rotate(${dx/18}deg)`;
     const up = dy < -40 && Math.abs(dy) > Math.abs(dx);
     st[0].style.opacity = !up && dx > 0 ? Math.min(dx/100,1) : 0; st[1].style.opacity = up ? Math.min(-dy/100,1) : 0; st[2].style.opacity = !up && dx < 0 ? Math.min(-dx/100,1) : 0; };
-  card.onpointerup = card.onpointercancel = () => { if(!drag) return; drag = false;
+  card.onpointerup = card.onpointercancel = e => { if(!drag) return; drag = false;
+    if(e.type === "pointerup" && Math.abs(dx) < 6 && Math.abs(dy) < 6){ card.style.transform = ""; openPerson(+card.dataset.id); return; }
     const up = dy < -100 && Math.abs(dy) > Math.abs(dx);
     if(up) fling(card,"interest"); else if(dx > 100) fling(card,"same"); else if(dx < -100) fling(card,"skip");
     else { card.classList.add("anim"); card.style.transform = ""; st.forEach(s => s.style.opacity = 0); }
@@ -1471,7 +1483,7 @@ function pStory(c){
   return `${run.line === 0 ? `<h2 class="kicker fadein">${esc(c.kicker)}</h2>` : ""}
     ${shown.map((l,i)=>`<p class="storyline ${i<run.line?"old":"fadein"}">${esc(l)}</p>`).join("")}
     ${run.line === 0 ? credit(c.theme) : ""}
-    <div class="srow"><button class="sbtn ghost" id="allLines">ぜんぶ読む</button><button class="sbtn" id="nextLine" data-focus>${run.line < c.lines.length-1 ? "つづき" : "どうする？"} <span>→</span></button></div>`;
+    <div class="srow"><span class="muted" style="font-size:.8em">画面を押しても進みます</span><button class="sbtn" id="nextLine" data-focus>${run.line < c.lines.length-1 ? "つづき" : "どうする？"} <span>→</span></button></div>`;
 }
 /* --- 話ごとの選び方 --- */
 function chooseBody(c, d){
@@ -1528,11 +1540,12 @@ function pReason(c, a){
   const order = a.reasons || [];
   return `<h2 class="q" data-focus tabindex="-1">その行動を選んだ理由を、\n大事な順に3つまで。</h2>
     <div class="rank" role="group" aria-label="理由">${c.reasons.map((r,i)=>{ const k = order.indexOf(i); return `<button data-r="${i}" ${k>=0?`data-rank="${k+1}"`:""} aria-pressed="${k>=0}" aria-label="${esc(r.label)}${k>=0?`（${k+1}番目）`:""}"><i>${k>=0?k+1:""}</i>${esc(r.label)}</button>`; }).join("")}</div>
-    <label for="reasonTxt" style="font-weight:700">自分の言葉で（書かなくても進めます）</label>
+    <details class="fold" ${a.reasonText ? "open" : ""}><summary>ひとこと書き添える・迷った度合い</summary>
+    <label for="reasonTxt" class="sr">自分の言葉で</label>
     <textarea id="reasonTxt" maxlength="200" placeholder="例：子どもたちの将来を考えると…">${esc(a.reasonText||"")}</textarea>
     <div class="hes"><label for="hes" style="font-weight:700">決めるまで、どれくらい迷いましたか</label>
       <input type="range" id="hes" min="0" max="4" step="1" value="${a.hesit ?? 1}" aria-valuetext="${HES[a.hesit ?? 1]}">
-      <div class="ends"><span>すぐ</span><output id="hesOut">${HES[a.hesit ?? 1]}</output><span>決めきれない</span></div></div>
+      <div class="ends"><span>すぐ</span><output id="hesOut">${HES[a.hesit ?? 1]}</output><span>決めきれない</span></div></div></details>
     <div class="srow"><span></span><button class="sbtn" id="toNext">${c.cond ? "次へ" : "ほかの人は？"} <span>→</span></button></div>`;
 }
 function pCond(c, a){
@@ -1542,7 +1555,7 @@ function pCond(c, a){
     <h2 class="q">${esc(c.cond.q)}</h2>
     <div class="yn" role="group" aria-label="判断を変えるか"><button data-yn="keep" aria-pressed="${m==="keep"}">変えない</button><button data-yn="change" aria-pressed="${m==="change"}">変える</button></div>
     <div class="copts" ${m==="change"?"":"hidden"} role="group" aria-label="どう変えるか">${c.cond.opts.slice(1).map((o,i)=>`<button data-k="${i+1}" aria-pressed="${a.cond===i+1}">${esc(o)}</button>`).join("")}</div>
-    <div class="srow"><button class="sbtn ghost" id="skipCond">答えずに進む</button><button class="sbtn" id="toOthers" ${a.cond===undefined?"disabled":""}>ほかの人は？ <span>→</span></button></div>`;
+    <div class="srow"><span></span><button class="sbtn" id="toOthers" ${a.cond===undefined?"disabled":""}>ほかの人は？ <span>→</span></button></div>`;
 }
 function matrixSVG(dist, mine){
   let dots = "", k = 0;
@@ -1556,23 +1569,22 @@ function pOthers(c, a){
   const dv = diffIdx.length ? c.views[diffIdx[(c.id + run.idx) % diffIdx.length]] : "";
   const last = run.single || run.idx >= CASES.length - 1;
   return `<h2 class="q" data-focus tabindex="-1">100人がこの場にいたら。</h2>
-    <p class="muted" style="margin:0;font-size:.84em"><span class="sample" style="color:var(--s-accent)">見本</span>　回答${c.n}人分を100人に直しています。公開するときは本物の回答だけで数え、回答が少ないうちは出しません。</p>
+    <p class="muted" style="margin:0;font-size:.8em"><span class="sample" style="color:var(--s-accent)">見本</span>　回答${c.n}人分を100人に直した図です。</p>
     <div class="matrix" style="color:var(--s-fg)">${matrixSVG(c.dist, mine)}</div>
     <div class="legend2">${[...c.opts,"その他"].map((o,i)=>`<div class="${i===mine?"you":""}"><i style="background:${OPT_COLORS[i]}">${LT[i]}</i><span>${i===mine?"あなた　":""}${esc(o)}</span><b>${c.dist[i]}%</b></div>`).join("")}</div>
     <p class="muted" style="margin:0">多いほうが正しい、ということはありません。</p>
     <div class="swapcall"><span class="steplab">立場をかえて、もう一度</span><b>${esc(c.roles.map(r=>r[0]).join("、"))}。</b><span>この人たちだったら、あなたは同じ行動を選びますか。</span>
       <button class="sbtn" id="toSwap">${a.roles && Object.keys(a.roles).length ? "もう一度、立場をかえる" : "立場をかえて選ぶ"} <span aria-hidden="true">⇄</span></button></div>
-    <span class="steplab">匿名で寄せられた理由</span>
-    ${c.voices.map(v=>`<p class="voice">${esc(v)}</p>`).join("")}
-    ${dv ? `<span class="steplab">あなたとはちがう考え</span><p class="voice" style="border-color:#2BBF9E">${esc(dv)}</p>` : ""}
-    <span class="steplab">知っておきたい事実</span>
     ${c.safety ? `<p class="safetynote"><b>安全のために</b>　${esc(c.safety)}</p>` : ""}
-    <p style="margin:0">${esc(c.facts)}</p>
-    <div class="srcs">${c.src.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">出典：${esc(n)}（外部サイト）</a>`).join("")}</div>
-    ${credit(c.theme)}
-    <span class="steplab">ここから動く</span>
-    <div class="chiprow">${c.acts2.map(x=>`<button class="schip" data-join="${esc(x)}" aria-pressed="${S.joined.some(j=>j.name===x)}">${esc(x)}に関心がある</button>`).join("")}<button class="schip" id="toRoom">対話ルーム「${esc(c.room)}」へ</button></div>
-    <div class="srow"><span class="muted" style="font-size:.84em">${Object.keys(S.sim.answers).length} / ${CASES.length} 場面に回答</span>
+    ${dv ? `<p class="voice" style="border-color:#2BBF9E"><span class="steplab" style="display:block">あなたとはちがう考え</span>${esc(dv)}</p>` : ""}
+    <details class="fold"><summary>みんなの声</summary>${c.voices.map(v=>`<p class="voice">${esc(v)}</p>`).join("")}</details>
+    <details class="fold"><summary>知っておきたい事実と出典</summary>
+      <p style="margin:0">${esc(c.facts)}</p>
+      <div class="srcs">${c.src.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">出典：${esc(n)}（外部サイト）</a>`).join("")}</div>
+      ${credit(c.theme)}</details>
+    <details class="fold"><summary>ここから動く（活動・対話ルーム）</summary>
+    <div class="chiprow">${c.acts2.map(x=>`<button class="schip" data-join="${esc(x)}" aria-pressed="${S.joined.some(j=>j.name===x)}">${esc(x)}に関心がある</button>`).join("")}<button class="schip" id="toRoom">対話ルーム「${esc(c.room)}」へ</button></div></details>
+    <div class="srow"><span class="muted" style="font-size:.84em">${Object.keys(S.sim.answers).length} / ${CASES.length}</span>
       <button class="sbtn" id="nextCase">${last ? (run.single ? "おわる" : "まとめを見る") : "次の場面へ"} <span>→</span></button></div>`;
 }
 function pSwap(c, a){
@@ -1597,7 +1609,8 @@ function pSwapSum(c, a){
 }
 function bindSim(c){
   const q = s => simEl.querySelector(s), qa = s => simEl.querySelectorAll(s);
-  if(run.phase === "story"){ q("#nextLine").onclick = advanceStory; q("#allLines").onclick = () => { run.line = c.lines.length - 1; renderSim(); }; }
+  if(run.phase === "story"){ q("#nextLine").onclick = e => { e.stopPropagation(); advanceStory(); };
+    simEl.querySelector(".panel").onclick = e => { if(e.target.closest("a,button")) return; advanceStory(); }; }
   if(run.phase === "choose"){
     const d = run.draft;
     const refresh = () => { q("#chooseBody").innerHTML = chooseBody(c, d); bindChoose(); q("#confirmChoice").disabled = d.choice === null || d.choice === undefined; q("#otherT").setAttribute("aria-pressed", String(d.choice === -1)); q("#otherBox").hidden = d.choice !== -1; simEl.dataset.v = d.choice >= 0 ? d.choice : ""; };
@@ -1641,7 +1654,7 @@ function bindSim(c){
     qa("[data-yn]").forEach(b => b.onclick = () => { run.condMode = b.dataset.yn; if(b.dataset.yn === "keep"){ ans.cond = 0; } else if(!(ans.cond > 0)){ delete ans.cond; } save(); renderSim(); });
     qa("[data-k]").forEach(b => b.onclick = () => { ans.cond = +b.dataset.k; save(); renderSim(); });
     q("#toOthers").onclick = () => { run.phase = "others"; renderSim(); };
-    q("#skipCond").onclick = () => { delete ans.cond; save(); run.phase = "others"; renderSim(); };
+
   }
   if(run.phase === "others"){
     qa("[data-join]").forEach(b => b.onclick = () => joinActivity(b.dataset.join, b));
@@ -1774,8 +1787,8 @@ function personHTML({p,f}, type){
       <dt>最初のひとこと</dt><dd class="op">${esc(T.opener)}</dd>
     </dl>
     <div class="pacts">${done ? `<span class="muted" style="font-weight:700">${S.matches[p.id] ? "マッチング成立" : "いいね済み"}</span>` :
-      `<button class="same" data-like="same" data-id="${p.id}">同じ活動でいいね</button><button class="interest" data-like="interest" data-id="${p.id}">興味ありでいいね</button>`}
-      <button class="blk" data-pg="${p.id}">ページを見る</button><button class="blk" data-block="${p.id}">ブロック・通報</button></div>
+      `<button class="${type === "discovery" ? "interest" : "same"}" data-like="${type === "discovery" ? "interest" : "same"}" data-id="${p.id}">つながりたい</button>`}
+      <button class="blk" data-pg="${p.id}">ページを見る</button></div>
   </article>`;
 }
 function netSVG(M){
@@ -1795,7 +1808,7 @@ function pResult(){
     <div class="flower">${flowerSVG(v)}</div>
     <p style="margin:0">${top.length ? `あなたの回答には「${top.map(k=>STYLE_TXT[k]).join("」「")}」という向き合い方がよく出てきました。性格の診断ではなく、今週のあなたの記録です。` : "理由を選ぶと、ここに判断の軸が描かれます。"}</p>
     <p class="muted" style="margin:0;font-size:.84em">死刑制度の場面は、判断の軸にもマッチングにも含めていません。</p>
-    <span class="steplab">あなたの言葉から拾ったキーワード</span>
+    <details class="fold"><summary>キーワードと公開の設定</summary>
     <p class="muted" style="margin:0;font-size:.86em">自由記述と理由から拾った言葉です。人物像を決めつけるものではありません。違っていたら外したり足したりしてください。マッチングには、ここに残した言葉だけを使います。</p>
     <div class="tagedit">${S.sim.tags.map((x,i)=>`<span>${esc(x)}<button data-rmtag="${i}" aria-label="${esc(x)}を外す">×</button></span>`).join("") || `<span class="muted">まだありません</span>`}</div>
     <div class="addtag"><label class="sr" for="newTag">キーワードを足す</label><input type="text" id="newTag" maxlength="12" placeholder="キーワードを足す"><button class="sbtn ghost" id="addTag">足す</button></div>
@@ -1805,7 +1818,7 @@ function pResult(){
       <label><input type="checkbox" id="useMatch" ${S.set.useForMatch?"checked":""}><span>回答をマッチングに使う<br><span class="muted" style="font-size:.85em">見せる範囲とは別の設定です。いつでも止められます。</span></span></label>
       <label><input type="checkbox" id="diffTalk" ${S.set.dialogueDiff?"checked":""}><span>ちがう考えの人とも話してみたい（発見の出会い）</span></label>
       <label><input type="checkbox" id="lifeMix" ${S.set.lifestyle?"checked":""}><span>趣味や暮らしの共通点も組み合わせる（総合マッチング）</span></label>
-    </div>
+    </div></details>
     <span class="steplab">出会えそうな人　<span class="sample" style="color:var(--s-accent)">見本の登録者</span></span>
     ${!S.me ? `<p style="margin:0">登録すると、出会えそうな人の表示、回答の保存、対話、活動への参加ができます。</p><button class="sbtn" id="regNow">登録して、出会えそうな人を見る</button>` :
       isMinor() ? `<p style="margin:0">18歳未満の方は、マッチングを使えません。判断の軸とじぶんのページは使えます。</p>` :
@@ -2009,7 +2022,7 @@ function pathTo(id, vis){
   return ["あなた", ...out.map(x => byId(x).name)];
 }
 function renderGraph(){
-  if(!S.mapShow) S.mapShow = {match:true, liked:true, likedme:true, beyond:true};
+  S.mapShow = {match:true, liked:true, likedme:true, beyond:true};
   if(!S.expanded) S.expanded = [];
   const {vis, exp} = mapModel();
   const show = id => { const r = vis.get(id).rel; return r === "match" ? S.mapShow.match : r === "liked" ? S.mapShow.liked : r === "likedme" ? S.mapShow.likedme : S.mapShow.beyond; };
@@ -2068,11 +2081,10 @@ function renderGraph(){
   const chip = (k, label, n, col) => `<button class="chip" data-show="${k}" aria-pressed="${S.mapShow[k]}" style="${S.mapShow[k]?`background:${col};border-color:${col};color:${k==="beyond"?"#fff":"#1E2A4A"}`:""}">${label}　${n}</button>`;
   main.innerHTML = `
   <section class="screen" aria-labelledby="gh">
-    <div><span class="eyebrow">CONNECTION MAP</span><h1 id="gh">つながりの地図</h1>
-      <p class="lead">関心のある社会問題ごとに、色で区切っています。人の「＋」を押すと、その人の先のつながりが広がります。</p></div>
-    <div class="chips" role="group" aria-label="表示するつながり">${chip("match","マッチ",counts.match,"#FC6203")}${chip("liked","いいねした",counts.liked,"#E0701A")}${chip("likedme","いいねをくれた",counts.likedme,"#0E7C66")}${chip("beyond","友達の先",counts.beyond,"#3A4767")}</div>
+    <div><h1 id="gh">つながりの地図</h1>
+      <p class="lead">マッチ ${counts.match}人・いいねした ${counts.liked}人・いいねをくれた ${counts.likedme}人・その先 ${counts.beyond}人。「＋」のついた人を押すと、その先へ広がります。</p></div>
     <div class="maptools ${mobile ? "is-mobile" : ""}"><button class="mini zoom" id="zOut" aria-label="縮小">−</button><span class="note zoom" style="min-width:3.5em;text-align:center">${Math.round(z*100)}%</span><button class="mini zoom" id="zIn" aria-label="拡大">＋</button>
-      <span style="flex:1"></span><button class="mini" id="expAll">ぜんぶ広げる</button><button class="mini" id="expReset">最初にもどす</button></div>
+      <span style="flex:1"></span><button class="link" id="expAll">ぜんぶ広げる</button><button class="link" id="expReset">もとに戻す</button></div>
     <div class="mapwrap ${mobile ? "is-mobile" : ""}" id="mapwrap"><svg viewBox="0 0 ${W} ${H}" ${mobile ? 'style="width:100%;height:auto"' : `width="${W*z}" height="${H*z}"`} role="group" aria-label="社会問題の関心ごとに色分けした、あなたのつながりの地図">${zones}${edges}${labels}${nodes}</svg></div>
     <div class="maplegend" aria-hidden="true"><span><i style="border-top:4px solid #FC6203"></i>マッチ</span><span><i style="border-top:2px dashed #FC6203"></i>いいねした</span><span><i style="border-top:2px dashed #0E7C66"></i>いいねをくれた</span><span><i style="border-top:2px solid #3A4767"></i>友達どうし</span><span><b>＋</b>まだ先がある</span></div>
     <div id="sheet">${sheetHTML(S.sel, vis, exp)}</div>
