@@ -309,7 +309,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--o)}
 .composer{position:sticky;bottom:0;display:flex;gap:8px;align-items:flex-end;background:var(--bg);padding-top:10px}
 .composer textarea{min-height:52px;flex:1;border-radius:26px;padding:12px 16px}
 .composer .btn{min-height:52px;padding:0 18px}
-.mrow{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center;padding:14px 0;border:0;border-bottom:1px solid var(--line);background:transparent;cursor:pointer;text-align:left;width:100%}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border:0;border-bottom:1px solid var(--line);background:transparent;cursor:pointer;text-align:left;width:100%}
 .mrow div{min-width:0}
 .mrow small{display:block;color:var(--ink-2);font-size:.84em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mrow time{font-size:.76em;color:var(--ink-2);font-weight:700}
@@ -408,6 +408,8 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--o)}
 @keyframes toastIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
 
 /* ---------- シンプルにする部品 ---------- */
+.wordpick .undecided{flex-basis:100%;text-align:left;font-size:1.05em;color:var(--ink-2);border-top:1px dashed var(--line);margin-top:6px;padding-top:12px}
+.wordpick .undecided[aria-pressed="true"]{color:var(--o-deep)}
 .quiet{margin:0;font-size:.9em;color:var(--ink-2);display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
 .quiet .link{min-height:40px}
 .tapmore{align-self:flex-start;font-size:.78em;font-weight:700;color:var(--ink-2);border:1.5px solid var(--line);border-radius:999px;padding:2px 10px}
@@ -481,7 +483,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--o)}
   .counts .big-num{font-size:2.2em}
   .timeline li{grid-template-columns:3.4em 1fr;gap:10px}
   .stp{flex-basis:84px;height:84px;font-size:.64em}
-  .mrow{grid-template-columns:48px 1fr auto;gap:12px}
+  .mrow{grid-template-columns:minmax(0,1fr) auto;gap:12px}
   .mrow .av,.lrow .av{width:48px;height:48px;font-size:1.2em}
   .lrow{grid-template-columns:48px 1fr}
   .composer textarea{min-height:48px}
@@ -743,7 +745,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--o)}
 .mt button{flex:1;min-height:52px;border:0;background:transparent;color:var(--s-muted);font-family:var(--f-head);font-weight:900;cursor:pointer;border-bottom:4px solid transparent;font-size:1em}
 .mt button[aria-selected="true"]{color:var(--s-fg);border-bottom-color:var(--o)}
 .person{display:flex;flex-direction:column;gap:12px;padding:16px 0;border-bottom:1px solid var(--s-line)}
-.person .ph{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center}
+.person .ph{display:grid;grid-template-columns:1fr;gap:12px;align-items:center}
 .person .ph div{min-width:0}
 .person .two-fl{color:var(--s-fg)}
 .person .two-fl svg{display:block;width:100%;max-width:260px;height:auto;margin:0 auto}
@@ -856,6 +858,8 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--o)}
 /* =========================================================
    見本データ（実在の人物・実際の回答ではありません）
    ========================================================= */
+const UNDECIDED = "まだ決まっていない";
+const thCountText = th => th.includes(UNDECIDED) ? "これから見つけていきましょう。あとからいつでも変えられます" : `${th.length}つ選んでいます`;
 const THEMES = ["環境・気候","教育","子ども・若者","貧困・格差","地域づくり","食と農","ジェンダー","難民・移民","福祉・障害","平和・人権","防災","動物","国際協力"];
 const STATUS = ["活動している","これから活動したい","関心がある"];
 const STATUS_SUB = ["もう何かに取り組んでいる","やりたいことが見えてきた","まだ気になっている段階"];
@@ -1058,7 +1062,8 @@ const main = $("#main");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const tone = p => ["l","o","t"][p.id % 3];
 const TONE_HEX = {o:"#FC6203", t:"#2BBF9E", l:"#FFD23F"};
-const avatar = (p, me) => me ? `<div class="av me" aria-hidden="true">${esc(S.me.name[0])}</div>` : `<div class="av ${tone(p)}" aria-hidden="true">${esc(p.name[0])}</div>`;
+const avatar = () => "";
+const bigAvatar = (p, me) => me ? `<div class="av me" aria-hidden="true">${esc(S.me.name[0])}</div>` : `<div class="av ${tone(p)}" aria-hidden="true">${esc(p.name[0])}</div>`;
 const byId = id => PEOPLE.find(p => p.id === +id);
 const caseById = id => CASES.find(c => c.id === +id);
 const alive = () => PEOPLE.filter(p => !S.blocked.includes(p.id));
@@ -1114,8 +1119,12 @@ const REG = [
   bind:d => main.querySelectorAll("[data-st]").forEach(b => b.onclick = () => { d.status = +b.dataset.st; main.querySelectorAll("[data-st]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); }),
   read:() => null},
  {q:"気になっている\nテーマに触れてください。", sub:"いくつでも。触れた言葉がオレンジになります。",
-  html:d => `<div class="wordpick" role="group" aria-label="関心のあるテーマ">${THEMES.map(t=>`<button data-th="${esc(t)}" aria-pressed="${d.themes.includes(t)}">${esc(t)}</button>`).join("")}</div><p class="note" id="thCount">${d.themes.length}つ選んでいます</p>`,
-  bind:d => main.querySelectorAll("[data-th]").forEach(b => b.onclick = () => { d.themes = toggleIn(d.themes, b.dataset.th); b.setAttribute("aria-pressed", String(d.themes.includes(b.dataset.th))); $("#thCount").textContent = `${d.themes.length}つ選んでいます`; }),
+  html:d => `<div class="wordpick" role="group" aria-label="関心のあるテーマ">${THEMES.map(t=>`<button data-th="${esc(t)}" aria-pressed="${d.themes.includes(t)}">${esc(t)}</button>`).join("")}<button class="undecided" data-th="${UNDECIDED}" aria-pressed="${d.themes.includes(UNDECIDED)}">${UNDECIDED}</button></div><p class="note" id="thCount">${thCountText(d.themes)}</p>`,
+  bind:d => main.querySelectorAll("[data-th]").forEach(b => b.onclick = () => { const t = b.dataset.th;
+    if(t === UNDECIDED) d.themes = d.themes.includes(UNDECIDED) ? [] : [UNDECIDED];
+    else d.themes = toggleIn(d.themes.filter(x => x !== UNDECIDED), t);
+    main.querySelectorAll("[data-th]").forEach(x => x.setAttribute("aria-pressed", String(d.themes.includes(x.dataset.th))));
+    $("#thCount").textContent = thCountText(d.themes); }),
   read:d => d.themes.length ? null : "テーマを1つ以上選んでください"},
  {q:"いま、やっていること。\nやってみたいこと。",
   html:d => `<div class="field"><label for="f-doing" class="sr">やっていること・やりたいこと</label><textarea id="f-doing" maxlength="120" placeholder="例：里山で子どもと大人が過ごせる場をつくっています">${esc(d.doing)}</textarea><span class="hint">120文字まで。まだ何もしていなければ、気になっていることを。</span></div>
@@ -1339,7 +1348,7 @@ function showMatch(p){
   const ov = document.createElement("div"); ov.className = "overlay"; ov.setAttribute("role","dialog"); ov.setAttribute("aria-modal","true"); ov.setAttribute("aria-labelledby","ovh");
   const f = S.sim.done ? profileOf(p) : null;
   ov.innerHTML = `<div class="ov-inner">
-    <div class="pair" aria-hidden="true">${avatar(null,true)}${avatar(p)}</div>
+    <div class="pair" aria-hidden="true">${bigAvatar(null,true)}${bigAvatar(p)}</div>
     <h2 id="ovh">つながった。</h2>
     <p>${esc(p.name)}さんと、お互いにいいねしました。${esc(p.name)}さんにも通知が届いています。</p>
     ${f && f.commonAx.length ? `<p style="font-weight:400">二人とも「${f.commonAx.map(k=>AXL[k]).join("」「")}」を大切にしています。</p>` : ""}
@@ -2105,10 +2114,9 @@ function renderGraph(){
     const name = isMe ? S.me.name : p.name, sub = isMe ? "わたし" : (v.hop >= 3 ? `${v.hop - 1}つ先の友達` : REL[v.rel].label);
     return `<g class="mnode${sel?" sel":""}" data-n="${key}" tabindex="0" role="button" transform="translate(${P.x} ${P.y})" aria-label="${esc(name)}（${sub}）">
       <rect width="${card.w}" height="${card.h}" rx="5" fill="${fill}" stroke="${sel ? "#0E7C66" : "#1E2A4A"}" stroke-width="${sel ? 4 : 1.6}" ${faded ? 'stroke-dasharray="4 3"' : ""}/>
-      <circle cx="28" cy="33" r="18" fill="${circ}" ${faded ? 'opacity=".75"' : ""}/>
-      <text x="28" y="39.5" text-anchor="middle" font-size="17" font-weight="900" fill="${isMe ? "#FC6203" : "#1E2A4A"}">${esc(name[0])}</text>
-      <text x="54" y="29" font-size="14" font-weight="800" fill="${tc}">${esc(name.length > 5 ? name.slice(0,5) + "…" : name)}</text>
-      <text x="54" y="47" font-size="10.5" font-weight="700" fill="${sc}">${esc(sub)}</text>
+      <rect x="0" y="0" width="6" height="${card.h}" rx="2" fill="${circ}" ${faded ? 'opacity=".75"' : ""}/>
+      <text x="18" y="29" font-size="15" font-weight="800" fill="${tc}">${esc(name.length > 7 ? name.slice(0,7) + "…" : name)}</text>
+      <text x="18" y="48" font-size="10.5" font-weight="700" fill="${sc}">${esc(sub)}</text>
       ${isMe ? `<g><circle cx="0" cy="0" r="14" fill="#1E2A4A"/><text x="0" y="5" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">私</text></g>` : ""}
       ${more ? `<g><circle cx="${card.w}" cy="${card.h/2}" r="11" fill="#1E2A4A"/><text x="${card.w}" y="${card.h/2 + 5}" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">+</text></g>` : ""}
     </g>`; };
