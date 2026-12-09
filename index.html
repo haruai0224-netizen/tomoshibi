@@ -713,6 +713,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--o)}
 .hw,.gw{fill:#262634}
 .sim[data-v="0"] .hw.a,.sim[data-v="1"] .hw,.sim[data-v="3"] .gw,.sim[data-v="2"] .hw.b{fill:#FFC46B}
 .link1,.radio,.crane,.birds,.bld,.flags,.smog,.steam,.shield,.night{opacity:0}
+.sim[data-theme="minamata"][data-v="1"] .smoke{opacity:0}
 .sim[data-v="1"] .link1,.sim[data-v="2"] .radio{opacity:.9}
 .sim[data-cond="1"] .night{opacity:.45}
 .sim[data-v="0"] .crane,.sim[data-v="0"] .smog{opacity:1}
@@ -864,33 +865,33 @@ const AXL = {fair:"公平性",indiv:"一人ひとりの事情",safety:"安全性
 
 const PEOPLE = [
  {id:1,name:"みなみ",area:"東京都",status:0,themes:["環境・気候","地域づくり"],doing:"商店街で量り売りの日を月1回開いています。プラごみを減らしたい。",seeking:["仲間","協業・コラボ"],likesYou:true,ig:"@minami_zerowaste",line:"minami-eco",
-  life:["料理","カフェめぐり","朝型"],skills:["企画・運営","SNSで発信"],want:["イベントを開きたい","発信したい"],sim:{ax:{long:2,future:2,feasible:1,dialogue:1},acts:{2:1,3:2,4:3,5:4},talk:true,open:"開発の話では、雇用より森を残したい気持ちが強いです。でも反対するだけでは前に進まないとも思っています。"}},
+  life:["料理","カフェめぐり","朝型"],skills:["企画・運営","SNSで発信"],want:["イベントを開きたい","発信したい"],sim:{ax:{long:2,future:2,feasible:1,dialogue:1},acts:{2:1,3:2,4:3,5:4,7:4},talk:true,open:"開発の話では、雇用より森を残したい気持ちが強いです。でも反対するだけでは前に進まないとも思っています。"}},
  {id:2,name:"ケンタ",area:"大阪府",status:1,themes:["教育","子ども・若者"],doing:"学習支援のNPOに入りたくて情報を集めています。大学3年。",seeking:["相談相手","情報交換"],likesYou:false,later:true,ig:"@kenta_edu",line:"kenta0412",
-  life:["ゲーム","スポーツ","夜型"],skills:["調べもの","文章を書く"],want:["学び合いたい"],sim:{ax:{fair:2,speed:1,feasible:2},acts:{2:0,3:0,4:2,5:2},talk:false,open:"地元に仕事がないと若い人は残れない。だから開発を進める方を選びました。"}},
+  life:["ゲーム","スポーツ","夜型"],skills:["調べもの","文章を書く"],want:["学び合いたい"],sim:{ax:{fair:2,speed:1,feasible:2},acts:{2:0,3:0,4:2,5:2,7:0},talk:false,open:"地元に仕事がないと若い人は残れない。だから開発を進める方を選びました。"}},
  {id:3,name:"あやね",area:"福岡県",status:0,themes:["ジェンダー","平和・人権"],doing:"高校生向けに生理の貧困についての出張授業をしています。",seeking:["協業・コラボ","手伝ってくれる人"],likesYou:true,ig:"@ayane_voice",line:"ayane-v",
-  life:["読書","映画・ドラマ","夜型"],skills:["人前で話す","文章を書く"],want:["発信したい","仕組みをつくりたい"],sim:{ax:{indiv:3,fair:2,dialogue:1},acts:{2:3,3:3,4:0,5:0},talk:true,open:null}},
+  life:["読書","映画・ドラマ","夜型"],skills:["人前で話す","文章を書く"],want:["発信したい","仕組みをつくりたい"],sim:{ax:{indiv:3,fair:2,dialogue:1},acts:{2:3,3:3,4:0,5:0,7:4},talk:true,open:null}},
  {id:4,name:"たけし",area:"長野県",status:0,themes:["食と農","地域づくり","環境・気候"],doing:"耕作放棄地を借りて、週末だけの田んぼ体験をやっています。",seeking:["仲間","手伝ってくれる人"],likesYou:true,ig:"@takeshi_tanbo",line:"takeshi-farm",
-  life:["アウトドア","料理","朝型"],skills:["体を動かす作業","料理"],want:["現場で手を動かしたい"],sim:{ax:{feasible:3,long:2,future:1},acts:{2:1,3:2,4:1,5:2},talk:false,open:"水は農業に回すべきだと考えました。食べるものがなくなれば、暮らしも守れないからです。"}},
+  life:["アウトドア","料理","朝型"],skills:["体を動かす作業","料理"],want:["現場で手を動かしたい"],sim:{ax:{feasible:3,long:2,future:1},acts:{2:1,3:2,4:1,5:2,7:3},talk:false,open:"水は農業に回すべきだと考えました。食べるものがなくなれば、暮らしも守れないからです。"}},
  {id:5,name:"リン",area:"神奈川県",status:2,themes:["難民・移民","国際協力"],doing:"ベトナム出身。日本で暮らす外国ルーツの子の居場所に関心があります。",seeking:["情報交換","仲間"],likesYou:false,later:true,ig:"@lin_bridge",line:"lin-bridge",
-  life:["料理","旅行","音楽"],skills:["語学","写真・動画"],want:["学び合いたい","誰かを手伝いたい"],sim:{ax:{indiv:2,dialogue:3,fair:1},acts:{2:2,3:3,4:4,5:4},talk:true,open:"育った国では、まず家族の安否を確かめるのが当たり前でした。日本の感覚とのちがいが面白いです。"}},
+  life:["料理","旅行","音楽"],skills:["語学","写真・動画"],want:["学び合いたい","誰かを手伝いたい"],sim:{ax:{indiv:2,dialogue:3,fair:1},acts:{2:2,3:3,4:4,5:4,7:4},talk:true,open:"育った国では、まず家族の安否を確かめるのが当たり前でした。日本の感覚とのちがいが面白いです。"}},
  {id:6,name:"さくら",area:"宮城県",status:0,themes:["防災","子ども・若者"],doing:"子ども向けの防災キャンプを企画しています。震災の経験を伝えたい。",seeking:["協業・コラボ","相談相手"],likesYou:true,ig:"@sakura_bousai",line:"sakura-camp",
-  life:["アウトドア","子育て中"],skills:["企画・運営","人前で話す"],want:["イベントを開きたい","仕組みをつくりたい"],sim:{ax:{safety:3,speed:2,future:1},acts:{2:3,3:3,4:0,5:3},talk:true,open:null}},
+  life:["アウトドア","子育て中"],skills:["企画・運営","人前で話す"],want:["イベントを開きたい","仕組みをつくりたい"],sim:{ax:{safety:3,speed:2,future:1},acts:{2:3,3:3,4:0,5:3,7:1},talk:true,open:null}},
  {id:7,name:"ゆうと",area:"京都府",status:1,themes:["福祉・障害","教育"],doing:"手話を勉強中。聞こえない人と一緒にできるイベントを作りたい。",seeking:["仲間","相談相手"],likesYou:false,ig:"@yuto_shuwa",line:"yuto-hands",
-  life:["音楽","手しごと"],skills:["語学","人前で話す"],want:["学び合いたい","誰かを手伝いたい"],sim:{ax:{indiv:3,dialogue:1,fair:1},acts:{2:1,3:2,4:0,5:4},talk:true,open:"障害のある人が避難所で困らないかが、一番気になりました。"}},
+  life:["音楽","手しごと"],skills:["語学","人前で話す"],want:["学び合いたい","誰かを手伝いたい"],sim:{ax:{indiv:3,dialogue:1,fair:1},acts:{2:1,3:2,4:0,5:4,7:4},talk:true,open:"障害のある人が避難所で困らないかが、一番気になりました。"}},
  {id:8,name:"まい",area:"北海道",status:0,themes:["動物","環境・気候"],doing:"保護犬の譲渡会を手伝っています。SNSの発信が得意です。",seeking:["協業・コラボ","情報交換"],likesYou:true,ig:"@mai_wanko",line:"mai-dogs",
-  life:["動物と暮らす","カフェめぐり"],skills:["SNSで発信","写真・動画","デザイン"],want:["発信したい"],sim:{ax:{future:2,long:2,speed:1},acts:{2:1,3:1,4:3,5:0},talk:false,open:"森は一度失うと戻らないので、中止を選びました。"}},
+  life:["動物と暮らす","カフェめぐり"],skills:["SNSで発信","写真・動画","デザイン"],want:["発信したい"],sim:{ax:{future:2,long:2,speed:1},acts:{2:1,3:1,4:3,5:0,7:1},talk:false,open:"森は一度失うと戻らないので、中止を選びました。"}},
  {id:9,name:"そうた",area:"愛知県",status:2,themes:["貧困・格差","子ども・若者"],doing:"会社員。子ども食堂のニュースを見て、何かできないか考えています。",seeking:["情報交換","仲間"],likesYou:false,later:true,ig:"@sota_kodomo",line:"sota-k",
-  life:["スポーツ","映画・ドラマ","子育て中"],skills:["調べもの","企画・運営"],want:["学び合いたい","仕組みをつくりたい"],sim:{ax:{feasible:2,fair:2,dialogue:1},acts:{2:2,3:2,4:2,5:2},talk:true,open:"会社員として、仕事を生むことも社会への貢献だと思っています。"}},
+  life:["スポーツ","映画・ドラマ","子育て中"],skills:["調べもの","企画・運営"],want:["学び合いたい","仕組みをつくりたい"],sim:{ax:{feasible:2,fair:2,dialogue:1},acts:{2:2,3:2,4:2,5:2,7:3},talk:true,open:"会社員として、仕事を生むことも社会への貢献だと思っています。"}},
  {id:10,name:"はるか",area:"広島県",status:0,themes:["平和・人権","国際協力","教育"],doing:"被爆者の方の証言を英語に訳して届けるプロジェクトをしています。",seeking:["手伝ってくれる人","協業・コラボ"],likesYou:true,ig:"@haruka_peace",line:"haruka-p",
-  life:["読書","旅行","音楽"],skills:["語学","文章を書く"],want:["発信したい","学び合いたい"],sim:{ax:{dialogue:3,long:2,future:1},acts:{2:2,3:3,4:4,5:4},talk:true,open:null}},
+  life:["読書","旅行","音楽"],skills:["語学","文章を書く"],want:["発信したい","学び合いたい"],sim:{ax:{dialogue:3,long:2,future:1},acts:{2:2,3:3,4:4,5:4,7:4},talk:true,open:null}},
  {id:11,name:"だいち",area:"沖縄県",status:0,themes:["環境・気候","地域づくり"],doing:"海岸のごみ拾いを毎週日曜に。観光客も参加できる形にしています。",seeking:["仲間","協業・コラボ"],likesYou:false,ig:"@daichi_beach",line:"daichi-umi",
-  life:["アウトドア","スポーツ","朝型"],skills:["体を動かす作業","写真・動画"],want:["現場で手を動かしたい","イベントを開きたい"],sim:{ax:{future:3,long:1,speed:1},acts:{2:1,3:1,4:3,5:0},talk:false,open:"経済の話も大事ですが、海も森も次の世代から借りているものだと思います。"}},
+  life:["アウトドア","スポーツ","朝型"],skills:["体を動かす作業","写真・動画"],want:["現場で手を動かしたい","イベントを開きたい"],sim:{ax:{future:3,long:1,speed:1},acts:{2:1,3:1,4:3,5:0,7:1},talk:false,open:"経済の話も大事ですが、海も森も次の世代から借りているものだと思います。"}},
  {id:12,name:"えみ",area:"埼玉県",status:1,themes:["食と農","貧困・格差"],doing:"フードバンクの仕組みを地元でもつくりたいと思っています。",seeking:["相談相手","手伝ってくれる人"],likesYou:true,ig:"@emi_foodbank",line:"emi-fb",
-  life:["料理","子育て中","手しごと"],skills:["料理","企画・運営"],want:["仕組みをつくりたい","誰かを手伝いたい"],sim:{ax:{fair:2,indiv:2,feasible:1},acts:{2:3,3:2,4:0,5:1},talk:true,open:null}},
+  life:["料理","子育て中","手しごと"],skills:["料理","企画・運営"],want:["仕組みをつくりたい","誰かを手伝いたい"],sim:{ax:{fair:2,indiv:2,feasible:1},acts:{2:3,3:2,4:0,5:1,7:2},talk:true,open:null}},
  {id:13,name:"こうへい",area:"兵庫県",status:2,themes:["福祉・障害","地域づくり"],doing:"介護の仕事をしています。地域の人が集まれる場に興味あり。",seeking:["情報交換"],likesYou:false,later:true,ig:"@kohei_care",line:"kohei-c",
-  life:["料理","映画・ドラマ"],skills:["体を動かす作業","人前で話す"],want:["誰かを手伝いたい"],sim:{ax:{indiv:2,safety:2,feasible:1},acts:{2:0,3:2,4:0,5:1},talk:false,open:"高齢の方の居場所を最優先にしました。毎日の仕事で必要だと感じるからです。"}},
+  life:["料理","映画・ドラマ"],skills:["体を動かす作業","人前で話す"],want:["誰かを手伝いたい"],sim:{ax:{indiv:2,safety:2,feasible:1},acts:{2:0,3:2,4:0,5:1,7:0},talk:false,open:"高齢の方の居場所を最優先にしました。毎日の仕事で必要だと感じるからです。"}},
  {id:14,name:"ナディア",area:"千葉県",status:0,themes:["ジェンダー","難民・移民"],doing:"外国から来た女性のための日本語おしゃべり会を開いています。",seeking:["手伝ってくれる人","仲間"],likesYou:true,ig:"@nadia_talk",line:"nadia-t",
-  life:["料理","旅行","カフェめぐり"],skills:["語学","人前で話す"],want:["学び合いたい","イベントを開きたい"],sim:{ax:{indiv:2,dialogue:2,fair:2},acts:{2:3,3:3,4:4,5:4},talk:true,open:"どんな計画でも、外国から来た人の声が入っているかを確かめたいです。"}}
+  life:["料理","旅行","カフェめぐり"],skills:["語学","人前で話す"],want:["学び合いたい","イベントを開きたい"],sim:{ax:{indiv:2,dialogue:2,fair:2},acts:{2:3,3:3,4:4,5:4,7:4},talk:true,open:"どんな計画でも、外国から来た人の声が入っているかを確かめたいです。"}}
 ];
 const FRIENDS = [[1,4],[1,11],[1,12],[4,12],[4,13],[6,2],[6,9],[6,4],[10,5],[10,14],[10,3],[3,14],[8,11],[2,7],[5,14],[9,12],[7,13],[11,8],[13,9],[5,7],[3,8]];
 const DEMO_MATCHES = [1,4,6,10];
@@ -988,7 +989,25 @@ const CASES = [
   dist:[14,24,26,16,17,3], n:196,
   voices:["基地の近くで育ったので、賛成とも反対とも簡単には言えません。","国全体の安全の話と、そこで暮らす人の話は、分けて考えられないと思いました。","自分は沖縄に住んでいないので、まず知ることから始めたいと思いました。"],
   views:["地域の暮らしを守るために、現実的な道を選んだ人もいました。","今のまま進めることには納得できない、と考えた人もいました。","決める前に、住民の意思をはっきりさせるべきだと考えた人もいました。","まず正確な情報がそろわないと判断できない、と考えた人もいました。","沖縄だけの問題にしてはいけない、と考えた人もいました。"],
-  acts2:["沖縄の歴史と基地について学ぶ勉強会","沖縄の海の自然を守る活動"]}
+  acts2:["沖縄の歴史と基地について学ぶ勉強会","沖縄の海の自然を守る活動"]},
+ {id:7, theme:"minamata", ui:"voices", issue:"水俣病と公害", room:"公害と命", heading:"海と工場の町で",
+  roles:[["患者の子ども","親が病気になり、学校でからかわれるようになった。"],["工場の若い技術者","自分の仕事が人を傷つけているかもしれないと、眠れない夜がある。"],["隣の町で魚を買っていた人","この海の魚を、何も知らずに家族に食べさせてきた。"]],
+  kicker:"原因が分からない、\nその時に。",
+  lines:["1950年代、ある海辺の町。町でいちばん大きな化学工場が、多くの人の暮らしを支えています。","漁師の家を中心に、手足がしびれる、言葉が出にくくなるといった、原因の分からない病気が広がりはじめました。","工場の排水が原因ではないか、と指摘する研究者がいます。けれど、はっきりした証明はまだありません。","あなたは町の保健の担当者として、次の対応を決める会議に出ています。"],
+  q:"集まった人の声を聞いてから、会議に出す提案を選んでください。",
+  stake:[["漁師の妻","夫と子どもが同じ病気になった。魚を売れなくなれば、明日の暮らしも立たない。"],["工場で働く人","町の多くの家が、この工場の給料で暮らしている。工場を悪く言われるのはつらい。"],["大学の研究者","調べるほど、排水が原因だと考えられる。ただ、まだ完全には証明できていない。"],["病院の医師","患者が毎月増えている。原因が分かるのを待つあいだにも、症状は進んでいく。"],["町の役場の職員","工場からの税金で、学校も道路もつくってきた。町の財政は工場なしでは回らない。"]],
+  opts:["原因がはっきりするまで、工場の操業や排水は今のまま続ける","証明を待たずに、排水を止めるよう工場に求める","海の魚を食べないよう住民に呼びかけ、暮らしを支える策をとる","国や大学に急いで調査を頼み、結果を待って判断する","患者と家族の声を聞く場をつくり、治療と生活の支えを先に整える"], talkOpt:[3,4],
+  conseq:["工場は操業を続けました。そのあいだにも、新しい患者の報告が続いています。","排水の停止を求める提案に、工場で働く人の家族から不安の声が上がりました。患者の家族は、ようやく動いてくれたと涙を見せました。","魚を食べないよう呼びかけたことで、漁師の家の暮らしは一気に苦しくなりました。支える策がどこまで届くかが問われています。","調査団が町に入りました。結果が出るまでの数か月、患者の家族は待つことしかできません。","患者と家族の声を聞く場が開かれました。人前で話すのをためらう人もいましたが、初めて自分の言葉で語った人もいました。"],
+  conseqOther:"あなたの提案は、会議にまだ誰も話していなかった視点を持ち込みました。",
+  reasons:[R("健康と命を最優先に考えた","safety"),R("将来の世代への影響を考えた","future"),R("町で暮らす人の生活を考えた","indiv"),R("確かな根拠にもとづいて判断したいと考えた","feasible"),R("被害を受けた人の声を聞くことを大切にした","dialogue"),R("責任のありかと公平さを重く見た","fair")],
+  cond:{text:"調査の結果、工場の排水に含まれる水銀が原因である可能性が高いと分かりました。一方で、病気の人やその家族が、まわりから差別される出来事も起きはじめています。",q:"あなたは提案を変えますか。",opts:["提案を変えない","排水を止めることを、より強く求める","差別をなくすための取り組みを加える","補償と生活の支えを、より重視する"]},
+  note:"この場面は、実際に起きた水俣病をもとにしています。今も病気や差別に苦しむ人がいることに配慮し、症状をことさらに描く表現は使っていません。",
+  facts:"水俣病は、熊本県水俣市で1956年に公式に確認された公害病です。化学工場の排水に含まれたメチル水銀が魚や貝にたまり、それを食べた人に神経の障害が起きました。国が公害病と認めたのは1968年で、原因の特定と対策が遅れたことで被害が広がったとされています。今も、患者として認められるかどうかをめぐる問題や、差別の問題が続いています。",
+  src:[["国立水俣病総合研究センター","https://www.nimd.go.jp/"],["環境省","https://www.env.go.jp/"],["水俣市","https://www.city.minamata.lg.jp/"]],
+  dist:[8,22,12,28,27,3], n:205,
+  voices:["工場で働く家族がいたら、簡単に止めろとは言えなかったと思います。","証明を待つあいだに人が苦しむなら、先に止めるべきだと考えました。","病気になった人が、さらに差別されることだけは防ぎたいと思いました。"],
+  views:["町の暮らしを守るために、まず確かな根拠を待つべきだという考えもありました。","疑いがある時点で、被害を広げないよう止めるべきだという考えもありました。","海の恵みで暮らす人の生活をどう支えるかを大切にした人もいました。","科学的な調査で原因をはっきりさせることを重視した人もいました。","何より、苦しんでいる人と家族の声から始めるべきだと考えた人もいました。"],
+  acts2:["水俣病について学ぶ講座","公害の記憶を伝える活動"]}
 ];
 const LIBRARY = ["避難所運営","生物多様性","貧困と経済格差","教育格差","障害福祉","食品ロス","動物福祉","戦争と平和","人権","多文化共生","テクノロジーと人間社会","世代間の対立"];
 const OPT_COLORS = ["#FC6203","#2BBF9E","#FFD23F","#8C9CF5","#FF8FB3","#A9B1C6"];
@@ -1433,6 +1452,18 @@ const SCENES = {
    <path d="M0 610Q120 590 220 605T400 595V800H0Z" fill="#F4E3C3"/>
    <line x1="240" y1="565" x2="420" y2="565" stroke="#2B3A44" stroke-width="2"/>${posts}
    <path d="M0 700Q140 680 260 700T400 690V800H0Z" fill="#EBD5AC"/></svg>`; },
+ minamata(){
+  let boats = ""; [[70,560],[150,585],[300,570]].forEach(([x,y]) => { boats += `<path d="M${x-18} ${y}h36l-6 8h-24z" fill="#2A2F3A"/><line x1="${x}" y1="${y}" x2="${x}" y2="${y-22}" stroke="#2A2F3A" stroke-width="2"/>`; });
+  return `${SV}<defs><linearGradient id="gMi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A4A6B"/><stop offset=".45" stop-color="#C98A6B"/><stop offset=".56" stop-color="#F2C49A"/></linearGradient><linearGradient id="gMiS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E7C8C"/><stop offset="1" stop-color="#2E4656"/></linearGradient></defs>
+   <rect width="400" height="800" fill="url(#gMi)"/><circle cx="110" cy="420" r="34" fill="#FFE2B8" opacity=".75"/>
+   <path d="M0 470L60 430L120 455L170 420L230 450V470Z" fill="#4D5A66" opacity=".7"/>
+   <g fill="#2A2F3A"><rect x="250" y="400" width="110" height="70"/><rect x="270" y="300" width="14" height="100"/><rect x="310" y="330" width="12" height="70"/></g>
+   <g class="smoke" fill="#8C8C8C"><circle cx="277" cy="282" r="14" opacity=".55"/><circle cx="290" cy="256" r="19" opacity=".4"/><circle cx="306" cy="226" r="24" opacity=".28"/><circle cx="316" cy="312" r="10" opacity=".45"/></g>
+   <rect y="470" width="400" height="200" fill="url(#gMiS)"/>
+   <path d="M250 470q20 30 0 70" stroke="#6B6A5A" stroke-width="6" fill="none" opacity=".55"/>
+   ${boats}
+   <path d="M0 470H400" stroke="#F2C49A" stroke-width="1.5" opacity=".6"/>
+   <path d="M0 660Q140 640 260 660T400 650V800H0Z" fill="#3B3530"/></svg>`; },
  dawn(){
   return `${SV}<defs><radialGradient id="gDa" cx=".5" cy=".12" r=".95"><stop offset="0" stop-color="#FF8A4C"/><stop offset=".4" stop-color="#B3541A"/><stop offset="1" stop-color="#121A2E"/></radialGradient></defs>
    <rect width="400" height="800" fill="url(#gDa)"/></svg>`; }
