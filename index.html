@@ -519,6 +519,9 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--o)}
 .sim[data-theme="shelter"][data-cond="1"] .photo{filter:brightness(.45) saturate(.6)}
 .sim[data-theme="shelter"][data-v="1"] .photo,.sim[data-theme="shelter"][data-v="3"] .photo{filter:saturate(1.15) brightness(1.05)}
 .sim[data-theme="okinawa"][data-cond="1"] .photo{filter:saturate(.7) brightness(.85)}
+.sim[data-theme="minamata"] .photo{filter:sepia(.35) saturate(.85);object-position:center 78%}
+.sim[data-theme="minamata"][data-v="1"] .photo,.sim[data-theme="minamata"][data-v="4"] .photo{filter:sepia(.1) saturate(1.05)}
+.sim[data-theme="minamata"][data-cond="1"] .photo{filter:sepia(.4) saturate(.6) brightness(.85)}
 .sim[data-theme="justice"] .photo{filter:sepia(.15) brightness(.9)}
 .sim[data-theme="justice"][data-v="3"] .photo{filter:grayscale(.6) brightness(.95)}
 .credit{font-size:.74em;color:var(--s-muted, var(--ink-2));margin:0;line-height:1.6}
@@ -783,6 +786,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--o)}
 .rp .intro{white-space:pre-wrap;font-family:var(--f-story);font-weight:600;background:#fff;border-radius:6px;padding:16px 18px}
 .rp .flowerbox{color:#1E2A4A}
 
+@media (max-width:599px){.sim[data-theme="minamata"] .scene .photo,.sim[data-theme="minamata"][data-phase] .scene .photo{transform:scale(2.1);transform-origin:50% 96%}}
 /* スマホ：シミュレーション（後ろに置いて上書きを確実にする） */
 @media (max-width:599px){
   .sim-top{padding:calc(8px + env(safe-area-inset-top,0px)) 12px 6px}
@@ -1018,6 +1022,7 @@ const PHOTOS = {
  forest:{f:"photos/forest.jpg", by:"KKPCW", title:"Satoyama Satellite in Kaisho Forest - 6", lic:"CC BY-SA 4.0", licUrl:"https://creativecommons.org/licenses/by-sa/4.0/", url:"https://commons.wikimedia.org/wiki/File:Satoyama_Satellite_in_Kaisho_Forest_-_6.jpg", about:"愛知・海上の森"},
  drought:{f:"photos/drought.jpg", by:"Ippukucho", title:"HousenLake", lic:"CC BY 3.0", licUrl:"https://creativecommons.org/licenses/by/3.0/", url:"https://commons.wikimedia.org/wiki/File:HousenLake.JPG", about:"水位が下がった秋田・宝仙湖"},
  okinawa:{f:"photos/okinawa.jpg", by:"Sonata", title:"20100526辺野古", lic:"CC BY-SA 3.0", licUrl:"https://creativecommons.org/licenses/by-sa/3.0/", url:"https://commons.wikimedia.org/wiki/File:20100526%E8%BE%BA%E9%87%8E%E5%8F%A4.JPG", about:"空から見た辺野古の海岸"},
+ minamata:{f:"photos/minamata.jpg", by:"Sanjo", title:"Minamata City Central from Nakaoyama 2020", lic:"CC BY-SA 4.0", licUrl:"https://creativecommons.org/licenses/by-sa/4.0/", url:"https://commons.wikimedia.org/wiki/File:Minamata_City_Central_from_Nakaoyama_2020.JPG", about:"中尾山から見た水俣市の中心部と海"},
  school:{f:"photos/school.jpg", by:"Alpsdake", title:"Yaotsu Town Shionami Junior high school (closed)", lic:"CC BY-SA 4.0", licUrl:"https://creativecommons.org/licenses/by-sa/4.0/", url:"https://commons.wikimedia.org/wiki/File:Yaotsu_Town_Shionami_Junior_high_school_(closed).jpg", about:"岐阜・八百津町の閉校した中学校"}
 };
 const photo = (k, cls="photo") => PHOTOS[k] ? `<img class="${cls}" src="${PHOTOS[k].f}" alt="" decoding="async">` : SCENES[k]();
