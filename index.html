@@ -148,11 +148,11 @@ h3{font-size:1.05em;font-weight:700}
 .feature .why{border-left:4px solid var(--t);padding-left:14px}
 .hscroll{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
 .hscroll > *{scroll-snap-align:start;flex:0 0 auto}
-.ptile{width:150px;height:200px;border-radius:4px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;border:0;cursor:pointer;text-align:left;position:relative;overflow:hidden;transition:transform .2s var(--ease)}
+.ptile{width:150px;height:auto;min-height:112px;border-radius:4px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;border:0;cursor:pointer;text-align:left;position:relative;overflow:hidden;transition:transform .2s var(--ease)}
 .ptile:active{transform:scale(.97)}
 .ptile.o{background:var(--o);color:var(--on-o)} .ptile.t{background:var(--t);color:var(--on-t)} .ptile.l{background:var(--lemon);color:#1E2A4A}
 .ptile .ini{font-family:var(--f-head);font-weight:900;font-size:96px;line-height:.9;opacity:.9}
-.ptile b{font-size:1.05em}
+.ptile b{font-size:1.25em;font-family:var(--f-head);font-weight:900;display:block;margin-bottom:4px}
 .ptile small{display:block;font-size:.78em;font-weight:700;opacity:.85;line-height:1.4}
 .stat{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
 .stat .big-num{font-size:3.6em;color:var(--t-deep)}
@@ -443,7 +443,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--o)}
   .issue .in{padding:18px}
   .ep{flex-basis:150px}
   .ep .sw{height:190px}
-  .ptile{width:132px;height:176px}
+  .ptile{width:132px;height:auto;min-height:104px}
   .ptile .ini{font-size:80px}
   .feature .nm{font-size:2em}
   .stat .big-num{font-size:2.8em}
@@ -1225,7 +1225,7 @@ function renderHome(){
       <button class="link" data-person="${feat.p.id}">どこが重なって、どこがちがうか見る →</button>
     </article>` : ""}
     ${near.length ? `<div class="sec"><h2>同じテーマの人</h2><button class="link" data-go2="explore">すべて見る</button></div>
-    <div class="hscroll" role="list">${near.map(p=>`<button class="ptile ${tone(p)}" role="listitem" data-person="${p.id}"><span class="ini" aria-hidden="true">${esc(p.name[0])}</span><span><b>${esc(p.name)}</b><small>${esc(shared(p).join("・"))}</small></span></button>`).join("")}</div>` : ""}
+    <div class="hscroll" role="list">${near.map(p=>`<button class="ptile ${tone(p)}" role="listitem" data-person="${p.id}"><span><b>${esc(p.name)}</b><small>${esc(shared(p).join("・"))}</small></span></button>`).join("")}</div>` : ""}
     <div class="sec"><h2>みんなの答え</h2><span class="sample">見本</span></div>
     <div class="stat"><span class="big-num">${c.dist[big]}<small style="font-size:.4em">%</small></span><p style="margin:0">「${esc(c.heading)}」では、${c.dist[big]}%の人が<b>「${esc(big < c.opts.length ? c.opts[big] : "その他")}」</b>を選びました。あなたはどうしますか。</p></div>
     <div class="sec"><h2>つながりの地図</h2><button class="link" data-go2="graph">ひらく</button></div>
@@ -1348,8 +1348,7 @@ function showMatch(p){
   const ov = document.createElement("div"); ov.className = "overlay"; ov.setAttribute("role","dialog"); ov.setAttribute("aria-modal","true"); ov.setAttribute("aria-labelledby","ovh");
   const f = S.sim.done ? profileOf(p) : null;
   ov.innerHTML = `<div class="ov-inner">
-    <div class="pair" aria-hidden="true">${bigAvatar(null,true)}${bigAvatar(p)}</div>
-    <h2 id="ovh">つながった。</h2>
+        <h2 id="ovh">つながった。</h2>
     <p>${esc(p.name)}さんと、お互いにいいねしました。${esc(p.name)}さんにも通知が届いています。</p>
     ${f && f.commonAx.length ? `<p style="font-weight:400">二人とも「${f.commonAx.map(k=>AXL[k]).join("」「")}」を大切にしています。</p>` : ""}
     <button class="btn dark" id="ov-x">連絡先を交換する</button><button class="btn ghost" id="ov-m">メッセージを書く</button><button class="btn ghost" id="ov-c">あとで</button></div>`;
