@@ -407,13 +407,6 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--o)}
 .toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:90;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:700;font-size:.88em;max-width:min(440px,calc(100vw - 32px));animation:toastIn .3s var(--ease)}
 @keyframes toastIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
 
-/* ---------- この場面について ---------- */
-.about{margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
-.about dt{font-weight:700;color:var(--o-deep);font-size:.9em;margin-top:8px}
-.about dd{margin:0;line-height:1.8}
-.about .note{display:block;margin-top:2px}
-.propose textarea{margin-bottom:10px}
-
 /* ---------- シンプルにする部品 ---------- */
 .wordpick .othertheme[aria-pressed="true"]{color:var(--o-deep)}
 #thOtherBox input{margin-top:-4px}
@@ -1990,26 +1983,13 @@ function renderThink(){
     <div>${CASES.map(c=>`<button class="rowlink" data-room="${c.id}"><div><b>${esc(c.room)}</b><small>投稿 ${(ROOM_POSTS[c.id]||[]).length + ((S.posts[c.id]||[]).length)}件</small></div><span class="ar">→</span></button>`).join("")}</div>
     <div class="sec"><h2>これから届く場面</h2></div>
     <div class="soon">${LIBRARY.map(x=>`<span>${esc(x)}</span>`).join("")}</div>
-    <div class="sec"><h2>この場面について</h2></div>
-    <dl class="about">
-      <dt>どうやって作る？</dt><dd>社会課題の現場の声や、国・自治体などの公的な資料をもとに、立場のちがう人がそれぞれの答えを持てる場面にします。事実の部分には、必ず出典をつけます。</dd>
-      <dt>どのくらいで変わる？</dt><dd>毎週月曜日に、新しい場面が届く予定です。終わった場面も、あとから答えられるようにします。<span class="note">このデモでは7つで固定しています。</span></dd>
-      <dt>だれが変えられる？</dt><dd>運営チームが作り、そのテーマに関わる団体や当事者の確認を受けてから公開する予定です。使っている人も、テーマを提案できます。</dd>
-    </dl>
-    <details class="fold propose"><summary>取り上げてほしいテーマを提案する</summary>
-      <label for="propTxt" class="sr">提案するテーマ</label><textarea id="propTxt" maxlength="200" placeholder="例：海洋プラスチックのこと。漁師さんと観光業の人で意見が分かれていると聞きました。"></textarea>
-      <button class="btn o" id="propSend">提案する</button>
-      <p class="note">このデモでは、提案は運営には届かず、このブラウザの中に残るだけです。</p>
-      ${(S.proposals || []).length ? `<ul class="timeline">${S.proposals.map(x => `<li><small>${md(x.at)}</small><span>${esc(x.text)}</span></li>`).join("")}</ul>` : ""}
-    </details>
+    <p class="note">場面は毎週入れかわります。このデモでは${CASES.length}つで固定しています。</p>
   </section>`;
   $("#startSim").onclick = () => startSim(nextIdx >= 0 ? nextIdx : 0);
   main.querySelectorAll("[data-ep]").forEach(b => b.onclick = () => startSim(+b.dataset.ep, true));
   const sr = $("#seeResult"); if(sr) sr.onclick = openResult;
   $("#toCompare").onclick = () => { cmpId = null; go("compare"); };
   main.querySelectorAll("[data-room]").forEach(b => b.onclick = () => { roomId = +b.dataset.room; go("room"); });
-  $("#propSend").onclick = () => { const t = $("#propTxt").value.trim(); if(!t){ $("#propTxt").focus(); return; }
-    (S.proposals = S.proposals || []).unshift({text:t, at:Date.now()}); addLog("場面のテーマを提案","sim"); save(); say("提案を記録しました（デモ）"); renderThink(); const f = main.querySelector(".propose"); if(f){ f.open = true; f.scrollIntoView({block:"nearest"}); } };
 }
 
 /* ---------- 対話ルーム ---------- */
