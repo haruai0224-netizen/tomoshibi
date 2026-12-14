@@ -407,7 +407,16 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--o)}
 .toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:90;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:700;font-size:.88em;max-width:min(440px,calc(100vw - 32px));animation:toastIn .3s var(--ease)}
 @keyframes toastIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
 
+/* ---------- この場面について ---------- */
+.about{margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.about dt{font-weight:700;color:var(--o-deep);font-size:.9em;margin-top:8px}
+.about dd{margin:0;line-height:1.8}
+.about .note{display:block;margin-top:2px}
+.propose textarea{margin-bottom:10px}
+
 /* ---------- シンプルにする部品 ---------- */
+.wordpick .othertheme[aria-pressed="true"]{color:var(--o-deep)}
+#thOtherBox input{margin-top:-4px}
 .wordpick .undecided{flex-basis:100%;text-align:left;font-size:1.05em;color:var(--ink-2);border-top:1px dashed var(--line);margin-top:6px;padding-top:12px}
 .wordpick .undecided[aria-pressed="true"]{color:var(--o-deep)}
 .quiet{margin:0;font-size:.9em;color:var(--ink-2);display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
@@ -1119,13 +1128,20 @@ const REG = [
   bind:d => main.querySelectorAll("[data-st]").forEach(b => b.onclick = () => { d.status = +b.dataset.st; main.querySelectorAll("[data-st]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); }),
   read:() => null},
  {q:"気になっている\nテーマに触れてください。", sub:"いくつでも。触れた言葉がオレンジになります。",
-  html:d => `<div class="wordpick" role="group" aria-label="関心のあるテーマ">${THEMES.map(t=>`<button data-th="${esc(t)}" aria-pressed="${d.themes.includes(t)}">${esc(t)}</button>`).join("")}<button class="undecided" data-th="${UNDECIDED}" aria-pressed="${d.themes.includes(UNDECIDED)}">${UNDECIDED}</button></div><p class="note" id="thCount">${thCountText(d.themes)}</p>`,
+  html:d => `<div class="wordpick" role="group" aria-label="関心のあるテーマ">${THEMES.map(t=>`<button data-th="${esc(t)}" aria-pressed="${d.themes.includes(t)}">${esc(t)}</button>`).join("")}<button class="othertheme" data-tho aria-pressed="${!!d.themeOtherOn}">その他</button><button class="undecided" data-th="${UNDECIDED}" aria-pressed="${d.themes.includes(UNDECIDED)}">${UNDECIDED}</button></div><div id="thOtherBox" ${d.themeOtherOn ? "" : "hidden"}><label for="f-theme-other" class="sr">その他のテーマ</label><input type="text" id="f-theme-other" maxlength="20" placeholder="例：海洋ごみ、ジェンダー教育、地方の交通" value="${esc(d.themeOther || "")}"></div><p class="note" id="thCount">${thCountText(d.themes)}</p>`,
   bind:d => main.querySelectorAll("[data-th]").forEach(b => b.onclick = () => { const t = b.dataset.th;
     if(t === UNDECIDED) d.themes = d.themes.includes(UNDECIDED) ? [] : [UNDECIDED];
     else d.themes = toggleIn(d.themes.filter(x => x !== UNDECIDED), t);
+    if(t === UNDECIDED && d.themes.includes(UNDECIDED)){ d.themeOtherOn = false; $("#thOtherBox").hidden = true; main.querySelector("[data-tho]").setAttribute("aria-pressed","false"); }
     main.querySelectorAll("[data-th]").forEach(x => x.setAttribute("aria-pressed", String(d.themes.includes(x.dataset.th))));
-    $("#thCount").textContent = thCountText(d.themes); }),
-  read:d => d.themes.length ? null : "テーマを1つ以上選んでください"},
+    $("#thCount").textContent = thCountText(d.themes); }) || (main.querySelector("[data-tho]").onclick = () => {
+    d.themeOtherOn = !d.themeOtherOn; d.themes = d.themes.filter(x => x !== UNDECIDED);
+    main.querySelector("[data-tho]").setAttribute("aria-pressed", String(d.themeOtherOn)); $("#thOtherBox").hidden = !d.themeOtherOn;
+    main.querySelectorAll("[data-th]").forEach(x => x.setAttribute("aria-pressed", String(d.themes.includes(x.dataset.th))));
+    if(d.themeOtherOn) $("#f-theme-other").focus(); }),
+  read:d => { d.themeOther = d.themeOtherOn ? ($("#f-theme-other").value || "").trim() : "";
+    if(d.themeOtherOn && !d.themeOther) return "「その他」に、気になっていることを書いてください";
+    return d.themes.length || d.themeOther ? null : "テーマを1つ以上選んでください"; }},
  {q:"いま、やっていること。\nやってみたいこと。",
   html:d => `<div class="field"><label for="f-doing" class="sr">やっていること・やりたいこと</label><textarea id="f-doing" maxlength="120" placeholder="例：里山で子どもと大人が過ごせる場をつくっています">${esc(d.doing)}</textarea><span class="hint">120文字まで。まだ何もしていなければ、気になっていることを。</span></div>
    <fieldset class="field"><legend>さがしているもの</legend><div class="chips">${SEEK.map(s=>`<button type="button" class="chip" data-sk="${esc(s)}" aria-pressed="${d.seeking.includes(s)}">${s}</button>`).join("")}</div></fieldset>`,
@@ -1154,7 +1170,9 @@ const REG = [
 ];
 function renderRegister(){
   const editing = !!S.me;
-  if(!draft){ draft = JSON.parse(JSON.stringify(S.me || SAMPLE_ME)); draft.life = (draft.life||[]).filter(x => x !== "朝型" && x !== "夜型"); if(draft.day === undefined) draft.day = 2; }
+  if(!draft){ draft = JSON.parse(JSON.stringify(S.me || SAMPLE_ME)); draft.life = (draft.life||[]).filter(x => x !== "朝型" && x !== "夜型"); if(draft.day === undefined) draft.day = 2;
+    const custom = (draft.themes || []).find(t => !THEMES.includes(t) && t !== UNDECIDED);
+    if(custom){ draft.themeOther = custom; draft.themeOtherOn = true; draft.themes = draft.themes.filter(t => t !== custom); } }
   if(regStep < 0 && !editing){
     main.innerHTML = `<section class="screen" aria-labelledby="rh">
       <div class="today"><div class="date"><span>ともしび</span><span>社会を考える人の名簿</span></div>
@@ -1189,7 +1207,7 @@ function renderRegister(){
     if(!last){ regStep++; renderRegister(); main.scrollTop = 0; return; }
     const first = !S.me, d = draft;
     const life = [...d.life]; if(d.day <= 1) life.push("朝型"); if(d.day >= 3) life.push("夜型");
-    S.me = {name:d.name, area:d.area, age:d.age, status:d.status, themes:d.themes, doing:d.doing, seeking:d.seeking, life, day:d.day, skills:d.skills, want:d.want, ig:d.ig, line:d.line, since:(S.me && S.me.since) || Date.now()};
+    S.me = {name:d.name, area:d.area, age:d.age, status:d.status, themes:d.themeOther ? [...d.themes, d.themeOther] : d.themes, doing:d.doing, seeking:d.seeking, life, day:d.day, skills:d.skills, want:d.want, ig:d.ig, line:d.line, since:(S.me && S.me.since) || Date.now()};
     if(first) addLog("ともしびに登録","start");
     regStep = -1; draft = null; save(); say(first ? "ようこそ。登録しました" : "プロフィールを保存しました");
     if(first && pendingResult){ pendingResult = false; go("home"); openResult(); return; }
@@ -1972,13 +1990,26 @@ function renderThink(){
     <div>${CASES.map(c=>`<button class="rowlink" data-room="${c.id}"><div><b>${esc(c.room)}</b><small>投稿 ${(ROOM_POSTS[c.id]||[]).length + ((S.posts[c.id]||[]).length)}件</small></div><span class="ar">→</span></button>`).join("")}</div>
     <div class="sec"><h2>これから届く場面</h2></div>
     <div class="soon">${LIBRARY.map(x=>`<span>${esc(x)}</span>`).join("")}</div>
-    <p class="note">場面は毎週入れかわります。このデモでは${CASES.length}つで固定しています。</p>
+    <div class="sec"><h2>この場面について</h2></div>
+    <dl class="about">
+      <dt>どうやって作る？</dt><dd>社会課題の現場の声や、国・自治体などの公的な資料をもとに、立場のちがう人がそれぞれの答えを持てる場面にします。事実の部分には、必ず出典をつけます。</dd>
+      <dt>どのくらいで変わる？</dt><dd>毎週月曜日に、新しい場面が届く予定です。終わった場面も、あとから答えられるようにします。<span class="note">このデモでは7つで固定しています。</span></dd>
+      <dt>だれが変えられる？</dt><dd>運営チームが作り、そのテーマに関わる団体や当事者の確認を受けてから公開する予定です。使っている人も、テーマを提案できます。</dd>
+    </dl>
+    <details class="fold propose"><summary>取り上げてほしいテーマを提案する</summary>
+      <label for="propTxt" class="sr">提案するテーマ</label><textarea id="propTxt" maxlength="200" placeholder="例：海洋プラスチックのこと。漁師さんと観光業の人で意見が分かれていると聞きました。"></textarea>
+      <button class="btn o" id="propSend">提案する</button>
+      <p class="note">このデモでは、提案は運営には届かず、このブラウザの中に残るだけです。</p>
+      ${(S.proposals || []).length ? `<ul class="timeline">${S.proposals.map(x => `<li><small>${md(x.at)}</small><span>${esc(x.text)}</span></li>`).join("")}</ul>` : ""}
+    </details>
   </section>`;
   $("#startSim").onclick = () => startSim(nextIdx >= 0 ? nextIdx : 0);
   main.querySelectorAll("[data-ep]").forEach(b => b.onclick = () => startSim(+b.dataset.ep, true));
   const sr = $("#seeResult"); if(sr) sr.onclick = openResult;
   $("#toCompare").onclick = () => { cmpId = null; go("compare"); };
   main.querySelectorAll("[data-room]").forEach(b => b.onclick = () => { roomId = +b.dataset.room; go("room"); });
+  $("#propSend").onclick = () => { const t = $("#propTxt").value.trim(); if(!t){ $("#propTxt").focus(); return; }
+    (S.proposals = S.proposals || []).unshift({text:t, at:Date.now()}); addLog("場面のテーマを提案","sim"); save(); say("提案を記録しました（デモ）"); renderThink(); const f = main.querySelector(".propose"); if(f){ f.open = true; f.scrollIntoView({block:"nearest"}); } };
 }
 
 /* ---------- 対話ルーム ---------- */
@@ -2066,7 +2097,8 @@ function pathTo(id, vis){
   return ["あなた", ...out.map(x => byId(x).name)];
 }
 function renderGraph(){
-  S.mapShow = {match:true, liked:true, likedme:true, beyond:true};
+  const MV = {all:{match:true, liked:true, likedme:true, beyond:true}, match:{match:true}, like:{liked:true, likedme:true}, beyond:{match:true, beyond:true}};
+  S.mapView = MV[S.mapView] ? S.mapView : "all"; S.mapShow = MV[S.mapView];
   if(!S.expanded) S.expanded = [];
   const {vis, exp} = mapModel();
   const show = id => { const r = vis.get(id).rel; return r === "match" ? S.mapShow.match : r === "liked" ? S.mapShow.liked : r === "likedme" ? S.mapShow.likedme : S.mapShow.beyond; };
@@ -2099,7 +2131,7 @@ function renderGraph(){
     labels += tag(e.lx, e.ly, REL[r].edge, REL[r].stroke); });
   FRIENDS.forEach(([a,b]) => { if(!pos[a] || !pos[b]) return; const e = elbow(a, b);
     edges += `<path d="${e.d}" fill="none" stroke="#3A4767" stroke-width="1.4" stroke-linejoin="round" opacity=".75"/>`;
-    labels += tag(e.lx, e.ly, "友達", "#3A4767"); });
+    });
   const zones = zpos.map(z => `<g aria-hidden="true"><rect x="${z.x}" y="${z.y}" width="${ZW}" height="${z.h}" rx="6" fill="${z.fill}" stroke="${z.line}" stroke-width="3"/>
     <rect x="${z.x}" y="${z.y}" width="${z.name.length*17 + 28}" height="34" rx="6" fill="${z.line}"/><text x="${z.x + 14}" y="${z.y + 23}" font-size="16" font-weight="900" fill="#fff" style="font-family:'Zen Kaku Gothic New',sans-serif">${z.name}</text>
     <text x="${z.x + ZW - 12}" y="${z.y + z.h - 12}" text-anchor="end" font-size="11" font-weight="700" fill="${z.line}">${z.themes.join("・")}</text></g>`).join("");
@@ -2126,6 +2158,7 @@ function renderGraph(){
   <section class="screen" aria-labelledby="gh">
     <div><h1 id="gh">つながりの地図</h1>
       <p class="lead">マッチ ${counts.match}人・いいねした ${counts.liked}人・いいねをくれた ${counts.likedme}人・その先 ${counts.beyond}人。「＋」のついた人を押すと、その先へ広がります。</p></div>
+    <div class="seg" role="group" aria-label="地図に表示する人">${[["all","すべて"],["match","マッチ"],["like","いいね"],["beyond","友達の先"]].map(([k,l]) => `<button data-mv="${k}" aria-pressed="${S.mapView === k}">${l}</button>`).join("")}</div>
     <div class="maptools ${mobile ? "is-mobile" : ""}"><button class="mini zoom" id="zOut" aria-label="縮小">−</button><span class="note zoom" style="min-width:3.5em;text-align:center">${Math.round(z*100)}%</span><button class="mini zoom" id="zIn" aria-label="拡大">＋</button>
       <span style="flex:1"></span><button class="link" id="expAll">ぜんぶ広げる</button><button class="link" id="expReset">もとに戻す</button></div>
     <div class="mapwrap ${mobile ? "is-mobile" : ""}" id="mapwrap"><svg viewBox="0 0 ${W} ${H}" ${mobile ? 'style="width:100%;height:auto"' : `width="${W*z}" height="${H*z}"`} role="group" aria-label="社会問題の関心ごとに色分けした、あなたのつながりの地図">${zones}${edges}${labels}${nodes}</svg></div>
@@ -2140,6 +2173,7 @@ function renderGraph(){
   if(!mobile) wrap.scrollLeft = Math.max(0, focus.x*z - wrap.clientWidth/2 + 64*z); if(!mobile) wrap.scrollTop = Math.max(0, focus.y*z - wrap.clientHeight/2 + 33*z);
   const pk = id => { S.sel = id === "me" ? null : +id; save(); renderGraph(); const sh = $("#sheet"); if(sh && S.sel) sh.scrollIntoView({block:"nearest", behavior:"smooth"}); };
   main.querySelectorAll("[data-n]").forEach(n => { n.onclick = () => pk(n.dataset.n); n.onkeydown = e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); pk(n.dataset.n); } }; });
+  main.querySelectorAll("[data-mv]").forEach(b => b.onclick = () => { S.mapView = b.dataset.mv; S.sel = null; save(); renderGraph(); });
   main.querySelectorAll("[data-show]").forEach(b => b.onclick = () => { S.mapShow[b.dataset.show] = !S.mapShow[b.dataset.show]; save(); renderGraph(); });
   $("#zIn").onclick = () => { S.mapZoom = Math.min(1.6, +(z + .2).toFixed(1)); save(); renderGraph(); };
   $("#zOut").onclick = () => { S.mapZoom = Math.max(.4, +(z - .2).toFixed(1)); save(); renderGraph(); };
