@@ -1068,7 +1068,8 @@ const avatar = () => "";
 const bigAvatar = (p, me) => me ? `<div class="av me" aria-hidden="true">${esc(S.me.name[0])}</div>` : `<div class="av ${tone(p)}" aria-hidden="true">${esc(p.name[0])}</div>`;
 const byId = id => PEOPLE.find(p => p.id === +id);
 const caseById = id => CASES.find(c => c.id === +id);
-const alive = () => PEOPLE.filter(p => !S.blocked.includes(p.id));
+const alive = () => S.samples === false ? [] : PEOPLE.filter(p => !S.blocked.includes(p.id));
+const NOBODY = "まだほかの登録者はいません。登録する人が増えると、ここに表示されます。";
 const shared = p => S.me ? p.themes.filter(t => S.me.themes.includes(t)) : [];
 const inter = (a,b) => (a||[]).filter(x => (b||[]).includes(x));
 const isMinor = () => S.me && S.me.age === 0;
@@ -1201,7 +1202,7 @@ function renderRegister(){
     const first = !S.me, d = draft;
     const life = [...d.life]; if(d.day <= 1) life.push("朝型"); if(d.day >= 3) life.push("夜型");
     S.me = {name:d.name, area:d.area, age:d.age, status:d.status, themes:d.themeOther ? [...d.themes, d.themeOther] : d.themes, doing:d.doing, seeking:d.seeking, life, day:d.day, skills:d.skills, want:d.want, ig:d.ig, line:d.line, since:(S.me && S.me.since) || Date.now()};
-    if(first) addLog("ともしびに登録","start");
+    if(first){ addLog("ともしびに登録","start"); S.samples = false; S.acts = {}; S.matches = {}; S.notes = []; S.unseen = 0; S.msgs = {}; S.expanded = []; S.sel = null; }
     regStep = -1; draft = null; save(); say(first ? "ようこそ。登録しました" : "プロフィールを保存しました");
     if(first && pendingResult){ pendingResult = false; go("home"); openResult(); return; }
     go(first ? "home" : "passport");
@@ -1290,9 +1291,11 @@ function renderExplore(){
   main.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { S.view = b.dataset.v; save(); renderExplore(); });
   main.querySelectorAll("[data-person]").forEach(b => { b.onpointerdown = e => e.stopPropagation(); b.onclick = () => openPerson(+b.dataset.person); });
   if(S.view === "card") bindCard(); else main.querySelectorAll(".lacts button").forEach(b => b.onclick = () => { act(+b.dataset.id, b.dataset.a); renderExplore(); });
+  bindCommon();
   const r = $("#resetSkip"); if(r) r.onclick = () => { for(const k in S.acts) if(S.acts[k] === "skip") delete S.acts[k]; save(); renderExplore(); };
 }
 function cardStage(d){
+  if(!alive().length) return `<div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start;padding:30px 0"><h2>まだ、ほかの登録者はいません。</h2><p class="lead">登録する人が増えると、ここにカードが並びます。先に「考える」で場面に答えておくと、出会ったときに考え方の重なりが見えます。</p><button class="btn o" data-go2="think">考える</button></div>`;
   if(!d.length) return `<div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start;padding:30px 0"><h2>この条件の人は、ここまで。</h2><p class="lead">スキップした人をもう一度見るか、しぼりこみを変えてください。</p><button class="btn o" id="resetSkip">スキップした人をもう一度見る</button></div>`;
   return `<div class="stage" id="stage">${d[1] ? cardHTML(d[1], true) : ""}${cardHTML(d[0])}</div>
     <div class="actions">
@@ -1377,6 +1380,7 @@ function showMatch(p){
    デモ用の記録
    ========================================================= */
 function loadDemo(){
+  S.samples = true;
   if(!S.me) S.me = {...SAMPLE_ME, since:Date.now() - 21*864e5};
   const now = Date.now(), day = 864e5;
   S.log = [{at:now - 21*day, text:"ともしびに登録", kind:"start"}];
@@ -1882,7 +1886,7 @@ function pResult(){
       `<div class="net" style="color:var(--s-fg)">${netSVG(M)}</div>
       <div class="mt" role="tablist">${Object.entries(MTYPES).map(([k,[l]])=>`<button role="tab" data-mt="${k}" aria-selected="${t===k}">${l}</button>`).join("")}</div>
       <p class="muted" style="margin:0;font-size:.88em">${MTYPES[t][1]}。オレンジがあなた、青緑が相手。濃く重なったところが、二人の共通点です。相性の点数は出しません。</p>
-      ${M[t].length ? M[t].map(x => personHTML(x,t)).join("") : `<p class="muted">いまは候補がいません。</p>`}`}
+      ${M[t].length ? M[t].map(x => personHTML(x,t)).join("") : `<p class="muted">${alive().length ? "いまは候補がいません。" : NOBODY}</p>`}`}
     <div class="srow"><button class="sbtn ghost" id="toPassport">じぶんのページへ</button><button class="sbtn" id="resClose">閉じる</button></div>`;
 }
 function bindResult(){
@@ -2063,7 +2067,7 @@ function mapModel(){
   const add = (id, rel, hop, via) => { if(S.blocked.includes(id)) return false; const cur = vis.get(id); if(!cur || cur.hop > hop){ vis.set(id, {rel, hop, via}); return true; } return false; };
   Object.keys(S.matches).map(Number).forEach(id => add(id, "match", 1, null));
   Object.keys(S.acts).map(Number).filter(id => S.acts[id] !== "skip" && !S.matches[id]).forEach(id => add(id, "liked", 1, null));
-  PEOPLE.filter(p => p.likesYou && !S.acts[p.id] && !S.matches[p.id]).forEach(p => add(p.id, "likedme", 1, null));
+  alive().filter(p => p.likesYou && !S.acts[p.id] && !S.matches[p.id]).forEach(p => add(p.id, "likedme", 1, null));
   const exp = new Set([...[...vis.keys()].filter(id => vis.get(id).rel === "match"), ...(S.expanded || [])]);
   let changed = true;
   while(changed){ changed = false;
@@ -2137,7 +2141,7 @@ function renderGraph(){
   main.innerHTML = `
   <section class="screen" aria-labelledby="gh">
     <div><h1 id="gh">つながりの地図</h1>
-      <p class="lead">マッチ ${counts.match}人・いいねした ${counts.liked}人・いいねをくれた ${counts.likedme}人・その先 ${counts.beyond}人。「＋」のついた人を押すと、その先へ広がります。</p></div>
+      <p class="lead">マッチ ${counts.match}人・いいねした ${counts.liked}人・いいねをくれた ${counts.likedme}人・その先 ${counts.beyond}人。「＋」のついた人を押すと、その先へ広がります。</p>${alive().length ? "" : `<p class="note">${NOBODY}</p>`}</div>
     <div class="seg" role="group" aria-label="地図に表示する人">${[["all","すべて"],["match","マッチ"],["like","いいね"],["beyond","友達の先"]].map(([k,l]) => `<button data-mv="${k}" aria-pressed="${S.mapView === k}">${l}</button>`).join("")}</div>
     <div class="maptools ${mobile ? "is-mobile" : ""}"><button class="mini zoom" id="zOut" aria-label="縮小">−</button><span class="note zoom" style="min-width:3.5em;text-align:center">${Math.round(z*100)}%</span><button class="mini zoom" id="zIn" aria-label="拡大">＋</button>
       <span style="flex:1"></span><button class="link" id="expAll">ぜんぶ広げる</button><button class="link" id="expReset">もとに戻す</button></div>
