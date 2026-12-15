@@ -1,0 +1,67 @@
+rules_version = '2';
+service cloud.firestore {
+match /databases/{database}/documents {
+function signedIn() { return request.auth != null; }
+function me() { return request.auth.uid; }
+function liked(a, b) { return exists(/databases/$(database)/documents/likes/$(a + '_' + b)); }
+function mutual(a, b) { return liked(a, b) && liked(b, a); }
+function str(v, n) { return v is string && v.size() <= n; }
+function strList(v) { return v is list && v.size() <= 20; }
+function nd() { return request.resource.data; }
+
+match /profiles/{uid} {
+allow read: if signedIn();
+allow create, update: if signedIn() && me() == uid
+&& nd().keys().hasOnly(['name','area','status','themes','doing','seeking','life','skills','want','sim','listed','updatedAt'])
+&& str(nd().name, 30) && nd().name.size() > 0 && str(nd().area, 30) && str(nd().doing, 200)
+&& nd().status is int && strList(nd().themes) && strList(nd().seeking) && strList(nd().life)
+&& strList(nd().skills) && strList(nd().want) && nd().listed is bool
+&& (nd().sim == null || nd().sim is map);
+allow delete: if signedIn() && me() == uid;
+}
+
+match /private/{uid} {
+allow read, delete: if signedIn() && me() == uid;
+allow create, update: if signedIn() && me() == uid
+&& nd().keys().hasOnly(['age','agreedAt']) && nd().age is int && nd().agreedAt is int;
+}
+
+match /contacts/{uid} {
+allow read: if signedIn() && (me() == uid || exists(/databases/$(database)/documents/shares/$(uid + '_' + me())));
+allow create, update: if signedIn() && me() == uid
+&& nd().keys().hasOnly(['ig','line']) && str(nd().ig, 60) && str(nd().line, 60);
+allow delete: if signedIn() && me() == uid;
+}
+
+match /likes/{id} {
+allow read: if signedIn() && (resource.data.from == me() || resource.data.to == me());
+allow create, update: if signedIn() && nd().from == me() && nd().to is string && nd().to != me()
+&& id == me() + '_' + nd().to && nd().type in ['same','interest']
+&& nd().keys().hasOnly(['from','to','type','at']);
+allow delete: if signedIn() && resource.data.from == me();
+}
+
+match /shares/{id} {
+allow read: if signedIn() && (resource.data.from == me() || resource.data.to == me());
+allow create, update: if signedIn() && nd().from == me() && nd().to is string
+&& id == me() + '_' + nd().to && nd().keys().hasOnly(['from','to','at'])
+&& mutual(me(), nd().to);
+allow delete: if signedIn() && resource.data.from == me();
+}
+
+match /threads/{pair}/messages/{mid} {
+allow read: if signedIn() && me() in pair.split('_');
+allow create: if signedIn() && me() in pair.split('_') && pair.split('_').size() == 2
+&& nd().from == me() && str(nd().text, 400) && nd().text.size() > 0
+&& nd().keys().hasOnly(['from','text','at'])
+&& mutual(pair.split('_')[0], pair.split('_')[1]);
+allow delete: if signedIn() && resource.data.from == me();
+}
+
+match /reports/{rid} {
+allow create: if signedIn() && nd().from == me()
+&& nd().keys().hasOnly(['from','about','kind','why','text','at'])
+&& nd().kind in ['report','contact'] && str(nd().why, 100) && str(nd().text, 1000);
+}
+}
+}

@@ -304,6 +304,12 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--o)}
 .post .rep{min-height:36px;border:0;background:transparent;font-size:.8em;font-weight:700;cursor:pointer;color:var(--ink-2);text-decoration:underline}
 .thread{display:flex;flex-direction:column;gap:10px;padding-bottom:10px}
 .bubble{max-width:82%;padding:10px 14px;border-radius:18px;line-height:1.6}
+.bubble.them{align-self:flex-start;background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);border-bottom-left-radius:4px}
+.docov{position:fixed;inset:0;z-index:80;background:var(--bg);color:var(--ink);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.docov .in{max-width:680px;margin:0 auto;padding:24px 20px 60px;display:flex;flex-direction:column;gap:12px}
+.docov h2{font-size:1.5em;margin:8px 0 4px}.docov h3{font-size:1.05em;margin:14px 0 0}.docov p,.docov li{line-height:1.8;margin:0}.docov ol,.docov ul{margin:0;padding-left:1.4em}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:.92em;line-height:1.7}.agree input{width:22px;height:22px;flex:none;margin-top:3px;accent-color:var(--o)}
+.cloudbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:14px;background:var(--o-soft);color:var(--ink);font-size:.92em}
 .bubble.me{align-self:flex-end;background:var(--o);color:var(--on-o);border-bottom-right-radius:4px}
 .bubble small{display:block;font-size:.72em;opacity:.75;margin-top:2px}
 .composer{position:sticky;bottom:0;display:flex;gap:8px;align-items:flex-end;background:var(--bg);padding-top:10px}
@@ -905,6 +911,7 @@ const PEOPLE = [
 ];
 const FRIENDS = [[1,4],[1,11],[1,12],[4,12],[4,13],[6,2],[6,9],[6,4],[10,5],[10,14],[10,3],[3,14],[8,11],[2,7],[5,14],[9,12],[7,13],[11,8],[13,9],[5,7],[3,8]];
 const DEMO_MATCHES = [1,4,6,10];
+const BLANK_ME = {name:"",area:"",age:-1,status:0,themes:[],doing:"",seeking:[],life:[],skills:[],want:[],ig:"",line:"",day:2};
 const SAMPLE_ME = {name:"ゆめの",area:"山梨県",age:2,status:0,themes:["地域づくり","環境・気候","教育"],doing:"里山で子どもと大人が一緒に過ごせる場をつくっています。",seeking:["仲間","協業・コラボ"],
   life:["アウトドア","料理","朝型"],skills:["企画・運営","文章を書く"],want:["イベントを開きたい","学び合いたい"],ig:"@your_instagram",line:"your-line-id",day:1};
 
@@ -1050,11 +1057,13 @@ const KEY = "tomoshibi-demo-v3";
 const fresh = () => ({me:null, acts:{}, matches:{}, notes:[], unseen:0, view:"card", filter:"all", big:false, sel:null,
   sim:{answers:{}, history:[], done:false, tags:[], tagsEdited:false}, mtab:"empathy",
   set:{visibility:"matched", useForMatch:true, dialogueDiff:true, lifestyle:true, matchOn:true, showLife:true, showReasons:true},
-  blocked:[], log:[], joined:[], posts:{}, reported:[], msgs:{}, expanded:[], mapShow:{match:true, liked:true, likedme:true, beyond:true}, mapZoom:1});
+  blocked:[], log:[], joined:[], posts:{}, reported:[], msgs:{}, expanded:[], uidNum:{}, rcache:{}, mapShow:{match:true, liked:true, likedme:true, beyond:true}, mapZoom:1});
 function load(){ try{ const v = localStorage.getItem(KEY); if(!v) return null; const o = JSON.parse(v), f = fresh();
   return {...f, ...o, sim:{...f.sim, ...(o.sim||{})}, set:{...f.set, ...(o.set||{})}}; }catch(e){ return null; } }
-function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} cloudSave(); }
 let S = load() || fresh();
+S.uidNum = S.uidNum || {}; S.rcache = S.rcache || {};
+let REMOTE = [];
 let route = S.me ? "home" : "register";
 let roomId = null, cmpId = null, personId = null, chatId = null, prevRoute = "home";
 const timers = [];
@@ -1066,9 +1075,9 @@ const tone = p => ["l","o","t"][p.id % 3];
 const TONE_HEX = {o:"#FC6203", t:"#2BBF9E", l:"#FFD23F"};
 const avatar = () => "";
 const bigAvatar = (p, me) => me ? `<div class="av me" aria-hidden="true">${esc(S.me.name[0])}</div>` : `<div class="av ${tone(p)}" aria-hidden="true">${esc(p.name[0])}</div>`;
-const byId = id => PEOPLE.find(p => p.id === +id);
+const byId = id => PEOPLE.find(p => p.id === +id) || REMOTE.find(p => p.id === +id) || S.rcache[+id];
 const caseById = id => CASES.find(c => c.id === +id);
-const alive = () => S.samples === false ? [] : PEOPLE.filter(p => !S.blocked.includes(p.id));
+const alive = () => (S.samples === false ? REMOTE : PEOPLE).filter(p => !S.blocked.includes(p.id));
 const NOBODY = "まだほかの登録者はいません。登録する人が増えると、ここに表示されます。";
 const shared = p => S.me ? p.themes.filter(t => S.me.themes.includes(t)) : [];
 const inter = (a,b) => (a||[]).filter(x => (b||[]).includes(x));
@@ -1100,6 +1109,7 @@ function updateNav(){
 function render(){
   updateNav();
   ({register:renderRegister, home:renderHome, explore:renderExplore, person:renderPerson, think:renderThink, graph:renderGraph, matches:renderMatches, chat:renderChat, passport:renderPassport, settings:renderSettings, room:renderRoom, compare:renderCompare})[route]();
+  cloudBar();
 }
 function openPerson(id){ personId = id; go("person"); }
 
@@ -1110,8 +1120,8 @@ let regStep = -1, draft = null;
 const toggleIn = (arr, v) => arr.includes(v) ? arr.filter(x => x !== v) : [...arr, v];
 const REG = [
  {q:"はじめまして。\nなんと呼べばいいですか。", html:d => `
-   <div class="field"><label for="f-name">呼び名（ニックネームでも）</label><input type="text" id="f-name" value="${esc(d.name)}" autocomplete="nickname"></div>
-   <div class="field"><label for="f-area">住んでいるところ</label><input type="text" id="f-area" value="${esc(d.area)}" placeholder="例：山梨県"></div>`,
+   <div class="field"><label for="f-name">呼び名（ニックネームでも）</label><input type="text" id="f-name" maxlength="30" value="${esc(d.name)}" autocomplete="nickname"></div>
+   <div class="field"><label for="f-area">住んでいるところ</label><input type="text" id="f-area" maxlength="30" value="${esc(d.area)}" placeholder="例：山梨県"></div>`,
   read:d => { d.name = $("#f-name").value.trim(); d.area = $("#f-area").value.trim(); return d.name ? null : "呼び名を入れてください"; }},
  {q:"年代を教えてください。", sub:"18歳未満の方は、シミュレーションとパスポートを使えます。マッチングと連絡先の交換は使えません。",
   html:d => `<div class="bigpick" role="group" aria-label="年代">${AGES.map((a,i)=>`<button data-age="${i}" aria-pressed="${d.age===i}"><span><b>${a}</b></span></button>`).join("")}</div>`,
@@ -1158,13 +1168,13 @@ const REG = [
     main.querySelectorAll("[data-wt]").forEach(b => b.onclick = () => { d.want = toggleIn(d.want, b.dataset.wt); b.setAttribute("aria-pressed", String(d.want.includes(b.dataset.wt))); }); },
   read:() => null},
  {q:"最後に、\n連絡先を。", sub:"お互いにいいねしてマッチングした相手にだけ見えます。",
-  html:d => `<div class="field"><label for="f-ig">Instagram</label><input type="text" id="f-ig" value="${esc(d.ig)}"></div>
-   <div class="field"><label for="f-line">LINE ID</label><input type="text" id="f-line" value="${esc(d.line)}"></div>`,
+  html:d => `<div class="field"><label for="f-ig">Instagram</label><input type="text" id="f-ig" maxlength="60" value="${esc(d.ig)}"></div>
+   <div class="field"><label for="f-line">LINE ID</label><input type="text" id="f-line" maxlength="60" value="${esc(d.line)}"></div>`,
   read:d => { d.ig = $("#f-ig").value.trim(); d.line = $("#f-line").value.trim(); return null; }}
 ];
 function renderRegister(){
   const editing = !!S.me;
-  if(!draft){ draft = JSON.parse(JSON.stringify(S.me || SAMPLE_ME)); draft.life = (draft.life||[]).filter(x => x !== "朝型" && x !== "夜型"); if(draft.day === undefined) draft.day = 2;
+  if(!draft){ draft = JSON.parse(JSON.stringify(S.me || BLANK_ME)); draft.life = (draft.life||[]).filter(x => x !== "朝型" && x !== "夜型"); if(draft.day === undefined) draft.day = 2;
     const custom = (draft.themes || []).find(t => !THEMES.includes(t) && t !== UNDECIDED);
     if(custom){ draft.themeOther = custom; draft.themeOtherOn = true; draft.themes = draft.themes.filter(t => t !== custom); } }
   if(regStep < 0 && !editing){
@@ -1173,11 +1183,13 @@ function renderRegister(){
         <h1 id="rh">考え方で、\n人と出会う。</h1>
         <p>社会のことを考えたい人、もう動いている人、ただ気になっている人。答えのない問いに向き合うと、思いがけない人とつながります。</p>
         <button class="btn" id="startReg">はじめる <span class="ar">→</span></button></div>
+      ${C.ready ? `<p class="quiet">登録したことがある方：<button class="link" id="toLogin">ログイン</button></p>` : ""}
       <p class="quiet">先に見てみる：<button class="link" id="trySim">登録せずに体験</button><span aria-hidden="true">／</span><button class="link" id="demoBtn">見本のデータで見る</button></p>
     </section>`;
     $("#startReg").onclick = () => { regStep = 0; renderRegister(); };
     $("#trySim").onclick = () => startSim(0);
     $("#demoBtn").onclick = loadDemo;
+    const tl = $("#toLogin"); if(tl) tl.onclick = () => renderAccount("login");
     return; }
   if(regStep < 0) regStep = 0;
   const st = REG[regStep], last = regStep === REG.length - 1;
@@ -1199,14 +1211,18 @@ function renderRegister(){
     const err = st.read(draft);
     if(err){ $("#regErr").textContent = err; $("#regErr").hidden = false; return; }
     if(!last){ regStep++; renderRegister(); main.scrollTop = 0; return; }
-    const first = !S.me, d = draft;
+    const first = !S.me;
+    if(first && C.ready && !C.user){ renderAccount("signup"); return; }
+    finishReg(first, draft);
+  };
+}
+function finishReg(first, d){
     const life = [...d.life]; if(d.day <= 1) life.push("朝型"); if(d.day >= 3) life.push("夜型");
     S.me = {name:d.name, area:d.area, age:d.age, status:d.status, themes:d.themeOther ? [...d.themes, d.themeOther] : d.themes, doing:d.doing, seeking:d.seeking, life, day:d.day, skills:d.skills, want:d.want, ig:d.ig, line:d.line, since:(S.me && S.me.since) || Date.now()};
     if(first){ addLog("ともしびに登録","start"); S.samples = false; S.acts = {}; S.matches = {}; S.notes = []; S.unseen = 0; S.msgs = {}; S.expanded = []; S.sel = null; }
     regStep = -1; draft = null; save(); say(first ? "ようこそ。登録しました" : "プロフィールを保存しました");
     if(first && pendingResult){ pendingResult = false; go("home"); openResult(); return; }
     go(first ? "home" : "passport");
-  };
 }
 
 /* =========================================================
@@ -1348,6 +1364,7 @@ function act(id, a){
   if(isMinor() || !S.set.matchOn){ say("いまはマッチングを使えません"); return; }
   S.acts[id] = a; save();
   if(a === "skip"){ say(`${p.name}さんをスキップしました`); return; }
+  if(p.uid) cloudLike(p.uid, a);
   if(p.likesYou) makeMatch(p, true);
   else { say(`${p.name}さんに「${a==="same"?"同じ活動で":"興味あり"}」を送りました`);
     if(p.later) timers.push(setTimeout(() => { if(!S.matches[id] && !S.blocked.includes(id)) makeMatch(p, false); }, 5000)); }
@@ -1370,7 +1387,7 @@ function showMatch(p){
   const close = () => { ov.remove(); document.removeEventListener("keydown", onk); };
   const onk = e => { if(e.key === "Escape") close(); };
   document.addEventListener("keydown", onk);
-  $("#ov-x").onclick = () => { S.matches[p.id].exchanged = true; save(); close(); closeSim(); go("matches"); say(`${p.name}さんと連絡先を交換しました`); };
+  $("#ov-x").onclick = () => { S.matches[p.id].exchanged = true; if(p.uid) cloudShare(p.uid); save(); close(); closeSim(); go("matches"); say(`${p.name}さんと連絡先を交換しました`); };
   $("#ov-m").onclick = () => { close(); closeSim(); chatId = p.id; go("chat"); };
   $("#ov-c").onclick = () => { close(); if(simEl) renderSim(); else if(route === "explore") bindCard(); else render(); };
   $("#ov-x").focus(); $("#live").textContent = `${p.name}さんとマッチング成立`;
@@ -1919,7 +1936,8 @@ function askBlock(id, host, after){
   box.querySelector("[data-n]").onclick = () => box.remove();
   box.querySelector("[data-y]").onclick = () => { const why = box.querySelector("select").value;
     S.blocked.push(id); delete S.matches[id]; delete S.acts[id]; if(why) S.reported.push({id, why, at:Date.now()});
-    save(); say(why ? `${p.name}さんをブロックし、通報しました（デモ）` : `${p.name}さんをブロックしました`); after(); };
+    if(p.uid) cloudBlock(p.uid, why);
+    save(); say(why ? `${p.name}さんをブロックし、通報しました${p.uid ? "" : "（デモ）"}` : `${p.name}さんをブロックしました`); after(); };
 }
 
 /* =========================================================
@@ -2202,7 +2220,7 @@ function renderMatches(){
     ${notes.length ? `<div class="sec"><h2>お知らせ</h2></div><div>${notes.map(n=>`<div class="mrow" style="cursor:default;grid-template-columns:12px 1fr auto"><span style="width:10px;height:10px;border-radius:50%;background:var(--o)" aria-hidden="true"></span><div><span>${esc(n.text)}</span></div><time>${ago(n.at)}</time></div>`).join("")}</div>` : ""}
     <div class="sec"><h2>つながった人</h2><span class="eyebrow">${ms.length}人</span></div>
     ${ms.length ? `<div>${ms.map(id => { const p = byId(id), th = S.msgs[id] || [], last = th[th.length-1];
-      return `<button class="mrow" data-chat="${id}">${avatar(p)}<div><b>${esc(p.name)}</b><small>${last ? "あなた：" + esc(last.text) : "まだメッセージはありません。最初のひとことを送ってみましょう"}</small></div><time>${ago(last ? last.at : S.matches[id].at)}</time></button>`; }).join("")}</div>`
+      return `<button class="mrow" data-chat="${id}">${avatar(p)}<div><b>${esc(p.name)}</b><small>${last ? (last.me ? "あなた：" : "") + esc(last.text) : "まだメッセージはありません。最初のひとことを送ってみましょう"}</small></div><time>${ago(last ? last.at : S.matches[id].at)}</time></button>`; }).join("")}</div>`
       : `<p class="lead">まだつながった人はいません。「探す」や「考える」のまとめから、いいねを送ってみてください。</p><button class="btn o" data-go2="explore" style="align-self:flex-start">探す</button>`}
     ${pend.length ? `<div class="sec"><h2>返事待ち</h2><span class="eyebrow">${pend.length}人</span></div><div>${pend.map(id => { const p = byId(id); return `<button class="mrow" data-person="${id}">${avatar(p)}<div><b>${esc(p.name)}</b><small>${S.acts[id]==="same"?"同じ活動で":"興味あり"}いいね。相手が返すとつながります</small></div><span></span></button>`; }).join("")}</div>` : ""}
   </section>`;
@@ -2218,21 +2236,21 @@ function renderChat(){
   <section class="screen" aria-labelledby="chn">
     <button class="backlink" id="back">← メッセージ</button>
     <div style="display:flex;gap:14px;align-items:center">${avatar(p)}<div><h1 id="chn" style="font-size:1.6em">${esc(p.name)}</h1><button class="link" data-person="${p.id}" style="min-height:0">ページを見る</button></div></div>
-    ${isMinor() ? "" : m.exchanged ? `<div class="contact">
+    ${isMinor() ? "" : p.uid ? contactBox(p, m) : m.exchanged ? `<div class="contact">
         <div class="crow"><span>Instagram　${esc(p.ig)}</span><button class="mini" data-copy>コピー</button></div>
         <div class="crow"><span>LINE ID　${esc(p.line)}</span><button class="mini" data-copy>コピー</button></div>
         <small>あなたの連絡先も${esc(p.name)}さんに届いています。</small></div>` : `<button class="btn o block" id="ex">連絡先を交換する</button>`}
-    <p class="note">このデモでは、メッセージは相手に届かず、返信もありません。送ったものはこのブラウザの中だけに残ります。</p>
-    <div class="thread" aria-live="polite">${th.map(x=>`<div class="bubble me">${esc(x.text)}<small>${ago(x.at)}</small></div>`).join("") || (T ? `<p class="opener">${esc(T.opener)}</p><button class="link" id="useOpener" style="align-self:flex-start">このひとことを使う</button>` : "")}</div>
+    <p class="note">${p.uid ? "メッセージは相手に届きます。個人情報や待ち合わせの約束は、相手をよく知ってからにしましょう。" : "このデモでは、メッセージは相手に届かず、返信もありません。送ったものはこのブラウザの中だけに残ります。"}</p>
+    <div class="thread" aria-live="polite">${th.map(x=>`<div class="bubble ${x.me === false ? "them" : "me"}">${esc(x.text)}<small>${ago(x.at)}</small></div>`).join("") || (T ? `<p class="opener">${esc(T.opener)}</p><button class="link" id="useOpener" style="align-self:flex-start">このひとことを使う</button>` : "")}</div>
     <div class="composer"><label for="msg" class="sr">メッセージ</label><textarea id="msg" maxlength="400" placeholder="メッセージを書く"></textarea><button class="btn o" id="send">送る</button></div>
     <div style="display:flex;gap:16px"><button class="link" id="cmp">回答を比べる</button><button class="link" id="blk">ブロック・通報</button></div>
   </section>`;
   $("#back").onclick = () => go("matches");
   main.querySelector("[data-person]").onclick = () => openPerson(p.id);
-  const ex = $("#ex"); if(ex) ex.onclick = () => { m.exchanged = true; save(); say("連絡先を交換しました"); renderChat(); };
+  const ex = $("#ex"); if(ex) ex.onclick = () => { m.exchanged = true; if(p.uid) cloudShare(p.uid); save(); say(p.uid ? "あなたの連絡先を公開しました" : "連絡先を交換しました"); renderChat(); };
   main.querySelectorAll("[data-copy]").forEach(b => b.onclick = () => copyText(b.previousElementSibling));
   const uo = $("#useOpener"); if(uo) uo.onclick = () => { $("#msg").value = T.opener; $("#msg").focus(); };
-  $("#send").onclick = () => { const t = $("#msg").value.trim(); if(!t){ $("#msg").focus(); return; } (S.msgs[p.id] = S.msgs[p.id] || []).push({me:true, text:t, at:Date.now()}); save(); renderChat(); main.scrollTop = main.scrollHeight; };
+  $("#send").onclick = () => { const t = $("#msg").value.trim(); if(!t){ $("#msg").focus(); return; } if(p.uid){ cloudSend(p.uid, t); $("#msg").value = ""; return; } (S.msgs[p.id] = S.msgs[p.id] || []).push({me:true, text:t, at:Date.now()}); save(); renderChat(); main.scrollTop = main.scrollHeight; };
   $("#cmp").onclick = () => { cmpId = p.id; go("compare"); };
   $("#blk").onclick = () => askBlock(p.id, $("#blk").parentElement.parentElement, () => go("matches"));
 }
@@ -2355,6 +2373,12 @@ function renderSettings(){
     <p class="note">このデモでは、公開範囲の設定はこのブラウザの中に保存されるだけで、ほかの人の画面には反映されません。</p>
     <div class="sec"><h2>表示</h2></div>
     ${sw("s-big", S.big, "文字を大きくする", "画面上の「Aa」ボタンと同じです。")}
+    <div class="sec"><h2>アカウント</h2></div>
+    ${C.user ? `<p style="margin:0">ログイン中：${esc(C.user.email)}</p>
+      <div id="acctBox" style="display:flex;flex-direction:column;gap:8px"><button class="btn line block" id="logout">ログアウト</button><button class="btn line block" id="delAcct">退会して、登録したデータを消す</button></div>`
+      : C.ready ? `<p class="note">いまは、このブラウザの中だけに保存されています。アカウントをつくると、ほかの登録者とつながれます。</p><button class="btn o block" id="mkAcct">アカウントをつくる・ログイン</button>`
+      : `<p class="note">この画面では、ほかの登録者とつながる機能は使えません（見本として動いています）。</p>`}
+    <p style="display:flex;gap:16px;flex-wrap:wrap;margin:0"><button class="link" data-doc="terms">利用規約</button><button class="link" data-doc="privacy">プライバシーポリシー</button><button class="link" data-doc="contact">お問い合わせ</button></p>
     <div class="sec"><h2>写真の出典</h2></div>
     <div>${Object.keys(PHOTOS).map(k => credit(k)).join("")}</div>
     <div class="sec"><h2>参加をやめる</h2></div>
@@ -2362,6 +2386,13 @@ function renderSettings(){
     <div id="resetBox"><button class="btn line block" id="reset">デモを最初からやり直す</button></div>
   </section>`;
   $("#back").onclick = () => go("passport");
+  main.querySelectorAll("[data-doc]").forEach(b => b.onclick = () => showDoc(b.dataset.doc));
+  const mk = $("#mkAcct"); if(mk) mk.onclick = () => renderAccount("signup");
+  const lo = $("#logout"); if(lo) lo.onclick = cloudLogout;
+  const da = $("#delAcct"); if(da) da.onclick = () => {
+    $("#acctBox").innerHTML = `<div class="safety"><b>退会すると、プロフィール・いいね・連絡先・あなたが送ったメッセージを消し、アカウントも削除します。元に戻せません。</b>
+      <div style="display:flex;gap:8px"><button class="btn" id="da-y">退会する</button><button class="btn line" id="da-n">やめる</button></div></div>`;
+    $("#da-y").onclick = cloudDelete; $("#da-n").onclick = renderSettings; };
   const bindSw = (id, key, msg) => $(id).onchange = e => { S.set[key] = e.target.checked; if(msg) addLog(msg(e.target.checked),"set"); save(); say("設定を変えました"); };
   bindSw("#s-match","matchOn", on => on ? "マッチングを再開" : "マッチングを停止");
   bindSw("#s-use","useForMatch", on => on ? "回答をマッチングに使う設定に変更" : "回答をマッチングに使わない設定に変更");
@@ -2375,6 +2406,312 @@ function renderSettings(){
     $("#rs-y").onclick = () => { timers.forEach(clearTimeout); const big = S.big; S = fresh(); S.big = big; save(); regStep = -1; draft = null; go("register"); };
     $("#rs-n").onclick = renderSettings;
   };
+}
+
+/* =========================================================
+   クラウド（Firebase）：登録した人どうしが本当につながる
+   ・ログインはメールアドレスとパスワード
+   ・データは Firestore（東京）。読み書きできる範囲はセキュリティルールで制限
+   ・Firebase を読み込めない場所（claude.ai の中など）では、これまでどおり見本として動く
+   ========================================================= */
+const FB = {apiKey:"AIzaSyD2eFxK0wUwSO98QkvsJa-bE-UL20RlMuI", authDomain:"tomoshibi-c9981.firebaseapp.com", projectId:"tomoshibi-c9981",
+  storageBucket:"tomoshibi-c9981.firebasestorage.app", messagingSenderId:"268759782123", appId:"1:268759782123:web:e79e8e081d4ee9aca0e4ae"};
+const FBV = "13.5.1";
+const C = {ready:false, user:null, busy:false, au:null, fs:null, auth:null, db:null, unsub:[], listed:[], extra:{}, myLikes:{}, likedMe:{}, sharedToMe:{}, iShared:{}, contacts:{}, threads:{}, live:{in:false, out:false}, lastProf:"", lastCont:"", timer:null};
+
+async function cloudInit(){
+  if(!/^https?:$/.test(location.protocol)) return;
+  try{
+    const base = location.hostname === "localhost" && new URLSearchParams(location.search).has("fake") ? "/__test/" : `https://www.gstatic.com/firebasejs/${FBV}/`;
+    const [ap, au, fs] = await Promise.all([import(base + "firebase-app.js"), import(base + "firebase-auth.js"), import(base + "firebase-firestore.js")]);
+    const app = ap.initializeApp(FB);
+    C.au = au; C.fs = fs; C.auth = au.getAuth(app); C.auth.languageCode = "ja"; C.db = fs.getFirestore(app);
+    if(location.hostname === "localhost" && new URLSearchParams(location.search).has("emu")){
+      au.connectAuthEmulator(C.auth, "http://localhost:9099", {disableWarnings:true}); fs.connectFirestoreEmulator(C.db, "localhost", 8080); }
+    C.ready = true;
+    au.onAuthStateChanged(C.auth, onUser);
+    if(route === "register" && regStep < 0) renderRegister();
+    else if(["settings","home","explore"].includes(route)) render();
+  }catch(e){ C.ready = false; }
+}
+
+/* ---------- 番号の対応（画面の中では人を数字で扱う） ---------- */
+function numOf(uid){ if(!S.uidNum[uid]){ const used = Object.values(S.uidNum); S.uidNum[uid] = (used.length ? Math.max(...used) : 1000) + 1; } return S.uidNum[uid]; }
+const uidOfNum = n => Object.keys(S.uidNum).find(u => S.uidNum[u] === +n);
+const arr = (v, n) => Array.isArray(v) ? v.filter(x => typeof x === "string").slice(0, n || 20) : [];
+function personFromDoc(uid, d){
+  const sim = d.sim && typeof d.sim === "object" ? d.sim : {};
+  return {id:numOf(uid), uid, name:String(d.name || "名前なし").slice(0,30), area:String(d.area || "").slice(0,30), status:+d.status || 0,
+    themes:arr(d.themes), doing:String(d.doing || "").slice(0,200), seeking:arr(d.seeking), life:arr(d.life), skills:arr(d.skills), want:arr(d.want),
+    ig:"", line:"", likesYou:!!C.likedMe[uid], remote:true,
+    sim:{ax:Object.fromEntries(AX.map(k => [k, +((sim.ax || {})[k]) || 0])), acts:sim.acts && typeof sim.acts === "object" ? sim.acts : {}, talk:!!sim.talk, open:""}};
+}
+function rebuildRemote(){
+  const seen = new Set(), out = [];
+  [...C.listed, ...Object.values(C.extra)].forEach(p => { if(seen.has(p.uid)) return; seen.add(p.uid); p.likesYou = !!C.likedMe[p.uid]; out.push(p); });
+  REMOTE = out;
+  out.forEach(p => { if(S.acts[p.id] || S.matches[p.id]) S.rcache[p.id] = p; });
+}
+
+/* ---------- 自分のプロフィールを送る（保存のたびに、変わったときだけ） ---------- */
+function profPayload(){
+  const m = S.me, useSim = S.set.useForMatch && Object.keys(S.sim.answers).length;
+  const acts = {}; if(useSim) Object.keys(S.sim.answers).forEach(k => { const c = caseById(k), a = S.sim.answers[k]; if(c && !c.sensitive && a && typeof a.choice === "number") acts[k] = a.choice; });
+  const ax = useSim ? axesVec() : {};
+  return {name:m.name || "", area:m.area || "", status:+m.status || 0, themes:m.themes || [], doing:m.doing || "", seeking:m.seeking || [],
+    life:S.set.showLife ? (m.life || []) : [], skills:S.set.showLife ? (m.skills || []) : [], want:m.want || [],
+    sim:useSim ? {ax, acts, talk:(ax.dialogue || 0) > 0} : null, listed:!isMinor() && !!S.set.matchOn};
+}
+function cloudSave(){
+  if(!C.user || !S.me || C.busy || S.samples) return;
+  clearTimeout(C.timer);
+  C.timer = setTimeout(async () => {
+    const {doc, setDoc, serverTimestamp} = C.fs, uid = C.user && C.user.uid; if(!uid || !S.me) return;
+    try{
+      const p = profPayload(), pj = JSON.stringify(p);
+      if(pj !== C.lastProf){ await setDoc(doc(C.db, "profiles", uid), {...p, updatedAt:serverTimestamp()}); C.lastProf = pj; }
+      const ct = {ig:S.me.ig || "", line:S.me.line || ""}, cj = JSON.stringify(ct);
+      if(cj !== C.lastCont){ await setDoc(doc(C.db, "contacts", uid), ct); C.lastCont = cj; }
+      const pv = {age:typeof S.me.age === "number" ? S.me.age : -1, agreedAt:S.agreedAt || 0}, vj = JSON.stringify(pv);
+      if(vj !== C.lastPriv){ await setDoc(doc(C.db, "private", uid), pv); C.lastPriv = vj; }
+    }catch(e){ console.warn("profile save", e); }
+  }, 800);
+}
+
+/* ---------- ログインの状態が変わったとき ---------- */
+async function onUser(u){
+  C.unsub.forEach(f => f()); C.unsub = []; C.threads = {}; C.listed = []; C.extra = {}; C.myLikes = {}; C.likedMe = {}; C.sharedToMe = {}; C.iShared = {}; C.contacts = {};
+  C.live = {in:false, out:false}; C.lastProf = ""; C.lastCont = ""; C.lastPriv = "";
+  C.user = u; REMOTE = [];
+  if(!u){ if(route !== "register") render(); return; }
+  if(C.fromLogin || (S.uidSelf && S.uidSelf !== u.uid)){ const big = S.big; S = fresh(); S.big = big; S.uidNum = {}; S.rcache = {}; }
+  C.fromLogin = false; S.uidSelf = u.uid;
+  if(!C.busy && !S.me){
+    try{ const {doc, getDoc} = C.fs; const ps = await getDoc(doc(C.db, "profiles", u.uid));
+      if(ps.exists()){ const d = ps.data(); let ct = {}; try{ const cs = await getDoc(doc(C.db, "contacts", u.uid)); if(cs.exists()) ct = cs.data(); }catch(e){}
+        let pv = {}; try{ const vs = await getDoc(doc(C.db, "private", u.uid)); if(vs.exists()) pv = vs.data(); }catch(e){}
+        S.me = {name:d.name, area:d.area, age:typeof pv.age === "number" ? pv.age : 1, status:+d.status || 0, themes:arr(d.themes), doing:d.doing || "", seeking:arr(d.seeking), life:arr(d.life), day:2,
+          skills:arr(d.skills), want:arr(d.want), ig:ct.ig || "", line:ct.line || "", since:Date.now()};
+        if(d.listed === false) S.set.matchOn = false; } }catch(e){ console.warn("profile load", e); }
+  }
+  if(S.me){ S.samples = false; save(); }
+  listen();
+  if(C.busy) return;
+  if(route === "register"){ if(S.me){ regStep = -1; draft = null; go("home"); } else { regStep = 0; draft = null; renderRegister(); } }
+  else render();
+}
+
+/* ---------- 見張り（ほかの人・いいね・連絡先・メッセージ） ---------- */
+function listen(){
+  const {collection, query, where, onSnapshot, limit} = C.fs, uid = C.user.uid, db = C.db;
+  const on = (q, f) => C.unsub.push(onSnapshot(q, f, e => console.warn("listen", e.code || e)));
+  on(query(collection(db, "profiles"), where("listed", "==", true), limit(500)), snap => {
+    C.listed = snap.docs.filter(d => d.id !== uid).map(d => personFromDoc(d.id, d.data()));
+    rebuildRemote(); syncMatches(); refresh(); });
+  on(query(collection(db, "likes"), where("to", "==", uid)), snap => {
+    C.likedMe = {}; snap.docs.forEach(d => { const x = d.data(); C.likedMe[x.from] = x.type; });
+    C.live.in = true; needPeople(Object.keys(C.likedMe)); rebuildRemote(); syncMatches(); refresh(); });
+  on(query(collection(db, "likes"), where("from", "==", uid)), snap => {
+    C.myLikes = {}; snap.docs.forEach(d => { const x = d.data(); C.myLikes[x.to] = x.type; });
+    C.live.out = true; needPeople(Object.keys(C.myLikes)); syncMatches(); refresh(); });
+  on(query(collection(db, "shares"), where("to", "==", uid)), snap => {
+    C.sharedToMe = {}; snap.docs.forEach(d => { C.sharedToMe[d.data().from] = true; });
+    Object.keys(C.sharedToMe).forEach(loadContact); refresh(); });
+  on(query(collection(db, "shares"), where("from", "==", uid)), snap => {
+    C.iShared = {}; snap.docs.forEach(d => { C.iShared[d.data().to] = true; });
+    Object.keys(C.iShared).forEach(u => { const n = numOf(u); if(S.matches[n]) S.matches[n].exchanged = true; }); refresh(); });
+}
+async function needPeople(uids){
+  const {doc, getDoc} = C.fs;
+  const miss = uids.filter(u => u !== C.user.uid && !C.listed.some(p => p.uid === u) && !C.extra[u]);
+  for(const u of miss){
+    try{ const d = await getDoc(doc(C.db, "profiles", u)); if(d.exists()) C.extra[u] = personFromDoc(u, d.data());
+      else { const n = numOf(u); delete S.acts[n]; delete S.matches[n]; delete S.rcache[n]; } }catch(e){}
+  }
+  if(miss.length){ rebuildRemote(); syncMatches(); refresh(); }
+}
+async function loadContact(u){
+  try{ const {doc, getDoc} = C.fs; const d = await getDoc(doc(C.db, "contacts", u)); if(d.exists()){ const x = d.data(); C.contacts[u] = {ig:String(x.ig || ""), line:String(x.line || "")}; refresh(); } }catch(e){}
+}
+function syncMatches(){
+  if(!C.user || S.samples) return;
+  const ready = C.live.in && C.live.out;
+  Object.keys(C.myLikes).forEach(u => { const n = numOf(u); if(!S.blocked.includes(n) && byId(n)) S.acts[n] = C.myLikes[u]; });
+  if(ready) Object.keys(S.acts).map(Number).filter(n => n > 1000 && S.acts[n] !== "skip").forEach(n => { const u = uidOfNum(n); if(u && !C.myLikes[u]) delete S.acts[n]; });
+  Object.keys(C.myLikes).forEach(u => {
+    const n = numOf(u), p = byId(n);
+    if(!p || S.blocked.includes(n) || !C.likedMe[u] || S.matches[n]) return;
+    if(ready && C.shown) makeMatch(p, false); else S.matches[n] = {at:Date.now(), exchanged:!!C.iShared[u]};
+  });
+  if(ready) Object.keys(S.matches).map(Number).filter(n => n > 1000).forEach(n => { const u = uidOfNum(n); if(!u || !(C.myLikes[u] && C.likedMe[u])) delete S.matches[n]; });
+  if(ready) C.shown = true;
+  Object.keys(S.matches).map(Number).filter(n => n > 1000).forEach(n => { const u = uidOfNum(n); if(u) listenThread(u, n); });
+  rebuildRemote(); save();
+}
+const pairOf = u => [C.user.uid, u].sort().join("_");
+function listenThread(u, n){
+  if(C.threads[u]) return;
+  const {collection, query, orderBy, limit, onSnapshot} = C.fs; let first = true;
+  C.threads[u] = onSnapshot(query(collection(C.db, "threads", pairOf(u), "messages"), orderBy("at"), limit(300)), snap => {
+    const before = (S.msgs[n] || []).length;
+    S.msgs[n] = snap.docs.map(d => { const x = d.data(); return {me:x.from === C.user.uid, text:String(x.text || ""), at:x.at && x.at.toMillis ? x.at.toMillis() : Date.now()}; });
+    const inc = S.msgs[n].slice(before).filter(x => !x.me);
+    if(!first && inc.length && !(route === "chat" && chatId === n)){ S.unseen += inc.length; say(`${(byId(n) || {}).name || "相手"}さんからメッセージが届きました`); }
+    first = false; save(); updateNav();
+    if(route === "chat" && chatId === n){ const ta = $("#msg"), v = ta ? ta.value : "", foc = document.activeElement === ta; renderChat(); const t2 = $("#msg"); if(t2){ t2.value = v; if(foc) t2.focus(); } main.scrollTop = main.scrollHeight; } else if(route === "matches") renderMatches();
+  }, e => console.warn("thread", e.code || e));
+  C.unsub.push(C.threads[u]);
+}
+let refreshT = null;
+function refresh(){ clearTimeout(refreshT); refreshT = setTimeout(() => {
+  if(simEl || document.querySelector(".overlay") || document.querySelector(".docov")) { updateNav(); return; }
+  const a = document.activeElement; if(a && (a.tagName === "TEXTAREA" || (a.tagName === "INPUT" && a.type !== "checkbox"))){ updateNav(); return; }
+  if(["home","explore","graph","matches","person","chat"].includes(route)) render(); else updateNav(); }, 250); }
+
+/* ---------- 書きこみ ---------- */
+async function cloudLike(u, type){
+  try{ const {doc, setDoc, serverTimestamp} = C.fs; await setDoc(doc(C.db, "likes", `${C.user.uid}_${u}`), {from:C.user.uid, to:u, type, at:serverTimestamp()}); }
+  catch(e){ say("いいねを送れませんでした。通信を確かめて、もう一度ためしてください"); }
+}
+async function cloudShare(u){
+  try{ const {doc, setDoc, serverTimestamp} = C.fs; await setDoc(doc(C.db, "shares", `${C.user.uid}_${u}`), {from:C.user.uid, to:u, at:serverTimestamp()}); }
+  catch(e){ say("連絡先を公開できませんでした。もう一度ためしてください"); }
+}
+async function cloudSend(u, text){
+  try{ const {collection, addDoc, serverTimestamp} = C.fs; await addDoc(collection(C.db, "threads", pairOf(u), "messages"), {from:C.user.uid, text:text.slice(0,400), at:serverTimestamp()}); }
+  catch(e){ say("送れませんでした。もう一度ためしてください"); }
+}
+async function cloudBlock(u, why){
+  const {doc, deleteDoc, addDoc, collection, serverTimestamp} = C.fs;
+  try{ await deleteDoc(doc(C.db, "likes", `${C.user.uid}_${u}`)); }catch(e){}
+  try{ await deleteDoc(doc(C.db, "shares", `${C.user.uid}_${u}`)); }catch(e){}
+  if(why) try{ await addDoc(collection(C.db, "reports"), {from:C.user.uid, about:u, kind:"report", why, text:"", at:serverTimestamp()}); }catch(e){}
+}
+function contactBox(p, m){
+  const c = C.contacts[p.uid], mine = !!C.iShared[p.uid] || m.exchanged;
+  const rows = c ? `${c.ig ? `<div class="crow"><span>Instagram　${esc(c.ig)}</span><button class="mini" data-copy>コピー</button></div>` : ""}${c.line ? `<div class="crow"><span>LINE ID　${esc(c.line)}</span><button class="mini" data-copy>コピー</button></div>` : ""}${!c.ig && !c.line ? `<small>${esc(p.name)}さんは連絡先を登録していません。</small>` : ""}` : "";
+  return `<div class="contact">${c ? `<small>${esc(p.name)}さんが連絡先を公開しました。</small>${rows}` : ""}
+    ${mine ? `<small>あなたの連絡先を${esc(p.name)}さんに公開しています。${c ? "" : "相手も公開すると、ここに表示されます。"}</small>` : `<button class="btn o block" id="ex">あなたの連絡先を公開する</button>`}</div>`;
+}
+
+/* ---------- アカウント画面 ---------- */
+const AUTH_ERR = {"auth/email-already-in-use":"このメールアドレスはもう登録されています。「ログイン」から入ってください。", "auth/invalid-email":"メールアドレスの形がちがうようです。",
+  "auth/weak-password":"パスワードは8文字以上にしてください。", "auth/invalid-credential":"メールアドレスかパスワードがちがいます。", "auth/wrong-password":"メールアドレスかパスワードがちがいます。",
+  "auth/user-not-found":"メールアドレスかパスワードがちがいます。", "auth/too-many-requests":"ためした回数が多すぎます。しばらく待ってから、もう一度ためしてください。",
+  "auth/network-request-failed":"通信できませんでした。インターネットにつながっているか確かめてください。", "auth/requires-recent-login":"安全のため、もう一度ログインしてから退会してください。"};
+const authErr = e => AUTH_ERR[e && e.code] || "うまくいきませんでした。少し待ってから、もう一度ためしてください。";
+function renderAccount(mode){
+  const signup = mode === "signup", fromReg = signup && !!draft;
+  route = "register"; updateNav();
+  main.innerHTML = `<section class="screen reg" aria-labelledby="acq">
+    <h1 class="regq" id="acq" tabindex="-1" style="white-space:pre-line">${signup ? "最後に、\nアカウントをつくります。" : "おかえりなさい。"}</h1>
+    <p class="lead">${signup ? "メールアドレスとパスワードを決めると、ほかの登録者とつながれるようになります。メールアドレスがほかの人に見えることはありません。" : "登録したメールアドレスとパスワードを入れてください。"}</p>
+    <div class="regbody">
+      <div class="field"><label for="a-mail">メールアドレス</label><input type="email" id="a-mail" autocomplete="email" inputmode="email"></div>
+      <div class="field"><label for="a-pass">パスワード${signup ? "（8文字以上）" : ""}</label><input type="password" id="a-pass" autocomplete="${signup ? "new-password" : "current-password"}" minlength="8"></div>
+      ${signup ? `<label class="agree" for="a-agree"><input type="checkbox" id="a-agree"><span><button type="button" class="link" data-doc="terms">利用規約</button>と<button type="button" class="link" data-doc="privacy">プライバシーポリシー</button>を読み、同意します。18歳未満の方は、保護者の同意を得てから登録してください。</span></label>` : ""}
+    </div>
+    <p class="err" id="regErr" role="alert" hidden></p>
+    <div class="regnav"><button class="btn line" id="acBack">もどる</button><button class="btn o" id="acGo">${signup ? "登録する" : "ログイン"} <span class="ar">→</span></button></div>
+    <p class="quiet">${signup ? `アカウントがある方：<button class="link" id="acSwitch">ログイン</button>` : `<button class="link" id="acForgot">パスワードを忘れた</button><span aria-hidden="true">／</span>はじめての方：<button class="link" id="acSwitch">新しく登録する</button>`}</p>
+  </section>`;
+  $("#acq").focus({preventScroll:true}); main.scrollTop = 0;
+  main.querySelectorAll("[data-doc]").forEach(b => b.onclick = () => showDoc(b.dataset.doc));
+  const err = t => { $("#regErr").textContent = t; $("#regErr").hidden = false; };
+  $("#acBack").onclick = () => { if(fromReg){ renderRegister(); return; } if(S.me) go("settings"); else { regStep = -1; draft = null; renderRegister(); } };
+  $("#acSwitch").onclick = () => renderAccount(signup ? "login" : "signup");
+  const fg = $("#acForgot"); if(fg) fg.onclick = async () => { const em = $("#a-mail").value.trim(); if(!em){ err("メールアドレスを入れてから押してください。"); $("#a-mail").focus(); return; }
+    try{ await C.au.sendPasswordResetEmail(C.auth, em); say("パスワードを決め直すメールを送りました"); $("#regErr").hidden = true; }catch(e){ err(authErr(e)); } };
+  $("#acGo").onclick = async () => {
+    const em = $("#a-mail").value.trim(), pw = $("#a-pass").value;
+    if(!em) return err("メールアドレスを入れてください。");
+    if(signup && pw.length < 8) return err("パスワードは8文字以上にしてください。");
+    if(!signup && !pw) return err("パスワードを入れてください。");
+    if(signup && !$("#a-agree").checked) return err("利用規約とプライバシーポリシーへの同意が必要です。");
+    const btn = $("#acGo"); btn.disabled = true;
+    try{
+      if(signup){
+        C.busy = true;
+        await C.au.createUserWithEmailAndPassword(C.auth, em, pw);
+        S.uidSelf = C.auth.currentUser.uid; S.agreedAt = Date.now();
+        C.busy = false;
+        if(fromReg) finishReg(!S.me, draft);
+        else { S.samples = false; save(); go(S.me ? "home" : "register"); }
+        if(!S.me){ regStep = 0; draft = null; renderRegister(); }
+      } else {
+        C.fromLogin = true;
+        await C.au.signInWithEmailAndPassword(C.auth, em, pw);
+        say("ログインしました");
+      }
+    }catch(e){ C.busy = false; C.fromLogin = false; btn.disabled = false; err(authErr(e)); }
+  };
+}
+async function cloudLogout(){
+  try{ await C.au.signOut(C.auth); }catch(e){}
+  const big = S.big; S = fresh(); S.big = big; save(); regStep = -1; draft = null; say("ログアウトしました"); go("register");
+}
+async function cloudDelete(){
+  const u = C.user; if(!u) return;
+  const {collection, query, where, getDocs, doc, deleteDoc} = C.fs, uid = u.uid, db = C.db;
+  say("退会の手続きをしています");
+  try{
+    for(const col of ["likes", "shares"]){ const qs = await getDocs(query(collection(db, col), where("from", "==", uid))); for(const d of qs.docs) await deleteDoc(d.ref); }
+    for(const n of [...new Set([...Object.keys(S.matches), ...Object.keys(S.msgs), ...S.blocked].map(Number))].filter(n => n > 1000)){ const o = uidOfNum(n); if(!o) continue;
+      try{ const qs = await getDocs(query(collection(db, "threads", pairOf(o), "messages"), where("from", "==", uid))); for(const d of qs.docs) await deleteDoc(d.ref); }catch(e){} }
+    await deleteDoc(doc(db, "contacts", uid)); await deleteDoc(doc(db, "private", uid)); await deleteDoc(doc(db, "profiles", uid));
+    C.unsub.forEach(f => f()); C.unsub = [];
+    await C.au.deleteUser(u);
+    const big = S.big; S = fresh(); S.big = big; save(); regStep = -1; draft = null; say("退会しました。ご利用ありがとうございました"); go("register");
+  }catch(e){ say(authErr(e)); if(e && e.code === "auth/requires-recent-login"){ const big = S.big; S = fresh(); S.big = big; save(); try{ await C.au.signOut(C.auth); }catch(x){} renderAccount("login"); } }
+}
+
+/* ---------- 規約・プライバシー・お問い合わせ（下書き） ---------- */
+const DOCS = {
+ terms:["利用規約", `<p>この規約は、「ともしび」（以下「本サービス」）を使うときの約束です。登録した時点で、この規約に同意したものとします。</p>
+  <h3>1. 本サービスについて</h3><p>本サービスは、社会のことを考えたり、活動したりする人どうしが出会うための場です。運営は「ともしび運営チーム」（以下「運営」）が行います。</p>
+  <h3>2. 登録</h3><ol><li>本人が、正しい情報で登録してください。ひとり1つのアカウントとします。</li><li>18歳未満の方は、保護者の同意を得てから登録してください。18歳未満の方は、マッチングと連絡先の交換を使えません。</li><li>パスワードは自分で管理し、ほかの人に教えないでください。</li></ol>
+  <h3>3. してはいけないこと</h3><ul><li>相手をおどす、傷つける、差別する、つきまとうこと</li><li>宗教・政治・ビジネス・マルチ商法などへの勧誘や営業</li><li>なりすまし、うその情報の登録</li><li>出会いを目的とした恋愛・性的な誘い</li><li>ほかの人の個人情報を、本人の許可なく広めること</li><li>法律に反すること、本サービスの運営をさまたげること</li></ul>
+  <h3>4. 安全のために</h3><p>困ったことがあれば、相手のページやメッセージの「ブロック・通報」を使ってください。運営は通報を確かめ、必要なときは投稿の削除やアカウントの停止を行います。直接会うときは、人の多い昼間の場所を選ぶなど、ご自身で安全に気をつけてください。</p>
+  <h3>5. 責任について</h3><p>利用者どうしのやりとりで起きたトラブルについて、運営は解決に向けて協力しますが、責任を負わない場合があります。本サービスは予告なく内容を変えたり、止めたりすることがあります。</p>
+  <h3>6. 退会</h3><p>「じぶん」→「設定」→「退会して、登録したデータを消す」から、いつでも退会できます。</p>
+  <h3>7. 規約の変更</h3><p>この規約を変えるときは、本サービスの中でお知らせします。</p><p class="note">（下書き：${fmtDate(Date.now())}時点）</p>`],
+ privacy:["プライバシーポリシー", `<p>本サービスが預かる情報と、その使い方です。</p>
+  <h3>1. 預かる情報</h3><ul><li>メールアドレスとパスワード（パスワードは暗号化され、運営も見ることはできません）</li><li>登録した内容（呼び名、住んでいるところ、年代、関心のあるテーマ、活動、暮らし、得意なこと）</li><li>場面への回答の要約（どの行動を選んだか、大切にした考え方）</li><li>いいね、マッチング、メッセージ、連絡先（Instagram・LINE ID）、通報やお問い合わせの内容</li></ul>
+  <h3>2. 使い方</h3><ul><li>出会えそうな人を表示し、マッチングとメッセージを届けるため</li><li>安全を守り、通報に対応するため</li><li>本サービスをよりよくするため（個人がわからない形で）</li></ul>
+  <h3>3. ほかの人に見える範囲</h3><ul><li>ログインした登録者には、呼び名・住んでいるところ・テーマ・活動・暮らしと得意なこと（設定で隠せます）・回答の要約が見えます。</li><li>連絡先は、お互いにいいねした相手で、あなたが「連絡先を公開する」を押した相手にだけ見えます。</li><li>メールアドレスと年代は、ほかの人には見えません。</li><li>18歳未満の方と、マッチングを止めている方は、ほかの人の一覧に出ません。</li></ul>
+  <h3>4. 保存する場所</h3><p>情報は Google の Firebase（東京リージョン）に保存します。広告のために情報を売ったり、渡したりすることはありません。法律で求められたときを除き、本人の同意なく第三者に渡しません。</p>
+  <h3>5. 消すこと</h3><p>「設定」の「退会」から、プロフィール・いいね・連絡先・あなたが送ったメッセージを消し、アカウントを削除できます。</p>
+  <h3>6. お問い合わせ</h3><p>「設定」の「お問い合わせ」から送ってください。</p><p class="note">（下書き：${fmtDate(Date.now())}時点）</p>`],
+ contact:["お問い合わせ", ""]
+};
+function showDoc(kind){
+  const d = DOCS[kind]; if(!d) return;
+  const back = document.activeElement;
+  const ov = document.createElement("div"); ov.className = "docov"; ov.setAttribute("role","dialog"); ov.setAttribute("aria-modal","true"); ov.setAttribute("aria-labelledby","doch");
+  const body = kind === "contact" ? (C.user ? `<p>運営への連絡や、困ったことを書いてください。返信が必要なときは、登録したメールアドレスにお送りします。</p>
+      <div class="field"><label for="ct-text">内容</label><textarea id="ct-text" maxlength="1000" style="min-height:160px"></textarea></div><p class="err" id="ctErr" hidden></p><button class="btn o" id="ctSend" style="align-self:flex-start">送る</button>`
+      : `<p>お問い合わせは、ログインしてから「設定」の「お問い合わせ」で送れます。</p>`) : d[1];
+  ov.innerHTML = `<div class="in"><button class="backlink" id="docX">← 閉じる</button><h2 id="doch" tabindex="-1">${d[0]}</h2>${body}</div>`;
+  document.body.appendChild(ov);
+  const close = () => { ov.remove(); document.removeEventListener("keydown", onk); if(back && back.focus) back.focus(); };
+  const onk = e => { if(e.key === "Escape") close(); };
+  document.addEventListener("keydown", onk);
+  ov.querySelector("#docX").onclick = close; ov.querySelector("#doch").focus();
+  const cs = ov.querySelector("#ctSend"); if(cs) cs.onclick = async () => { const t = ov.querySelector("#ct-text").value.trim();
+    if(!t){ const e = ov.querySelector("#ctErr"); e.textContent = "内容を書いてください。"; e.hidden = false; return; }
+    cs.disabled = true;
+    try{ const {collection, addDoc, serverTimestamp} = C.fs; await addDoc(collection(C.db, "reports"), {from:C.user.uid, about:null, kind:"contact", why:"お問い合わせ", text:t, at:serverTimestamp()}); say("送りました。ありがとうございます"); close(); }
+    catch(e){ cs.disabled = false; say("送れませんでした。もう一度ためしてください"); } };
+}
+
+/* ---------- まだアカウントがない人へのお知らせ ---------- */
+function cloudBar(){
+  if(!C.ready || C.user || !S.me || S.samples || !["home","explore"].includes(route)) return;
+  const sc = main.querySelector(".screen"); if(!sc) return;
+  const b = document.createElement("div"); b.className = "cloudbar";
+  b.innerHTML = `<span>アカウントをつくると、ほかの登録者とつながれます。</span><button class="btn o" style="min-height:40px;padding:6px 16px">アカウントをつくる</button>`;
+  b.querySelector("button").onclick = () => renderAccount("signup");
+  sc.prepend(b);
 }
 
 /* ---------- PDF ---------- */
@@ -2428,6 +2765,7 @@ async function exportPDF(btn){
 }
 
 render();
+cloudInit();
 })();
 </script>
 </body>
